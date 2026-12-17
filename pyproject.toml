@@ -23,6 +23,7 @@ dependencies = [
     "pydantic-settings>=2.16.4,<3",
     "pymupdf>=2.2,<3",
     "python-multipart>=0.0.36",
+    "pyyaml>=6.0.5,<7",
     "sqlalchemy>=2.1.10,<3",
     "structlog>=26.1.0,<27",
     "uvicorn[standard]>=0.58.0,<1",
@@ -41,6 +42,7 @@ dev = [
     "pytest>=9.2.0,<10",
     "pytest-cov>=7.1.0,<8",
     "ruff>=0.17.7,<0.18",
+    "types-pyyaml>=6.0.12,<7",
 ]
 ui = [
     "streamlit>=1.68.0,<2",
@@ -85,6 +87,7 @@ known-first-party = ["priorauth", "tests"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["T20"]  # command-line scripts print by design
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
@@ -93,6 +96,12 @@ strict = true
 files = ["src", "tests", "migrations"]
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
+
+# PyMuPDF ships partial, inconsistent type hints. Treat it as untyped (Any) and keep its use
+# confined to the generator and the document extractor.
+[[tool.mypy.overrides]]
+module = ["pymupdf", "pymupdf.*"]
+follow_imports = "skip"
 
 [tool.pydantic-mypy]
 init_forbid_extra = true

@@ -1,0 +1,121 @@
+# FICTIONAL POLICY for a portfolio demo. "Demo Health Plan" does not exist, and these criteria
+# do not represent any real insurer's requirements. Explained in plain words: docs/policy-scope.md
+meta:
+  policy_id: DHP-RAD-014
+  version: 1
+  title: Outpatient Knee MRI Documentation Policy
+  payer: Demo Health Plan (fictional)
+  source_locator: docs/policy-scope.md
+  retrieval_date: 2026-12-17
+  effective_date: null
+  supported_pathways: [non_injury_persistent_pain]
+
+root: ROOT
+
+nodes:
+  - id: ROOT
+    kind: all
+    title: Knee MRI documentation requirements
+    children: [GATE.NI, GATE.AI]
+
+  # ---------------------------------------------------------------- supported in P0
+  - id: GATE.NI
+    kind: applicability
+    title: "Pathway: non-injury persistent knee pain"
+    source_ref: DHP-RAD-014 §2
+    condition: {case_field: pathway, equals: non_injury_persistent_pain}
+    child: NI
+
+  - id: NI
+    kind: all
+    title: Non-injury persistent knee pain criteria
+    source_ref: DHP-RAD-014 §2
+    children: [NI.1, NI.2, NI.3, NI.4, NI.5]
+
+  - id: NI.1
+    kind: leaf
+    title: Persistent knee symptoms documented
+    source_ref: DHP-RAD-014 §2.1
+    predicate:
+      name: fact_present
+      fact_type: symptom
+      body_site: knee
+      temporal_states: [ongoing]
+    clarification_question: >-
+      Is there an existing note documenting the patient's current knee symptoms?
+
+  - id: NI.2
+    kind: leaf
+    title: Conservative treatment of at least 28 days
+    source_ref: DHP-RAD-014 §2.2
+    predicate:
+      name: explicit_duration_at_least
+      fact_type: conservative_treatment
+      min_days: 28
+      temporal_states: [completed, ongoing]
+    clarification_question: >-
+      Is there an existing note documenting the dates or duration of the conservative
+      treatment?
+
+  - id: NI.3
+    kind: leaf
+    title: Response to conservative treatment documented
+    source_ref: DHP-RAD-014 §2.3
+    predicate:
+      name: fact_present
+      fact_type: treatment_response
+      require_known_response: true
+    clarification_question: >-
+      Is there an existing note describing how the symptoms responded to the conservative
+      treatment?
+
+  - id: NI.4
+    kind: leaf
+    title: Knee radiograph within 60 days before the request
+    source_ref: DHP-RAD-014 §2.4
+    predicate:
+      name: event_within_days_before_request
+      fact_type: imaging_study
+      imaging_modality: xray
+      body_site: knee
+      max_days: 60
+    clarification_question: >-
+      Is there an existing knee X-ray report that states the date the X-ray was taken?
+
+  - id: NI.5
+    kind: leaf
+    title: Laterality consistent with the order
+    source_ref: DHP-RAD-014 §2.5
+    predicate:
+      name: laterality_consistent
+      fact_types: [symptom, physical_exam_finding, imaging_study]
+      body_site: knee
+    clarification_question: >-
+      Which knee do the existing notes refer to, and does it match the side on the order?
+
+  # ---------------------------------------------------------------- in the tree, unsupported in P0
+  # Selecting this pathway blocks analysis (scope check, M3/M4). With the non-injury pathway
+  # selected, this branch is confirmed inactive and evaluates to not_applicable.
+  - id: GATE.AI
+    kind: applicability
+    title: "Pathway: acute knee injury (not supported in this version)"
+    source_ref: DHP-RAD-014 §3
+    condition: {case_field: pathway, equals: acute_injury}
+    child: AI
+
+  - id: AI
+    kind: all
+    title: Acute knee injury criteria
+    source_ref: DHP-RAD-014 §3
+    children: [AI.1]
+
+  - id: AI.1
+    kind: leaf
+    title: Injury event documented
+    source_ref: DHP-RAD-014 §3.1
+    predicate:
+      name: fact_present
+      fact_type: injury_event
+      body_site: knee
+    clarification_question: >-
+      Is there an existing note describing the knee injury and when it happened?

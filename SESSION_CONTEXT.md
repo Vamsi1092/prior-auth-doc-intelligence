@@ -70,7 +70,30 @@ Read this first when continuing on another machine. It summarizes the first Clau
 - **Notes:**
   - Ruff 0.17 formats code blocks inside Markdown, so `*.md` is excluded in `pyproject.toml`.
   - The README CI badge assumes the repo name `prior-auth-doc-intelligence`; change it if the repo name differs.
-- **Remaining M0 task 9:** run `alembic upgrade head` (asks first), `pre-commit install` (the user runs it), commit, create the public repo, push, and get CI green.
+- **M0 done** (commit `f514efe`, pushed). Repo: https://github.com/Vamsi1092/prior-auth-doc-intelligence. CI is green.
+- **M1 built, not yet committed:**
+  - `domain/{enums,facts,policy,canonical,rules}.py`
+  - the demo policy YAML
+  - `docs/policy-scope.md`
+  - `scripts/rules_demo.py`
+  - 119 tests passing
+- **M1 design choices to confirm with the user:**
+  - Within a leaf, an ambiguous fact (needs_review) outranks a merely unmet fact (insufficient). The plan's rule list had insufficient first.
+  - A fact only counts as ambiguous when resolving the ambiguity could make it pass.
+  - A month counts as 28 days, and durations are never summed across facts.
+  - A note about the opposite side alone already makes NI.5 conflicting.
+  - A negated fact is contextual and never contradicts.
+- **M2 built, not yet committed:**
+  - `src/priorauth/synthetic/{spec,generate}.py`, `scripts/generate_fixtures.py`
+  - five packets in `fixtures/cases/case_00{1..5}/` (`spec.yaml`, generated `docs/`, `labels.json`)
+  - `docs/annotation-guide.md`
+  - 164 tests passing
+  - Generation is byte-identical. The rule engine on the labelled facts reproduces every hand-written expected status.
+  - mypy treats `pymupdf` as untyped (an override in `pyproject.toml`), because its hints are partial.
+- **Pending:**
+  - `uv add "pyyaml>=6.0.5,<7"` and `uv add --group dev "types-pyyaml"`; until then, mypy complains about the yaml stubs (3 errors). `synthetic/generate.py` imports yaml at runtime, so it must be a declared dependency.
+  - Bump `setup-uv` to v7 in CI.
+  - The user signs off on the policy wording in `docs/policy-scope.md`.
 
 ## Next steps (M0, plan §7)
 
