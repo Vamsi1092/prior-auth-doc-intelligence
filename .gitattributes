@@ -1,0 +1,13 @@
+# Normalize text to LF so scripts behave the same in Linux containers and CI
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
