@@ -1,0 +1,11 @@
+Maple Grove Family Medicine (fictional)
+Follow-up Visit Note
+Patient: SYN-0003    Date of service: 10/30/2026
+
+F/U knee pain after PT.
+
+Exam: Rt knee: trace effusion, tender lateral joint line. Neurovascularly intact.
+
+A/P: Persistent knee pain despite PT. MRI requested.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

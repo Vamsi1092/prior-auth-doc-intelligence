@@ -1,0 +1,13 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0004    Date of service: 09/10/2026
+
+Pt c/o persistent L knee pain x 4 months, no inciting event.
+Denies swelling or locking. No night pain.
+
+Exam: L knee stable to varus/valgus stress, mild pain w/ deep flexion.
+
+Plan: Referral to physical therapy, 2x/wk for 6 weeks.
+Ibuprofen 600 mg TID prn w/ food.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

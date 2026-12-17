@@ -1,0 +1,12 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0003    Date of service: 08/25/2026
+
+S: L knee pain, ongoing since spring. Pain w/ squatting and kneeling.
+Works as a warehouse picker. No injury recalled.
+
+O: L knee - no effusion, crepitus w/ ROM, McMurray neg.
+
+A/P: L knee pain. Start PT. Acetaminophen prn.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

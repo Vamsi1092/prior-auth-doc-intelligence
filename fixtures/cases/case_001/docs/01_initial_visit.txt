@@ -1,0 +1,16 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0001    Date of service: 08/18/2026
+
+CC: L knee pain
+
+HPI: 52 y/o presents w/ ongoing left knee pain for approx. 3 months, worse w/ stairs
+and after prolonged standing. No known injury or fall. Denies locking or giving way.
+
+Exam: Left knee - mild medial joint line tenderness, no effusion. ROM full but
+painful at end range. Gait non-antalgic.
+
+Assessment: Chronic L knee pain, suspect early OA.
+Plan: Refer to physical therapy. Naproxen 500 mg BID prn. RTC 6-8 wks.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

@@ -1,0 +1,290 @@
+{
+  "case": {
+    "case_key": "case_004",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0004",
+    "request_date": "2026-11-05",
+    "scenario": "negation_planned_ambiguous_date",
+    "split": "dev",
+    "title": "Negation, planned PT never started, vague X-ray date"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "db80fc9b1e99f9a499d002350c40a9b93b43970468cac38553285a1605c988c1"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_followup_visit.pdf",
+      "format": "pdf",
+      "sha256": "fd6eadeaa85d4b0d216a29ecdfeb614d199457e7fbb7c1fabf760254cb9c54fa"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_mri_order.txt",
+      "format": "txt",
+      "sha256": "9e4cb318abc9e30a51c819a76d34a970b9332f904cddea1246ca74558b6aaa33"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "insufficient",
+    "NI.3": "supported",
+    "NI.4": "needs_review",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "persistent left knee pain for 4 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "persistent L knee pain",
+      "span": [
+        111,
+        133
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "swelling denied",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": true,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Denies swelling",
+      "span": [
+        165,
+        180
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "physical therapy referral, 6 weeks planned",
+        "duration": {
+          "unit": "week",
+          "value": 6
+        },
+        "duration_text": "6 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Referral to physical therapy, 2x/wk for 6 weeks",
+      "span": [
+        285,
+        332
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "physical therapy never started",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": true,
+        "response": null,
+        "temporal_state": "historical",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "PT was never started",
+      "span": [
+        128,
+        148
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "ibuprofen for the past 2 weeks",
+        "duration": {
+          "unit": "week",
+          "value": 2
+        },
+        "duration_text": "the past 2 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "medication"
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "ibuprofen 600 mg for the past 2 weeks",
+      "span": [
+        186,
+        223
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ibuprofen has not helped",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "no_improvement",
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "states ibuprofen has not helped the knee pain",
+      "span": [
+        225,
+        270
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "continuing left knee pain",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E7",
+      "match_count": 1,
+      "quote": "Continues to have L knee pain",
+      "span": [
+        272,
+        301
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": "relative date with no anchor; cannot be converted to a calendar date",
+        "body_site": "knee",
+        "date_text": "a few weeks ago",
+        "description": "left knee X-ray at an outside facility, vague date",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E8",
+      "match_count": 1,
+      "quote": "X-ray of the left knee done \"a few weeks ago\"",
+      "span": [
+        324,
+        369
+      ]
+    },
+    {
+      "file": "03_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E9",
+      "match_count": 1,
+      "quote": "MRI LEFT KNEE WITHOUT CONTRAST",
+      "span": [
+        107,
+        137
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

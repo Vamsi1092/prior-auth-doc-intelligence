@@ -1,0 +1,15 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0002    Date of service: 09/02/2026
+
+Chief complaint: knee
+
+HPI: 47 yo with ongoing left knee discomfort, gradual onset over the summer.
+Aching, worse at end of day. No trauma. No fevers.
+
+PMH: HTN, controlled. Meds: lisinopril 10 mg daily.
+
+Assessment/Plan: L knee pain, likely patellofemoral. Advised home exercises, handout
+given. Return if not better.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

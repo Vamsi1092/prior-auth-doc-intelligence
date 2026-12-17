@@ -1,0 +1,109 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# The PRD's example: exercises with no stated duration, and no response assessment.
+case:
+  case_key: case_002
+  patient_ref: SYN-0002
+  title: Exercises without duration, no response note (PRD example)
+  scenario: insufficient_and_not_found
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-11-10
+  split: dev
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-09-02
+    body: |
+      Chief complaint: knee
+
+      HPI: 47 yo with [[E1|ongoing left knee discomfort]], gradual onset over the summer.
+      Aching, worse at end of day. No trauma. No fevers.
+
+      PMH: HTN, controlled. Meds: lisinopril 10 mg daily.
+
+      Assessment/Plan: L knee pain, likely patellofemoral. Advised home exercises, handout
+      given. Return if not better.
+
+  - file: 02_followup_note.pdf
+    format: pdf
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-10-21
+    body: |
+      Reason for visit: BP check, knee f/u.
+
+      Pt states [[E2|exercises were undertaken at home]] as advised.
+
+      BP 128/80. HR 72. Lisinopril continued.
+
+      Plan: obtain MRI of L knee. Labs in 3 months.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-10-01
+    body: |
+      [[E3|XR LEFT KNEE 2 VIEWS - 1 Oct 2026]]
+
+      History: left knee pain.
+
+      Findings: Joint spaces preserved. No fracture. Small enthesophyte at the superior
+      patella.
+
+      Impression: No acute osseous abnormality.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-10
+    body: |
+      ORDER: [[E4|MRI L KNEE W/O CONTRAST]]
+      Dx: Left knee pain.
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: ongoing left knee discomfort
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: home exercises undertaken, no dates or duration
+    treatment_kind: home_exercise
+    temporal_state: completed
+  - marker: E3
+    fact_type: imaging_study
+    description: left knee X-ray, 2 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 1 Oct 2026
+    event_date: 2026-10-01
+  - marker: E4
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_followup_note.pdf: {outcome: processed}
+    03_xray_report.pdf: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing left knee discomfort."}
+    NI.2: {status: insufficient, why: "E2 says exercises were done but gives no dates or duration, so 28 days cannot be established."}
+    NI.3: {status: not_found, why: "No document describes how the knee responded to the exercises."}
+    NI.4: {status: supported, why: "E3 is a left knee X-ray dated 1 Oct 2026, 40 days before the 11/10/2026 request."}
+    NI.5: {status: supported, why: "E1 and E3 both refer to the left knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

@@ -1,0 +1,251 @@
+{
+  "case": {
+    "case_key": "case_001",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0001",
+    "request_date": "2026-11-03",
+    "scenario": "supported",
+    "split": "dev",
+    "title": "All requirements documented"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_initial_visit.txt",
+      "format": "txt",
+      "sha256": "86a1d503aa9712235c7d4c443698663900370393985413d64413ee4c22767e71"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_discharge.pdf",
+      "format": "pdf",
+      "sha256": "3e428d664189b54c010b351a4c6ace44355dd13272dd8b3485575896a76fbd0b"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "e43178e829d24d0f489c62e785f8e614ecdd0f12121ddbab2e48aca4d58a34da"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_followup_visit.txt",
+      "format": "txt",
+      "sha256": "35842d2cecc0bb9264f395766c2608fd87b2b372d2549c6706b4317b93c52e87"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "05_mri_order.txt",
+      "format": "txt",
+      "sha256": "12161c0d5a72782bbd128fb5086deedeb759ed357098692d30bc38aa1cb155ba"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_initial_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing left knee pain for about 3 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "ongoing left knee pain for approx. 3 months",
+      "span": [
+        144,
+        187
+      ]
+    },
+    {
+      "file": "01_initial_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "left medial joint line tenderness",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Left knee - mild medial joint line tenderness",
+      "span": [
+        296,
+        341
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 6 weeks of physical therapy",
+        "duration": {
+          "unit": "week",
+          "value": 6
+        },
+        "duration_text": "6 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Pt completed 6 weeks of PT",
+      "span": [
+        186,
+        212
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "no meaningful improvement after therapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": "no_improvement",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Pt reports no meaningful improvement in L knee pain after therapy",
+      "span": [
+        307,
+        372
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "10/14/2026",
+        "description": "left knee X-ray, 3 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-14",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "XR KNEE LEFT 3 VIEWS, DATE OF EXAM: 10/14/2026",
+      "span": [
+        105,
+        151
+      ]
+    },
+    {
+      "file": "04_followup_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "continuing left knee pain",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "Continues to have L knee pain",
+      "span": [
+        175,
+        204
+      ]
+    },
+    {
+      "file": "05_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E7",
+      "match_count": 1,
+      "quote": "MRI KNEE LEFT WITHOUT CONTRAST",
+      "span": [
+        107,
+        137
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

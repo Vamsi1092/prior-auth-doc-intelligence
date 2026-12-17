@@ -1,0 +1,12 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0005    Date of service: 09/15/2026
+
+HPI: Right knee pain, ongoing for 5 months. Recreational runner, stopped running
+in June because of the pain. No swelling, no instability.
+
+Exam: R knee mild tenderness over the medial joint line; full ROM.
+
+Plan: supervised home exercise program; X-ray R knee.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

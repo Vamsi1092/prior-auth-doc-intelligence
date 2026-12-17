@@ -1,0 +1,16 @@
+Maple Grove Family Medicine (fictional)
+Follow-up Visit Note
+Patient: SYN-0001    Date of service: 10/28/2026
+
+F/U L knee pain.
+
+Interval hx: Completed PT (6 wks) without benefit. Continues to have L knee pain
+daily, now limiting walking more than 15 min.
+HPI (copied forward from 08/18/2026): 52 y/o presents w/ ongoing left knee pain for
+approx. 3 months, worse w/ stairs.
+
+Imaging: XR 10/14/2026 reviewed - mild medial OA.
+
+Plan: MRI left knee w/o contrast to evaluate for meniscal pathology. Order placed.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

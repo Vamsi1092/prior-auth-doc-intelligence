@@ -1,0 +1,153 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+case:
+  case_key: case_001
+  patient_ref: SYN-0001
+  title: All requirements documented
+  scenario: supported
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-11-03
+  split: dev
+
+documents:
+  - file: 01_initial_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-08-18
+    body: |
+      CC: L knee pain
+
+      HPI: 52 y/o presents w/ [[E1|ongoing left knee pain for approx. 3 months]], worse w/ stairs
+      and after prolonged standing. No known injury or fall. Denies locking or giving way.
+
+      Exam: [[E2|Left knee - mild medial joint line tenderness]], no effusion. ROM full but
+      painful at end range. Gait non-antalgic.
+
+      Assessment: Chronic L knee pain, suspect early OA.
+      Plan: Refer to physical therapy. Naproxen 500 mg BID prn. RTC 6-8 wks.
+
+  - file: 02_pt_discharge.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physical Therapy Discharge Summary
+    date: 2026-10-09
+    body: |
+      Dx: Left knee pain (M25.562)
+      Visits attended: 12 (2x/wk)
+
+      Summary: [[E3|Pt completed 6 weeks of PT]] focusing on quad strengthening, hip abductor
+      work and a home exercise program (HEP).
+
+      Outcome: [[E4|Pt reports no meaningful improvement in L knee pain after therapy]];
+      NPRS 6/10 at initial eval and 6/10 at discharge.
+
+      Plan: D/C to HEP. Recommend f/u with referring provider.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-10-14
+    body: |
+      EXAM: [[E5|XR KNEE LEFT 3 VIEWS, DATE OF EXAM: 10/14/2026]]
+
+      CLINICAL HISTORY: Chronic left knee pain.
+
+      FINDINGS: Mild narrowing of the medial compartment. No fracture or dislocation.
+      No joint effusion.
+
+      IMPRESSION: Mild medial compartment osteoarthritis, left knee.
+
+  - file: 04_followup_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-10-28
+    body: |
+      F/U L knee pain.
+
+      Interval hx: Completed PT (6 wks) without benefit. [[E6|Continues to have L knee pain]]
+      daily, now limiting walking more than 15 min.
+      HPI (copied forward from 08/18/2026): 52 y/o presents w/ ongoing left knee pain for
+      approx. 3 months, worse w/ stairs.
+
+      Imaging: XR 10/14/2026 reviewed - mild medial OA.
+
+      Plan: MRI left knee w/o contrast to evaluate for meniscal pathology. Order placed.
+
+  - file: 05_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-03
+    body: |
+      ORDER: [[E7|MRI KNEE LEFT WITHOUT CONTRAST]]
+      Indication: Persistent left knee pain > 3 months despite 6 weeks of PT;
+      XR 10/14/2026 mild OA.
+      Ordering provider: Dr. A. Placeholder (fictional)
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: ongoing left knee pain for about 3 months
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: physical_exam_finding
+    description: left medial joint line tenderness
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: conservative_treatment
+    description: completed 6 weeks of physical therapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 6 weeks
+    duration: {value: 6, unit: week}
+  - marker: E4
+    fact_type: treatment_response
+    description: no meaningful improvement after therapy
+    body_site: knee
+    laterality: left
+    response: no_improvement
+    temporal_state: completed
+  - marker: E5
+    fact_type: imaging_study
+    description: left knee X-ray, 3 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 10/14/2026
+    event_date: 2026-10-14
+  - marker: E6
+    fact_type: symptom
+    description: continuing left knee pain
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E7
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_initial_visit.txt: {outcome: processed}
+    02_pt_discharge.pdf: {outcome: processed}
+    03_xray_report.pdf: {outcome: processed}
+    04_followup_visit.txt: {outcome: processed}
+    05_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 and E6 document current (ongoing) left knee pain."}
+    NI.2: {status: supported, why: "E3 states 6 weeks (42 days) of completed physical therapy, above 28 days."}
+    NI.3: {status: supported, why: "E4 states no meaningful improvement after therapy."}
+    NI.4: {status: supported, why: "E5 is a left knee X-ray dated 10/14/2026, 20 days before the 11/03/2026 request."}
+    NI.5: {status: supported, why: "Every side-bearing note (E1, E2, E5, E6) refers to the left knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

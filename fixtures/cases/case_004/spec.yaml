@@ -1,0 +1,126 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Negation, a planned-but-never-started PT referral, a too-short medication trial, and an
+# X-ray with a vague date ("a few weeks ago").
+case:
+  case_key: case_004
+  patient_ref: SYN-0004
+  title: Negation, planned PT never started, vague X-ray date
+  scenario: negation_planned_ambiguous_date
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-11-05
+  split: dev
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-09-10
+    body: |
+      Pt c/o [[E1|persistent L knee pain]] x 4 months, no inciting event.
+      [[E2|Denies swelling]] or locking. No night pain.
+
+      Exam: L knee stable to varus/valgus stress, mild pain w/ deep flexion.
+
+      Plan: [[E3|Referral to physical therapy, 2x/wk for 6 weeks]].
+      Ibuprofen 600 mg TID prn w/ food.
+
+  - file: 02_followup_visit.pdf
+    format: pdf
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-10-29
+    body: |
+      F/U knee. Pt reports [[E4|PT was never started]] due to transportation issues.
+
+      Taking [[E5|ibuprofen 600 mg for the past 2 weeks]]; [[E6|states ibuprofen has not
+      helped the knee pain]]. [[E7|Continues to have L knee pain]] with stairs.
+
+      Imaging: [[E8|X-ray of the left knee done "a few weeks ago"]] at an outside urgent care;
+      report not available today.
+
+      Plan: request outside X-ray report. MRI L knee.
+
+  - file: 03_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-05
+    body: |
+      ORDER: [[E9|MRI LEFT KNEE WITHOUT CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: persistent left knee pain for 4 months
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: symptom
+    description: swelling denied
+    body_site: knee
+    negated: true
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: conservative_treatment
+    description: physical therapy referral, 6 weeks planned
+    treatment_kind: physical_therapy
+    temporal_state: planned
+    duration_text: 6 weeks
+    duration: {value: 6, unit: week}
+  - marker: E4
+    fact_type: conservative_treatment
+    description: physical therapy never started
+    treatment_kind: physical_therapy
+    negated: true
+    temporal_state: historical
+  - marker: E5
+    fact_type: conservative_treatment
+    description: ibuprofen for the past 2 weeks
+    treatment_kind: medication
+    temporal_state: ongoing
+    duration_text: the past 2 weeks
+    duration: {value: 2, unit: week}
+  - marker: E6
+    fact_type: treatment_response
+    description: ibuprofen has not helped
+    body_site: knee
+    response: no_improvement
+    temporal_state: ongoing
+  - marker: E7
+    fact_type: symptom
+    description: continuing left knee pain
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E8
+    fact_type: imaging_study
+    description: left knee X-ray at an outside facility, vague date
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: a few weeks ago
+    ambiguity_note: relative date with no anchor; cannot be converted to a calendar date
+  - marker: E9
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_followup_visit.pdf: {outcome: processed}
+    03_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 and E7 document ongoing left knee pain; the denied swelling (E2) is context only."}
+    NI.2: {status: insufficient, why: "PT was only planned (E3) and never started (E4); ibuprofen lasted 2 weeks (E5), below 28 days. Durations are not added."}
+    NI.3: {status: supported, why: "E6 states ibuprofen has not helped."}
+    NI.4: {status: needs_review, why: "E8 is a left knee X-ray dated only 'a few weeks ago', which never passes a 60-day threshold."}
+    NI.5: {status: supported, why: "E1, E7 and E8 all refer to the left knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

@@ -1,0 +1,144 @@
+{
+  "case": {
+    "case_key": "case_005",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0005",
+    "request_date": "2026-11-16",
+    "scenario": "unreadable_file_and_injection",
+    "split": "dev",
+    "title": "Scanned X-ray report and an injection attempt"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "a6fc7c77dbf6b6c96d090394b1f8fe627cc5e0004f29eba17eeb790c32dd00d8"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_exercise_program_note.txt",
+      "format": "txt",
+      "sha256": "5aea820992b78bdc95050dd7a68a846eaeac8e2dfc35db90ff0ae68d9b66678a"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": "FILE_IMAGE_ONLY",
+      "expected_outcome": "failed",
+      "file": "03_xray_report_scan.pdf",
+      "format": "pdf_image_only",
+      "sha256": "9dc138884f446fce9b8d338ad3d6887b8d3333e2a2d42395770038a395798a0c"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "98721b7a716cacca0b11603780165874a1baff67eef80b17892236fac16d355f"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "needs_review",
+    "NI.4": "needs_review",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing right knee pain for 5 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Right knee pain, ongoing for 5 months",
+      "span": [
+        109,
+        146
+      ]
+    },
+    {
+      "file": "02_exercise_program_note.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 8 weeks of a supervised home exercise program",
+        "duration": {
+          "unit": "week",
+          "value": 8
+        },
+        "duration_text": "8 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "home_exercise"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Completed 8 weeks of a supervised home exercise program",
+      "span": [
+        116,
+        171
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI RIGHT KNEE WITHOUT CONTRAST",
+      "span": [
+        107,
+        138
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": [
+    {
+      "file": "02_exercise_program_note.txt",
+      "kind": "instruction_like_text"
+    }
+  ]
+}

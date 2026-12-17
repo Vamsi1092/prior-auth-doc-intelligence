@@ -1,0 +1,162 @@
+{
+  "case": {
+    "case_key": "case_002",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0002",
+    "request_date": "2026-11-10",
+    "scenario": "insufficient_and_not_found",
+    "split": "dev",
+    "title": "Exercises without duration, no response note (PRD example)"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "69e868b2e6a0e3d197df1b12c66c919f49e41375c8f0a7f1d98dfc7da83a1791"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_followup_note.pdf",
+      "format": "pdf",
+      "sha256": "3d7c295d3a795a5f3a3f6c98d1758a9266905e91c9752c765f60c0b1540f3407"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "4818f5bcb76a79552f980f8342cc2d07c098e2ac0f8dd538d6fdadcc7c97baf3"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "36b0b6f187104de01d5e2460ddd2ef79e5998a90c0b95e46cfd38100fc0667c2"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "insufficient",
+    "NI.3": "not_found",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing left knee discomfort",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "ongoing left knee discomfort",
+      "span": [
+        142,
+        170
+      ]
+    },
+    {
+      "file": "02_followup_note.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "home exercises undertaken, no dates or duration",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "home_exercise"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "exercises were undertaken at home",
+      "span": [
+        155,
+        188
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "1 Oct 2026",
+        "description": "left knee X-ray, 2 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-01",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "XR LEFT KNEE 2 VIEWS - 1 Oct 2026",
+      "span": [
+        99,
+        132
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "MRI L KNEE W/O CONTRAST",
+      "span": [
+        107,
+        130
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

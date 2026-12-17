@@ -1,0 +1,8 @@
+Maple Grove Family Medicine (fictional)
+Imaging Order
+Patient: SYN-0003    Date of service: 11/12/2026
+
+ORDER: MRI KNEE LEFT W/O CONTRAST
+Reason: knee pain, failed PT.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

@@ -1,0 +1,225 @@
+{
+  "case": {
+    "case_key": "case_003",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0003",
+    "request_date": "2026-11-12",
+    "scenario": "conflicting_laterality",
+    "split": "dev",
+    "title": "Order says left, a note examines the right knee"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "ab13b91916cb8310823fba850698346e38d9592569820da07306a5d50abad573"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_progress.pdf",
+      "format": "pdf",
+      "sha256": "befda7697e4e6d9013e88284945cd7d82ba87909c6f595957b73e06c78e7a149"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "43b2573744e5498f253d870034f4bfab7b7bd694d3f8499a8e0927c31c7d96db"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_followup_visit.txt",
+      "format": "txt",
+      "sha256": "abac0071949445ba5613df08f9f15421a21f25535c993482faada8997ffb7859"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "05_mri_order.txt",
+      "format": "txt",
+      "sha256": "68323985ae979ee5237408fd569ad601e2a9f2228c1c14fa7cc974bacbbbfda2"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "conflicting"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing left knee pain since spring",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "L knee pain, ongoing since spring",
+      "span": [
+        107,
+        140
+      ]
+    },
+    {
+      "file": "02_pt_progress.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "4 weeks of physical therapy completed",
+        "duration": {
+          "unit": "week",
+          "value": 4
+        },
+        "duration_text": "4 wks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "PT x4 wks completed",
+      "span": [
+        132,
+        151
+      ]
+    },
+    {
+      "file": "02_pt_progress.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "pain improved slightly with therapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "improved",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "reports pain improved slightly with therapy",
+      "span": [
+        225,
+        268
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "2026-10-20",
+        "description": "left knee X-ray, 3 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-20",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "XR KNEE LT, 3 VIEWS. DOS: 2026-10-20",
+      "span": [
+        99,
+        135
+      ]
+    },
+    {
+      "file": "04_followup_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee trace effusion and lateral joint line tenderness",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "Rt knee: trace effusion, tender lateral joint line",
+      "span": [
+        137,
+        187
+      ]
+    },
+    {
+      "file": "05_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI KNEE LEFT W/O CONTRAST",
+      "span": [
+        107,
+        133
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}
