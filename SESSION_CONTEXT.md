@@ -54,6 +54,24 @@ Read this first when continuing on another machine. It summarizes the first Clau
   - Then make the first commit. Message suggestion: "Project setup: PRD, technical plan, Claude Code config".
 - **M0 (Foundation) has just started.** Python 3.13.18 was installed via `uv` on the *old* machine only.
 
+## Progress update (2026-12-17, second machine)
+
+- **GitHub:** personal account `Vamsi1092` (the work account was logged out). The repo-local git identity uses the noreply email `105736573+Vamsi1092@users.noreply.github.com`. First commit `872d96f` is done; nothing has been pushed and no GitHub repo exists yet.
+- **M0 task 0 done:** `pyproject.toml` (runtime dependencies plus the `ui` and `dev` groups), `uv.lock`, `.python-version`, `src/priorauth/`. `uv sync --all-groups` works on Python 3.13.18.
+- **M0 task 1 done:** `docker-compose.yml`, `docker/postgres/init.sql`, `.env.example`. The `db` container is healthy, and both databases have the `langgraph` schema.
+- **Deviation from plan §9.3/§9.4: host port 5433, not 5432.** A native PostgreSQL on the dev machine already listens on 5432. The port is configurable through `POSTGRES_HOST_PORT`.
+- **Postgres 18 volume:** verified. The image declares `/var/lib/postgresql` as its volume, with `PGDATA=/var/lib/postgresql/18/docker`.
+- **M0 tasks 2–8 written and verified locally (not yet committed):**
+  - app skeleton and `/health` (200 when the db is up, 503 when it is down, no credentials in the body)
+  - Alembic (no revisions yet; the URL comes from settings; the `langgraph` schema is excluded)
+  - 21 tests passing; ruff, format and mypy (strict) are clean
+  - pre-commit config, Dockerfile (non-root, `--locked --no-dev`), compose `api` service under profile `full`
+  - CI workflow, README stub, LICENSE (official AGPL-3.0 text; SHA-256 `0D96A4FF…ABCB0`)
+- **Notes:**
+  - Ruff 0.17 formats code blocks inside Markdown, so `*.md` is excluded in `pyproject.toml`.
+  - The README CI badge assumes the repo name `prior-auth-doc-intelligence`; change it if the repo name differs.
+- **Remaining M0 task 9:** run `alembic upgrade head` (asks first), `pre-commit install` (the user runs it), commit, create the public repo, push, and get CI green.
+
 ## Next steps (M0, plan §7)
 
 1. On the new machine:

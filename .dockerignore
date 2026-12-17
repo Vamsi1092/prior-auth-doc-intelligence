@@ -1,0 +1,22 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.claude
+.venv
+.env
+.env.*
+**/__pycache__
+**/*.py[cod]
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.coverage
+htmlcov
+data
+.cache
+docs
+tests
+eval/results
+*.docx
+Dockerfile
+docker-compose.yml

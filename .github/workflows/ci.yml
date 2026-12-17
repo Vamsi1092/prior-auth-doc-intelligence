@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: priorauth
+          POSTGRES_PASSWORD: priorauth
+          POSTGRES_DB: priorauth
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U priorauth -d priorauth"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+
+    # No secrets and no paid API calls in CI: demo mode only.
+    env:
+      APP_ENV: ci
+      EXECUTION_MODE: demo
+      DATABASE_URL: postgresql+psycopg://priorauth:priorauth@127.0.0.1:5433/priorauth
+      TEST_DATABASE_URL: postgresql+psycopg://priorauth:priorauth@127.0.0.1:5433/priorauth_test
+      CHECKPOINT_DB_URL: postgresql://priorauth:priorauth@127.0.0.1:5433/priorauth?options=-csearch_path%3Dlanggraph
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.17"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Lint and format
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Type-check
+        run: uv run mypy
+
+      - name: Create test database and langgraph schema
+        env:
+          PGPASSWORD: priorauth
+        run: psql -h 127.0.0.1 -p 5433 -U priorauth -d priorauth -v ON_ERROR_STOP=1 -f docker/postgres/init.sql
+
+      - name: Migrations
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+
+      - name: Tests
+        run: uv run pytest --cov --cov-report=term

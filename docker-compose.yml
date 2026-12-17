@@ -1,0 +1,53 @@
+# Local development stack.
+# Day to day: `docker compose up -d db` (Postgres only); Python runs on the host via `uv run`.
+# The api / worker / ui services (profile "full") are added with the Dockerfile in a later M0 task.
+
+name: priorauth
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-priorauth}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-priorauth}
+      POSTGRES_DB: ${POSTGRES_DB:-priorauth}
+    ports:
+      # Loopback only. Host port 5433 because a native PostgreSQL already uses 5432 on the dev machine.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql/<major>/docker, so mount the parent.
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  # Whole stack in containers (demos, video): `docker compose --profile full up --build`.
+  # worker and ui services join this profile in later milestones.
+  api:
+    profiles: ["full"]
+    build: .
+    image: priorauth-app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside the compose network the database is `db:5432`, not the host port.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}
+      CHECKPOINT_DB_URL: postgresql://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}?options=-csearch_path%3Dlanggraph
+      STORAGE_DIR: /app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - appdata:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  appdata:
