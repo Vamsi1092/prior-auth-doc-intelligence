@@ -63,6 +63,7 @@ class CaseInputs:
     instruction_like: tuple[str, ...]  # files with instruction-like text (§5.6 step 7)
     case: CaseContext
     expected: dict[str, Status]  # leaf requirement -> labelled status
+    group: str = ""  # base-note family; variants of one family share a split (plan §8.1)
 
 
 def load_policy(path: Path = POLICY_PATH) -> Policy:
@@ -138,6 +139,7 @@ def load_case(case_dir: Path, *, max_pages: int = 50) -> CaseInputs:
             request_date=date.fromisoformat(meta["request_date"]),
         ),
         expected={k: Status(v) for k, v in labels["expected_findings"].items()},
+        group=str(meta.get("group") or case_key),
     )
 
 
@@ -188,6 +190,9 @@ class CaseResult:
     error_code: str | None = None
     error_message: str | None = None
     findings: tuple[dict[str, Any], ...] = field(default=(), repr=False)
+    # The validated facts that reached the rule engine (for error analysis, plan §8.7).
+    facts: tuple[dict[str, Any], ...] = field(default=(), repr=False)
+    group: str = ""
 
     @property
     def mismatches(self) -> dict[str, tuple[str, str]]:
@@ -322,7 +327,13 @@ def run_case(inputs: CaseInputs, extractor: FactExtractor, policy: Policy) -> Ca
                 "status": f.status.value,
                 "supports": list(f.supports),
                 "contradicts": list(f.contradicts),
+                "explanation": f.explanation,
+                "calculation": f.calculation,
             }
             for f in findings
         ),
+        facts=tuple(
+            f.model_dump(mode="json", exclude_none=True, exclude={"segment_id"}) for f in facts
+        ),
+        group=inputs.group,
     )

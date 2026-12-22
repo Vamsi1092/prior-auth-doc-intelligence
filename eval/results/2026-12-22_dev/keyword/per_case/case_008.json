@@ -1,0 +1,272 @@
+{
+  "calls": [
+    {
+      "attempt": 0,
+      "cache_hit": false,
+      "call_key": "ed8ade57327912c20bad08a2622d2dbc37ba4e01e7fd28f59e4b82ebb542fe9f",
+      "duration_ms": 0,
+      "facts": 4,
+      "model_id": "keyword-baseline-v1",
+      "prompt_version": null,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "case_key": "case_008",
+  "citations": {
+    "emitted": 4,
+    "emitted_invalid": 0,
+    "exact": 4,
+    "fuzzy": 0,
+    "invalid_reference": 0,
+    "not_found": 0,
+    "total": 4
+  },
+  "error_code": null,
+  "error_message": null,
+  "expected": {
+    "AI.1": "supported",
+    "NI.1": "not_applicable",
+    "NI.2": "not_applicable",
+    "NI.3": "not_applicable",
+    "NI.4": "not_applicable",
+    "NI.5": "not_applicable"
+  },
+  "facts": [
+    {
+      "body_site": "knee",
+      "description": "knee swelling",
+      "document_id": "01_urgent_care.txt",
+      "fact_id": "F1",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "HPI: 24 yo who twisted L knee playing basketball on 11/07/2026, felt a pop, swelling within hours.",
+      "temporal_state": "unknown"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee injury",
+      "document_id": "01_urgent_care.txt",
+      "fact_id": "F2",
+      "fact_type": "injury_event",
+      "laterality": "left",
+      "negated": false,
+      "quote": "HPI: 24 yo who twisted L knee playing basketball on 11/07/2026, felt a pop, swelling within hours.",
+      "temporal_state": "historical"
+    },
+    {
+      "description": "bracing",
+      "document_id": "01_urgent_care.txt",
+      "fact_id": "F3",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Plan: hinged brace, crutches, orthopedics referral.",
+      "temporal_state": "planned",
+      "treatment_kind": "bracing"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee injury",
+      "document_id": "02_mri_order.txt",
+      "fact_id": "F4",
+      "fact_type": "injury_event",
+      "laterality": "left",
+      "negated": false,
+      "quote": "ORDER: MRI LEFT KNEE W/O CONTRAST Indication: acute twisting injury, r/o ACL tear.",
+      "temporal_state": "historical"
+    }
+  ],
+  "facts_returned": 4,
+  "facts_valid": 4,
+  "findings": [
+    {
+      "calculation": {
+        "children": {
+          "GATE.AI": "supported",
+          "GATE.NI": "not_applicable"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Supported: every applicable sub-requirement is supported.",
+      "requirement_id": "ROOT",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "applies": false,
+        "case_value": "acute_injury",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "non_injury_persistent_pain"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: the case pathway is acute_injury, not non_injury_persistent_pain.",
+      "requirement_id": "GATE.NI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "all",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI.1",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI.2",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI.3",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI.4",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.NI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.NI).",
+      "requirement_id": "NI.5",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "applies": true,
+        "case_value": "acute_injury",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "acute_injury"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Supported: applies because the case pathway is acute_injury; follows AI.",
+      "requirement_id": "GATE.AI",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "children": {
+          "AI.1": "supported"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Supported: every applicable sub-requirement is supported.",
+      "requirement_id": "AI",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "facts": [
+          {
+            "fact_id": "F2",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "historical"
+          },
+          {
+            "fact_id": "F4",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "historical"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": "knee",
+          "fact_type": "injury_event",
+          "require_known_response": false,
+          "temporal_states": null
+        },
+        "rule": "fact_present"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F2, F4 (meets every constraint).",
+      "requirement_id": "AI.1",
+      "status": "supported",
+      "supports": [
+        "F2",
+        "F4"
+      ]
+    }
+  ],
+  "group": "g_dev_acute",
+  "instruction_like": [],
+  "mismatches": {},
+  "predicted": {
+    "AI.1": "supported",
+    "NI.1": "not_applicable",
+    "NI.2": "not_applicable",
+    "NI.3": "not_applicable",
+    "NI.4": "not_applicable",
+    "NI.5": "not_applicable"
+  },
+  "scenario": "acute_injury_pathway",
+  "split": "dev",
+  "unreadable": []
+}

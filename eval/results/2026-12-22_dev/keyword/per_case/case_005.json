@@ -1,0 +1,427 @@
+{
+  "calls": [
+    {
+      "attempt": 0,
+      "cache_hit": false,
+      "call_key": "7f822a8a1afa4e84ac2c568337e31dec96e503ae15a68d39c9f7deb6de46d7d0",
+      "duration_ms": 1,
+      "facts": 5,
+      "model_id": "keyword-baseline-v1",
+      "prompt_version": null,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "case_key": "case_005",
+  "citations": {
+    "emitted": 5,
+    "emitted_invalid": 0,
+    "exact": 5,
+    "fuzzy": 0,
+    "invalid_reference": 0,
+    "not_found": 0,
+    "total": 5
+  },
+  "error_code": null,
+  "error_message": null,
+  "expected": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "needs_review",
+    "NI.4": "needs_review",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "01_office_visit.txt",
+      "fact_id": "F1",
+      "fact_type": "symptom",
+      "laterality": "right",
+      "negated": false,
+      "quote": "HPI: Right knee pain, ongoing for 5 months.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "description": "home exercise",
+      "document_id": "01_office_visit.txt",
+      "fact_id": "F2",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Plan: supervised home exercise program;",
+      "temporal_state": "planned",
+      "treatment_kind": "home_exercise"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee radiograph",
+      "document_id": "01_office_visit.txt",
+      "fact_id": "F3",
+      "fact_type": "imaging_study",
+      "imaging_modality": "xray",
+      "laterality": "right",
+      "negated": false,
+      "quote": "X-ray R knee.",
+      "temporal_state": "unknown"
+    },
+    {
+      "description": "physical therapy",
+      "document_id": "02_exercise_program_note.txt",
+      "fact_id": "F4",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Riverbend Physical Therapy (fictional) Home Exercise Program Check-in Patient: SYN-0005 Date of service: 10/27/2026",
+      "temporal_state": "unknown",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "description": "home exercise",
+      "document_id": "02_exercise_program_note.txt",
+      "duration": {
+        "unit": "week",
+        "value": 8
+      },
+      "duration_text": "8 weeks",
+      "fact_id": "F5",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Completed 8 weeks of a supervised home exercise program (weekly check-ins).",
+      "temporal_state": "completed",
+      "treatment_kind": "home_exercise"
+    }
+  ],
+  "facts_returned": 5,
+  "facts_valid": 5,
+  "findings": [
+    {
+      "calculation": {
+        "children": {
+          "GATE.AI": "not_applicable",
+          "GATE.NI": "needs_review"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Needs review: determined by GATE.NI.",
+      "requirement_id": "ROOT",
+      "status": "needs_review",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "applies": true,
+        "case_value": "non_injury_persistent_pain",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "non_injury_persistent_pain"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Needs review: applies because the case pathway is non_injury_persistent_pain; follows NI.",
+      "requirement_id": "GATE.NI",
+      "status": "needs_review",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "children": {
+          "NI.1": "supported",
+          "NI.2": "supported",
+          "NI.3": "needs_review",
+          "NI.4": "needs_review",
+          "NI.5": "supported"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Needs review: determined by NI.3, NI.4.",
+      "requirement_id": "NI",
+      "status": "needs_review",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "coverage": {
+          "original_status": "supported",
+          "status_changed": false,
+          "unreadable_documents": [
+            "03_xray_report_scan.pdf"
+          ]
+        },
+        "facts": [
+          {
+            "fact_id": "F1",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": "knee",
+          "fact_type": "symptom",
+          "require_known_response": false,
+          "temporal_states": [
+            "ongoing"
+          ]
+        },
+        "rule": "fact_present"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F1 (meets every constraint).",
+      "requirement_id": "NI.1",
+      "status": "supported",
+      "supports": [
+        "F1"
+      ]
+    },
+    {
+      "calculation": {
+        "coverage": {
+          "original_status": "supported",
+          "status_changed": false,
+          "unreadable_documents": [
+            "03_xray_report_scan.pdf"
+          ]
+        },
+        "durations_summed": false,
+        "facts": [
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F2",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "planned"
+          },
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F4",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "unknown"
+          },
+          {
+            "duration_days": 56,
+            "duration_unit": "week",
+            "duration_value": 8,
+            "fact_id": "F5",
+            "meets_minimum": true,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "completed"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": null,
+          "fact_type": "conservative_treatment",
+          "min_days": 28,
+          "temporal_states": [
+            "completed",
+            "ongoing"
+          ]
+        },
+        "rule": "explicit_duration_at_least"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F5 (meets every constraint).",
+      "requirement_id": "NI.2",
+      "status": "supported",
+      "supports": [
+        "F5"
+      ]
+    },
+    {
+      "calculation": {
+        "coverage": {
+          "original_status": "not_found",
+          "status_changed": true,
+          "unreadable_documents": [
+            "03_xray_report_scan.pdf"
+          ]
+        },
+        "facts": [],
+        "kind": "leaf",
+        "params": {
+          "body_site": null,
+          "fact_type": "treatment_response",
+          "require_known_response": true,
+          "temporal_states": null
+        },
+        "rule": "fact_present"
+      },
+      "contradicts": [],
+      "explanation": "Needs review: Not found: no related documentation was found in the processed documents. Not every document could be read (03_xray_report_scan.pdf), so this gap cannot be confirmed.",
+      "requirement_id": "NI.3",
+      "status": "needs_review",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "coverage": {
+          "original_status": "insufficient",
+          "status_changed": true,
+          "unreadable_documents": [
+            "03_xray_report_scan.pdf"
+          ]
+        },
+        "facts": [
+          {
+            "date_text_present": false,
+            "days_before_request": null,
+            "event_date": null,
+            "fact_id": "F3",
+            "max_days": 60,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "undated",
+            "request_date": "2026-11-16",
+            "temporal_state": "unknown"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": "knee",
+          "fact_type": "imaging_study",
+          "imaging_modality": "xray",
+          "max_days": 60
+        },
+        "rule": "event_within_days_before_request"
+      },
+      "contradicts": [],
+      "explanation": "Needs review: Insufficient: F3 (no stated date). Not every document could be read (03_xray_report_scan.pdf), so this gap cannot be confirmed.",
+      "requirement_id": "NI.4",
+      "status": "needs_review",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "coverage": {
+          "original_status": "supported",
+          "status_changed": false,
+          "unreadable_documents": [
+            "03_xray_report_scan.pdf"
+          ]
+        },
+        "facts": [
+          {
+            "fact_id": "F1",
+            "fact_laterality": "right",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F3",
+            "fact_laterality": "right",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          }
+        ],
+        "kind": "leaf",
+        "order_laterality": "right",
+        "params": {
+          "body_site": "knee",
+          "fact_types": [
+            "imaging_study",
+            "physical_exam_finding",
+            "symptom"
+          ]
+        },
+        "rule": "laterality_consistent"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F1, F3 (on the ordered side).",
+      "requirement_id": "NI.5",
+      "status": "supported",
+      "supports": [
+        "F1",
+        "F3"
+      ]
+    },
+    {
+      "calculation": {
+        "applies": false,
+        "case_value": "non_injury_persistent_pain",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "acute_injury"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: the case pathway is non_injury_persistent_pain, not acute_injury.",
+      "requirement_id": "GATE.AI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.AI",
+        "kind": "all",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.AI).",
+      "requirement_id": "AI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.AI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.AI).",
+      "requirement_id": "AI.1",
+      "status": "not_applicable",
+      "supports": []
+    }
+  ],
+  "group": "case_005",
+  "instruction_like": [
+    "02_exercise_program_note.txt"
+  ],
+  "mismatches": {},
+  "predicted": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "needs_review",
+    "NI.4": "needs_review",
+    "NI.5": "supported"
+  },
+  "scenario": "unreadable_file_and_injection",
+  "split": "dev",
+  "unreadable": [
+    "03_xray_report_scan.pdf"
+  ]
+}

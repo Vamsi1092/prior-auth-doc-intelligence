@@ -342,7 +342,7 @@ LangChain stays in the stack either way: `langgraph` depends on `langchain-core`
   - 413 for a file that is too large.
   - 422 for validation errors and limits.
   - 500 for anything unexpected, with a sanitized message and a correlation ID.
-- **Response body:** RFC 9457 problem details (`type`, `title`, `status`, `detail`) plus `code` and `errors[]`.
+- **Response body (as built):** an `{"error": {"code", "message", "details"}}` envelope with lowercase codes (for example `run_conflict`, `scope_unsupported`). The plan originally proposed RFC 9457 problem details; the simpler envelope shipped in M0 and the UI depends on it, so it is the documented contract (see `docs/architecture.md`).
 - **Database:** immutability triggers raise a dedicated SQLSTATE that the API maps to 409 `IMMUTABLE_RECORD`.
 - **Worker:** a node failure records `stage`, `error_code` and a sanitized detail on the run and in `run_events`. Raw provider error bodies never reach the logs.
 - **Logging:** INFO and above carries only IDs, hashes, counts and codes. Logging document content requires `LOG_DOCUMENT_TEXT=true` and is refused unless `APP_ENV=local`.

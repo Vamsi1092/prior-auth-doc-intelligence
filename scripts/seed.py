@@ -27,6 +27,7 @@ from priorauth.storage import LocalStorage
 from priorauth.synthetic.generate import CASES_DIR, load_spec
 
 ROOT = Path(__file__).parents[1]
+_ORDER_SIDES = {side.value for side in CaseLaterality}
 POLICY_PATH = ROOT / "fixtures" / "policies" / "demo_knee_mri_v1.yaml"
 
 
@@ -66,8 +67,15 @@ def main() -> None:
                 print(f"{ref}: already seeded ({existing.id})")
                 session.rollback()
                 continue
-            if spec.case.pathway is None:
-                raise ValueError(f"{ref}: sample cases must select a pathway")
+            # Some evaluation cases test inputs the app deliberately cannot accept (no pathway
+            # selected, an order without a side). They exist for offline evaluation only.
+            if spec.case.pathway is None or spec.case.laterality.value not in _ORDER_SIDES:
+                print(
+                    f"{ref}: skipped (evaluation-only case: the app requires a pathway and "
+                    "an order side)"
+                )
+                session.rollback()
+                continue
             case = cases.create_case(
                 session,
                 cases.NewCase(

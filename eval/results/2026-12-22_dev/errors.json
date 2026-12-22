@@ -1,0 +1,102 @@
+[
+  {
+    "approach": "keyword",
+    "case_key": "case_002",
+    "category": "spurious fact",
+    "detail": "F1 (meets_all_constraints) matches no labelled fact",
+    "expected": "not_found",
+    "predicted": "supported",
+    "requirement": "NI.3",
+    "scenario": "insufficient_and_not_found"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_003",
+    "category": "extraction miss",
+    "detail": "label(s) E5 not extracted",
+    "expected": "conflicting",
+    "predicted": "supported",
+    "requirement": "NI.5",
+    "scenario": "conflicting_laterality"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_004",
+    "category": "spurious fact",
+    "detail": "F2 (meets_all_constraints) matches no labelled fact",
+    "expected": "insufficient",
+    "predicted": "supported",
+    "requirement": "NI.2",
+    "scenario": "negation_planned_ambiguous_date"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_004",
+    "category": "date or duration error",
+    "detail": "F12 vs label E8: date_stated is False, label says True",
+    "expected": "needs_review",
+    "predicted": "insufficient",
+    "requirement": "NI.4",
+    "scenario": "negation_planned_ambiguous_date"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_006",
+    "category": "body site or modality error",
+    "detail": "F9 vs label E5: body_site is None, label says 'knee'",
+    "expected": "supported",
+    "predicted": "not_found",
+    "requirement": "NI.4",
+    "scenario": "bilateral_month_threshold"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_007",
+    "category": "spurious fact",
+    "detail": "F2 (meets_all_constraints) matches no labelled fact",
+    "expected": "needs_review",
+    "predicted": "supported",
+    "requirement": "NI.3",
+    "scenario": "short_trial_unknown_response_old_xray"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_009",
+    "category": "spurious fact",
+    "detail": "F3 (meets_all_constraints) matches no labelled fact",
+    "expected": "needs_review",
+    "predicted": "supported",
+    "requirement": "NI.3",
+    "scenario": "encrypted_file"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_009",
+    "category": "temporal error",
+    "detail": "F6 vs label E2: temporal_state is 'unknown', label says 'completed'",
+    "expected": "supported",
+    "predicted": "needs_review",
+    "requirement": "NI.4",
+    "scenario": "encrypted_file"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_010",
+    "category": "temporal error",
+    "detail": "F1 vs label E1: temporal_state is 'unknown', label says 'ongoing'",
+    "expected": "supported",
+    "predicted": "needs_review",
+    "requirement": "NI.1",
+    "scenario": "planned_xray_and_injection"
+  },
+  {
+    "approach": "keyword",
+    "case_key": "case_010",
+    "category": "temporal error",
+    "detail": "F4 vs label E3: temporal_state is 'planned', label says 'ongoing'",
+    "expected": "supported",
+    "predicted": "insufficient",
+    "requirement": "NI.2",
+    "scenario": "planned_xray_and_injection"
+  }
+]

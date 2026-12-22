@@ -121,4 +121,10 @@ typecheck = { cmd = "mypy", help = "Type-check" }
 test-fast = { cmd = "pytest -m 'not integration'", help = "Unit tests only" }
 test = { cmd = "pytest --cov", help = "All tests with coverage (needs the db)" }
 eval = { cmd = "python -m priorauth.eval.run_eval --split dev --approach demo keyword", help = "Offline evaluation (demo + keyword baseline)" }
+eval-dev = { cmd = "python -m priorauth.eval.batch --split dev", help = "Batch evaluation on dev: demo + keyword, offline" }
+eval-replay-dev = { cmd = "python -m priorauth.eval.batch --split dev --replay", help = "Dev: demo + keyword, llm + single_prompt from cassettes (skipped when none)" }
+eval-replay-heldout = { cmd = "python -m priorauth.eval.batch --split heldout --replay", help = "Held-out: same, refused unless the labels match fixtures/heldout.lock.json" }
+eval-replay = { sequence = ["eval-replay-dev", "eval-replay-heldout"], help = "Reproduce the published numbers offline (dev + held-out, replay only)" }
+heldout-check = { cmd = "python -m priorauth.eval.heldout", help = "Check the held-out labels against the committed lock" }
+heldout-freeze = { cmd = "python -m priorauth.eval.heldout --write", help = "(Re)freeze the held-out labels; commit the lock with a reason" }
 check = { sequence =["lint", "fmt-check", "typecheck", "test"], help = "Everything CI runs" }

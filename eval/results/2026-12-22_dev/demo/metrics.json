@@ -1,0 +1,142 @@
+{
+  "accuracy": 1.0,
+  "citations": {
+    "emitted": 56,
+    "emitted_invalid": 0,
+    "exact": 56,
+    "exact_rate": 1.0,
+    "fuzzy": 0,
+    "invalid_reference": 0,
+    "model_quotes": 56,
+    "not_found": 0
+  },
+  "confusion_matrix": {
+    "conflicting": {
+      "conflicting": 1,
+      "insufficient": 0,
+      "needs_review": 0,
+      "not_applicable": 0,
+      "not_found": 0,
+      "supported": 0
+    },
+    "insufficient": {
+      "conflicting": 0,
+      "insufficient": 5,
+      "needs_review": 0,
+      "not_applicable": 0,
+      "not_found": 0,
+      "supported": 0
+    },
+    "needs_review": {
+      "conflicting": 0,
+      "insufficient": 0,
+      "needs_review": 6,
+      "not_applicable": 0,
+      "not_found": 0,
+      "supported": 0
+    },
+    "not_applicable": {
+      "conflicting": 0,
+      "insufficient": 0,
+      "needs_review": 0,
+      "not_applicable": 14,
+      "not_found": 0,
+      "supported": 0
+    },
+    "not_found": {
+      "conflicting": 0,
+      "insufficient": 0,
+      "needs_review": 0,
+      "not_applicable": 0,
+      "not_found": 1,
+      "supported": 0
+    },
+    "supported": {
+      "conflicting": 0,
+      "insufficient": 0,
+      "needs_review": 0,
+      "not_applicable": 0,
+      "not_found": 0,
+      "supported": 33
+    }
+  },
+  "correct": 60,
+  "gap_flagged": 6,
+  "gap_recall": 1.0,
+  "gap_routed_to_review": 0,
+  "gap_total": 6,
+  "macro_f1": 1.0,
+  "macro_f1_over": [
+    "supported",
+    "insufficient",
+    "not_found",
+    "conflicting",
+    "needs_review",
+    "not_applicable"
+  ],
+  "per_status": {
+    "conflicting": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "conflicting",
+      "support": 1,
+      "tp": 1
+    },
+    "insufficient": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "insufficient",
+      "support": 5,
+      "tp": 5
+    },
+    "needs_review": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "needs_review",
+      "support": 6,
+      "tp": 6
+    },
+    "not_applicable": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "not_applicable",
+      "support": 14,
+      "tp": 14
+    },
+    "not_found": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "not_found",
+      "support": 1,
+      "tp": 1
+    },
+    "supported": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "supported",
+      "support": 33,
+      "tp": 33
+    }
+  },
+  "requirements": 60,
+  "supported_precision": 1.0,
+  "unrepresented_statuses": []
+}

@@ -39,9 +39,12 @@ def _settings() -> Settings:
     return Settings(_env_file=None, anthropic_api_key=None)
 
 
-def test_dev_split_lists_the_five_sample_cases() -> None:
-    assert [p.name for p in list_cases(CASES_DIR, "dev")] == [f"case_00{i}" for i in range(1, 6)]
-    assert list_cases(CASES_DIR, "heldout") == []
+def test_splits_list_ten_dev_and_twenty_heldout_cases() -> None:
+    """Listing is metadata only; nothing here runs an approach on the held-out split."""
+    assert [p.name for p in list_cases(CASES_DIR, "dev")] == [f"case_{i:03d}" for i in range(1, 11)]
+    assert [p.name for p in list_cases(CASES_DIR, "heldout")] == [
+        f"case_{i:03d}" for i in range(11, 31)
+    ]
 
 
 def test_markers_are_deterministic() -> None:
@@ -65,7 +68,7 @@ def test_demo_approach_reproduces_the_labels(demo: DemoExtractor) -> None:
 
 def test_keyword_baseline_runs_on_the_dev_split() -> None:
     results = evaluate_cases(KeywordExtractor(), split="dev")
-    assert len(results) == 5
+    assert len(results) == 10
     for r in results:
         assert r.error_code is None
         assert set(r.predicted) == set(r.expected)
@@ -235,8 +238,8 @@ def _record_demo_answers(cassettes: Path) -> int:
 
 def test_llm_approach_replays_recordings_identically_at_zero_cost(tmp_path: Path) -> None:
     cassettes = tmp_path / "cassettes"
-    assert _record_demo_answers(cassettes) == 5
-    assert len(list(cassettes.glob("*.json"))) == 5
+    assert _record_demo_answers(cassettes) == 10
+    assert len(list(cassettes.glob("*.json"))) == 10
 
     out = tmp_path / "out"
     argv = ["--approach", "llm", "--cache-dir", str(cassettes), "--out", str(out)]

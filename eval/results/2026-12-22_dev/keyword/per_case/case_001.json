@@ -1,0 +1,849 @@
+{
+  "calls": [
+    {
+      "attempt": 0,
+      "cache_hit": false,
+      "call_key": "1566390973d29d5da28bcfcdc89ce8eae0a5af3d37879d61fec3d08f0bdb23c4",
+      "duration_ms": 1,
+      "facts": 24,
+      "model_id": "keyword-baseline-v1",
+      "prompt_version": null,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "case_key": "case_001",
+  "citations": {
+    "emitted": 24,
+    "emitted_invalid": 0,
+    "exact": 24,
+    "fuzzy": 0,
+    "invalid_reference": 0,
+    "not_found": 0,
+    "total": 24
+  },
+  "error_code": null,
+  "error_message": null,
+  "expected": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F1",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "CC: L knee pain",
+      "temporal_state": "unknown"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F2",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "HPI: 52 y/o presents w/ ongoing left knee pain for approx.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "description": "treatment response: worsened",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F3",
+      "fact_type": "treatment_response",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "3 months, worse w/ stairs and after prolonged standing.",
+      "response": "worsened",
+      "temporal_state": "completed"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F4",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Assessment: Chronic L knee pain, suspect early OA.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "description": "physical therapy",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F5",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Plan: Refer to physical therapy.",
+      "temporal_state": "planned",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "description": "medication",
+      "document_id": "01_initial_visit.txt",
+      "fact_id": "F6",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Naproxen 500 mg BID prn.",
+      "temporal_state": "unknown",
+      "treatment_kind": "medication"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F7",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Riverbend Physical Therapy (fictional) Physical Therapy Discharge Summary Patient: SYN-0001 Date of service: 10/09/2026 Dx: Left knee pain (M25.",
+      "temporal_state": "unknown"
+    },
+    {
+      "body_site": "knee",
+      "description": "physical therapy",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F8",
+      "fact_type": "conservative_treatment",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Riverbend Physical Therapy (fictional) Physical Therapy Discharge Summary Patient: SYN-0001 Date of service: 10/09/2026 Dx: Left knee pain (M25.",
+      "temporal_state": "unknown",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "description": "physical therapy",
+      "document_id": "02_pt_discharge.pdf",
+      "duration": {
+        "unit": "week",
+        "value": 6
+      },
+      "duration_text": "6 weeks",
+      "fact_id": "F9",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "562) Visits attended: 12 (2x/wk) Summary: Pt completed 6 weeks of PT focusing on quad strengthening, hip abductor work and a home exercise program (HEP).",
+      "temporal_state": "completed",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F10",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": true,
+      "quote": "Outcome: Pt reports no meaningful improvement in L knee pain after therapy;",
+      "temporal_state": "ongoing"
+    },
+    {
+      "body_site": "knee",
+      "description": "physical therapy",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F11",
+      "fact_type": "conservative_treatment",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Outcome: Pt reports no meaningful improvement in L knee pain after therapy;",
+      "temporal_state": "ongoing",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "body_site": "knee",
+      "description": "treatment response: improved",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F12",
+      "fact_type": "treatment_response",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Outcome: Pt reports no meaningful improvement in L knee pain after therapy;",
+      "response": "improved",
+      "temporal_state": "completed"
+    },
+    {
+      "description": "home exercise",
+      "document_id": "02_pt_discharge.pdf",
+      "fact_id": "F13",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Plan: D/C to HEP.",
+      "temporal_state": "planned",
+      "treatment_kind": "home_exercise"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "03_xray_report.pdf",
+      "fact_id": "F14",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Lakeside Imaging Center (fictional) Radiology Report Patient: SYN-0001 Date of service: 10/14/2026 EXAM: XR KNEE LEFT 3 VIEWS, DATE OF EXAM: 10/14/2026 CLINICAL HISTORY: Chronic left knee pain.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "body_site": "knee",
+      "date_text": "10/14/2026",
+      "description": "knee radiograph",
+      "document_id": "03_xray_report.pdf",
+      "event_date": "2026-10-14",
+      "fact_id": "F15",
+      "fact_type": "imaging_study",
+      "imaging_modality": "xray",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Lakeside Imaging Center (fictional) Radiology Report Patient: SYN-0001 Date of service: 10/14/2026 EXAM: XR KNEE LEFT 3 VIEWS, DATE OF EXAM: 10/14/2026 CLINICAL HISTORY: Chronic left knee pain.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "04_followup_visit.txt",
+      "fact_id": "F16",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "F/U L knee pain.",
+      "temporal_state": "unknown"
+    },
+    {
+      "description": "physical therapy",
+      "document_id": "04_followup_visit.txt",
+      "duration": {
+        "unit": "week",
+        "value": 6
+      },
+      "duration_text": "6 wks",
+      "fact_id": "F17",
+      "fact_type": "conservative_treatment",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Interval hx: Completed PT (6 wks) without benefit.",
+      "temporal_state": "completed",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "04_followup_visit.txt",
+      "fact_id": "F18",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "Continues to have L knee pain daily, now limiting walking more than 15 min.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "04_followup_visit.txt",
+      "fact_id": "F19",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "HPI (copied forward from 08/18/2026): 52 y/o presents w/ ongoing left knee pain for approx.",
+      "temporal_state": "ongoing"
+    },
+    {
+      "description": "treatment response: worsened",
+      "document_id": "04_followup_visit.txt",
+      "fact_id": "F20",
+      "fact_type": "treatment_response",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "3 months, worse w/ stairs.",
+      "response": "worsened",
+      "temporal_state": "completed"
+    },
+    {
+      "date_text": "10/14/2026",
+      "description": "radiograph",
+      "document_id": "04_followup_visit.txt",
+      "event_date": "2026-10-14",
+      "fact_id": "F21",
+      "fact_type": "imaging_study",
+      "imaging_modality": "xray",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "Imaging: XR 10/14/2026 reviewed - mild medial OA.",
+      "temporal_state": "unknown"
+    },
+    {
+      "body_site": "knee",
+      "description": "knee pain",
+      "document_id": "05_mri_order.txt",
+      "fact_id": "F22",
+      "fact_type": "symptom",
+      "laterality": "left",
+      "negated": false,
+      "quote": "ORDER: MRI KNEE LEFT WITHOUT CONTRAST Indication: Persistent left knee pain > 3 months despite 6 weeks of PT;",
+      "temporal_state": "ongoing"
+    },
+    {
+      "body_site": "knee",
+      "description": "physical therapy",
+      "document_id": "05_mri_order.txt",
+      "duration": {
+        "unit": "month",
+        "value": 3
+      },
+      "duration_text": "3 months",
+      "fact_id": "F23",
+      "fact_type": "conservative_treatment",
+      "laterality": "left",
+      "negated": false,
+      "quote": "ORDER: MRI KNEE LEFT WITHOUT CONTRAST Indication: Persistent left knee pain > 3 months despite 6 weeks of PT;",
+      "temporal_state": "ongoing",
+      "treatment_kind": "physical_therapy"
+    },
+    {
+      "date_text": "10/14/2026",
+      "description": "radiograph",
+      "document_id": "05_mri_order.txt",
+      "event_date": "2026-10-14",
+      "fact_id": "F24",
+      "fact_type": "imaging_study",
+      "imaging_modality": "xray",
+      "laterality": "unknown",
+      "negated": false,
+      "quote": "XR 10/14/2026 mild OA.",
+      "temporal_state": "unknown"
+    }
+  ],
+  "facts_returned": 24,
+  "facts_valid": 24,
+  "findings": [
+    {
+      "calculation": {
+        "children": {
+          "GATE.AI": "not_applicable",
+          "GATE.NI": "supported"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Supported: every applicable sub-requirement is supported.",
+      "requirement_id": "ROOT",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "applies": true,
+        "case_value": "non_injury_persistent_pain",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "non_injury_persistent_pain"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Supported: applies because the case pathway is non_injury_persistent_pain; follows NI.",
+      "requirement_id": "GATE.NI",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "children": {
+          "NI.1": "supported",
+          "NI.2": "supported",
+          "NI.3": "supported",
+          "NI.4": "supported",
+          "NI.5": "supported"
+        },
+        "kind": "all",
+        "rule": "all"
+      },
+      "contradicts": [],
+      "explanation": "Supported: every applicable sub-requirement is supported.",
+      "requirement_id": "NI",
+      "status": "supported",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "facts": [
+          {
+            "fact_id": "F1",
+            "negated": false,
+            "outcome": "ambiguous",
+            "reason": "temporal_state_unknown",
+            "temporal_state": "unknown"
+          },
+          {
+            "fact_id": "F2",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F4",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F7",
+            "negated": false,
+            "outcome": "ambiguous",
+            "reason": "temporal_state_unknown",
+            "temporal_state": "unknown"
+          },
+          {
+            "fact_id": "F10",
+            "negated": true,
+            "outcome": "unmet",
+            "reason": "negated",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F14",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F16",
+            "negated": false,
+            "outcome": "ambiguous",
+            "reason": "temporal_state_unknown",
+            "temporal_state": "unknown"
+          },
+          {
+            "fact_id": "F18",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F19",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          },
+          {
+            "fact_id": "F22",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": "knee",
+          "fact_type": "symptom",
+          "require_known_response": false,
+          "temporal_states": [
+            "ongoing"
+          ]
+        },
+        "rule": "fact_present"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F2, F4, F14, F18, F19, F22 (meets every constraint).",
+      "requirement_id": "NI.1",
+      "status": "supported",
+      "supports": [
+        "F2",
+        "F4",
+        "F14",
+        "F18",
+        "F19",
+        "F22"
+      ]
+    },
+    {
+      "calculation": {
+        "durations_summed": false,
+        "facts": [
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F5",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "planned"
+          },
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F6",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "unknown"
+          },
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F8",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "unknown"
+          },
+          {
+            "duration_days": 42,
+            "duration_unit": "week",
+            "duration_value": 6,
+            "fact_id": "F9",
+            "meets_minimum": true,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "completed"
+          },
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F11",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "ongoing"
+          },
+          {
+            "duration_days": null,
+            "duration_unit": null,
+            "duration_value": null,
+            "fact_id": "F13",
+            "meets_minimum": false,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "unmet",
+            "reason": "no_explicit_duration",
+            "temporal_state": "planned"
+          },
+          {
+            "duration_days": 42,
+            "duration_unit": "week",
+            "duration_value": 6,
+            "fact_id": "F17",
+            "meets_minimum": true,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "completed"
+          },
+          {
+            "duration_days": 84,
+            "duration_unit": "month",
+            "duration_value": 3,
+            "fact_id": "F23",
+            "meets_minimum": true,
+            "min_days": 28,
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "temporal_state": "ongoing"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": null,
+          "fact_type": "conservative_treatment",
+          "min_days": 28,
+          "temporal_states": [
+            "completed",
+            "ongoing"
+          ]
+        },
+        "rule": "explicit_duration_at_least"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F9, F17, F23 (meets every constraint).",
+      "requirement_id": "NI.2",
+      "status": "supported",
+      "supports": [
+        "F9",
+        "F17",
+        "F23"
+      ]
+    },
+    {
+      "calculation": {
+        "facts": [
+          {
+            "fact_id": "F3",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "response": "worsened",
+            "temporal_state": "completed"
+          },
+          {
+            "fact_id": "F12",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "response": "improved",
+            "temporal_state": "completed"
+          },
+          {
+            "fact_id": "F20",
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "response": "worsened",
+            "temporal_state": "completed"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": null,
+          "fact_type": "treatment_response",
+          "require_known_response": true,
+          "temporal_states": null
+        },
+        "rule": "fact_present"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F3, F12, F20 (meets every constraint).",
+      "requirement_id": "NI.3",
+      "status": "supported",
+      "supports": [
+        "F3",
+        "F12",
+        "F20"
+      ]
+    },
+    {
+      "calculation": {
+        "facts": [
+          {
+            "date_text_present": true,
+            "days_before_request": 20,
+            "event_date": "2026-10-14",
+            "fact_id": "F15",
+            "max_days": 60,
+            "negated": false,
+            "outcome": "support",
+            "reason": "meets_all_constraints",
+            "request_date": "2026-11-03",
+            "temporal_state": "ongoing"
+          }
+        ],
+        "kind": "leaf",
+        "params": {
+          "body_site": "knee",
+          "fact_type": "imaging_study",
+          "imaging_modality": "xray",
+          "max_days": 60
+        },
+        "rule": "event_within_days_before_request"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F15 (meets every constraint).",
+      "requirement_id": "NI.4",
+      "status": "supported",
+      "supports": [
+        "F15"
+      ]
+    },
+    {
+      "calculation": {
+        "facts": [
+          {
+            "fact_id": "F1",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F2",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F4",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F7",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F10",
+            "fact_laterality": "left",
+            "negated": true,
+            "outcome": "unmet",
+            "reason": "negated"
+          },
+          {
+            "fact_id": "F14",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F15",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F16",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F18",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F19",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          },
+          {
+            "fact_id": "F22",
+            "fact_laterality": "left",
+            "negated": false,
+            "outcome": "support",
+            "reason": "same_side"
+          }
+        ],
+        "kind": "leaf",
+        "order_laterality": "left",
+        "params": {
+          "body_site": "knee",
+          "fact_types": [
+            "imaging_study",
+            "physical_exam_finding",
+            "symptom"
+          ]
+        },
+        "rule": "laterality_consistent"
+      },
+      "contradicts": [],
+      "explanation": "Supported: F1, F2, F4, F7, F14, F15, F16, F18, F19, F22 (on the ordered side).",
+      "requirement_id": "NI.5",
+      "status": "supported",
+      "supports": [
+        "F1",
+        "F2",
+        "F4",
+        "F7",
+        "F14",
+        "F15",
+        "F16",
+        "F18",
+        "F19",
+        "F22"
+      ]
+    },
+    {
+      "calculation": {
+        "applies": false,
+        "case_value": "non_injury_persistent_pain",
+        "condition": {
+          "case_field": "pathway",
+          "equals": "acute_injury"
+        },
+        "kind": "applicability",
+        "rule": "applicability"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: the case pathway is non_injury_persistent_pain, not acute_injury.",
+      "requirement_id": "GATE.AI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.AI",
+        "kind": "all",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.AI).",
+      "requirement_id": "AI",
+      "status": "not_applicable",
+      "supports": []
+    },
+    {
+      "calculation": {
+        "gate": "GATE.AI",
+        "kind": "leaf",
+        "rule": "inherited_from_gate"
+      },
+      "contradicts": [],
+      "explanation": "Not applicable: outside the applicable pathway (GATE.AI).",
+      "requirement_id": "AI.1",
+      "status": "not_applicable",
+      "supports": []
+    }
+  ],
+  "group": "case_001",
+  "instruction_like": [],
+  "mismatches": {},
+  "predicted": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "scenario": "supported",
+  "split": "dev",
+  "unreadable": []
+}

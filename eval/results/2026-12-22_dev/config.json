@@ -1,0 +1,44 @@
+{
+  "approaches": [
+    "demo",
+    "keyword",
+    "llm",
+    "single_prompt"
+  ],
+  "cases": [
+    "case_001",
+    "case_002",
+    "case_003",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010"
+  ],
+  "date": "2026-12-22",
+  "heldout_lock_sha256": "055916c79b65a508c4759358e1fb61b7368ab921b3a976e9b63d38b73b39144a",
+  "llm": {
+    "cache_mode": "read",
+    "effort": "medium",
+    "llm_cassettes": "tests/cassettes/llm",
+    "model": "claude-opus-5-5",
+    "prompt_version": "extract_facts_v1",
+    "provider": "anthropic",
+    "single_prompt_cassettes": "tests/cassettes/single_prompt"
+  },
+  "modes": {
+    "demo": "demo (labelled facts, no model)",
+    "keyword": "keyword rules (no model)",
+    "llm": "replay claude-opus-5-5 effort medium",
+    "single_prompt": "replay claude-opus-5-5 effort medium"
+  },
+  "policy": "d:/Projects/Projects/Dox/fixtures/policies/demo_knee_mri_v1.yaml",
+  "skipped": {
+    "llm": "no recorded responses in tests/cassettes/llm (replay only; recording needs an approved live run, see docs/evaluation.md)",
+    "single_prompt": "no recorded responses in tests/cassettes/single_prompt (replay only; recording needs an approved live run, see docs/evaluation.md)"
+  },
+  "split": "dev",
+  "synthetic_data_only": true
+}
