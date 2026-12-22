@@ -21,7 +21,13 @@ import yaml
 from priorauth.domain.canonical import canonicalize
 from priorauth.domain.facts import Fact
 from priorauth.domain.rules import CaseContext
-from priorauth.synthetic.spec import CaseMeta, CaseSpec, DocumentSpec, parse_markers
+from priorauth.synthetic.spec import (
+    UNREADABLE_FORMATS,
+    CaseMeta,
+    CaseSpec,
+    DocumentSpec,
+    parse_markers,
+)
 
 GENERATOR_VERSION = 1
 CASES_DIR = Path(__file__).parents[3] / "fixtures" / "cases"
@@ -38,6 +44,7 @@ _ORGANIZATION = {
     "therapy_note": "Riverbend Physical Therapy (fictional)",
     "imaging_report": "Lakeside Imaging Center (fictional)",
 }
+_CORRUPT_PREFIX_BYTES = 160
 _CSS = "body {font-family: sans-serif; font-size: 10pt;} p {margin: 0 0 8pt 0;}"
 
 
@@ -109,11 +116,59 @@ def render_image_only_pdf(text: str, title: str) -> bytes:
     return _finalize(out, title)
 
 
+def render_corrupt_pdf(text: str, title: str) -> bytes:
+    """A truncated PDF: the first bytes of a real rendering, cut before the cross-reference.
+
+    PyMuPDF cannot open it (FILE_CORRUPT). Truncation is a pure function of the rendering, so
+    the file is reproducible.
+    """
+    return render_pdf(text, title)[:_CORRUPT_PREFIX_BYTES]
+
+
+def render_encrypted_pdf(seed: str) -> bytes:
+    """A password-protected PDF the reader cannot open (FILE_ENCRYPTED), built by hand.
+
+    PyMuPDF's own encryption draws random salts, so its output is not reproducible. This file
+    is a minimal PDF whose trailer names a Standard security handler with fixed O/U entries
+    derived from `seed`; no password opens it, and it contains no document text at all.
+    """
+    digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()
+    owner = hashlib.sha256(("owner:" + seed).encode("utf-8")).hexdigest()
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>",
+        f"<< /Filter /Standard /V 2 /R 3 /Length 128 /P -3904 /O <{owner}> /U <{digest}> >>",
+    ]
+    out = "%PDF-1.7\n"
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(out))
+        out += f"{number} 0 obj\n{body}\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n"
+    out += "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
+    out += (
+        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R /Encrypt 4 0 R "
+        f"/ID [<{digest[:32]}> <{digest[:32]}>] >>\nstartxref\n{xref}\n%%EOF\n"
+    )
+    return out.encode("ascii")
+
+
 def extract_text(path: Path) -> str:
-    """Plain text of a TXT or PDF file (PDF pages in reading order, joined by newlines)."""
+    """Plain text of a TXT or PDF file (PDF pages in reading order, joined by newlines).
+
+    A PDF that cannot be opened (corrupt) or needs a password has no readable text: "".
+    """
     if path.suffix == ".txt":
         return path.read_text(encoding="utf-8")
-    with pymupdf.open(path) as doc:
+    try:
+        doc = pymupdf.open(path)
+    except Exception:  # PyMuPDF raises several types for damaged files
+        return ""
+    with doc:
+        if doc.needs_pass:
+            return ""
         return "\n".join(page.get_text("text", sort=True) for page in doc)
 
 
@@ -135,8 +190,12 @@ def generate_case(spec: CaseSpec, out_dir: Path) -> None:
             path.write_bytes(text.encode("utf-8"))
         elif doc.format == "pdf":
             path.write_bytes(render_pdf(text, doc.title))
-        else:
+        elif doc.format == "pdf_image_only":
             path.write_bytes(render_image_only_pdf(text, doc.title))
+        elif doc.format == "pdf_corrupt":
+            path.write_bytes(render_corrupt_pdf(text, doc.title))
+        else:
+            path.write_bytes(render_encrypted_pdf(f"{spec.case.case_key}/{doc.file}"))
 
         expected = spec.expected.documents[doc.file]
         documents.append(
@@ -150,6 +209,8 @@ def generate_case(spec: CaseSpec, out_dir: Path) -> None:
             }
         )
 
+        if doc.format in UNREADABLE_FORMATS:
+            continue  # no readable text and, by the spec's cross-checks, no markers
         canonical = canonicalize(extract_text(path))
         for marker_id, marker in markers.items():
             quote = canonicalize(marker.text)
@@ -174,7 +235,8 @@ def generate_case(spec: CaseSpec, out_dir: Path) -> None:
 
     labels = {
         "generator_version": GENERATOR_VERSION,
-        "case": spec.case.model_dump(mode="json"),
+        # `group` is left out when unset, so the first five cases' labels stay byte-identical.
+        "case": spec.case.model_dump(mode="json", exclude=None if spec.case.group else {"group"}),
         "documents": documents,
         "facts": sorted(facts, key=lambda f: f["marker"]),
         "expected_findings": {k: v.status.value for k, v in spec.expected.findings.items()},

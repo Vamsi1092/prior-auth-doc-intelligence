@@ -1,0 +1,121 @@
+{
+  "case": {
+    "case_key": "case_027",
+    "group": "g_ho_fall",
+    "laterality": "right",
+    "pathway": "acute_injury",
+    "patient_ref": "SYN-0027",
+    "request_date": "2026-11-27",
+    "scenario": "acute_injury_documented",
+    "split": "heldout",
+    "title": "Fall from a ladder (unsupported pathway), injury documented"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_urgent_care.txt",
+      "format": "txt",
+      "sha256": "800d4a9d3f6f0040e9b408a3237eca21b4a14514e272714e74bdb4f43e8751a0"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_mri_order.txt",
+      "format": "txt",
+      "sha256": "95d4115f3d110e5d9bf144fd58e78a840b3501814d4a6aad26b5db23cec43a55"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "supported",
+    "NI.1": "not_applicable",
+    "NI.2": "not_applicable",
+    "NI.3": "not_applicable",
+    "NI.4": "not_applicable",
+    "NI.5": "not_applicable"
+  },
+  "facts": [
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "2026-11-20",
+        "description": "fall from a ladder striking the right knee",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-20",
+        "fact_type": "injury_event",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Fell off a ladder on 2026-11-20 and struck the R knee",
+      "span": [
+        109,
+        162
+      ]
+    },
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee swelling and pain since the fall",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "R knee swelling and pain since the fall",
+      "span": [
+        174,
+        213
+      ]
+    },
+    {
+      "file": "02_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI right knee",
+      "span": [
+        107,
+        121
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

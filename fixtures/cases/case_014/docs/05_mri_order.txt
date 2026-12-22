@@ -1,0 +1,7 @@
+Maple Grove Family Medicine (fictional)
+Imaging Order
+Patient: SYN-0014    Date of service: 12/10/2026
+
+ORDER: MRI LT KNEE W/O
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

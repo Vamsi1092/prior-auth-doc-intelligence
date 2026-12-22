@@ -1,0 +1,86 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Unknowns family, variant A: no pathway was selected, so it is unknown whether either branch
+# applies. Every requirement is needs_review, however good the documentation is.
+case:
+  case_key: case_029
+  patient_ref: SYN-0029
+  title: Pathway not selected
+  scenario: unknown_pathway
+  pathway: null
+  laterality: left
+  request_date: 2026-12-11
+  split: heldout
+  group: g_ho_unknowns
+
+documents:
+  - file: 01_referral_letter.txt
+    format: txt
+    doc_type: referral
+    title: Referral Letter
+    date: 2026-11-30
+    body: |
+      Dear colleague,
+
+      Thank you for seeing this 58-year-old with [[E1|left knee pain that has continued for
+      five months]]. [[E2|She completed 6 weeks of physiotherapy]] in September and October
+      [[E3|with little improvement]].
+
+      [[E4|Left knee X-ray on 11/20/2026]] showed mild medial narrowing.
+
+      I have requested an MRI of the left knee.
+
+  - file: 02_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-11
+    body: |
+      ORDER: [[E5|MRI LEFT KNEE W/O CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: left knee pain continuing for five months
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: completed 6 weeks of physiotherapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 6 weeks
+    duration: {value: 6, unit: week}
+  - marker: E3
+    fact_type: treatment_response
+    description: little improvement with physiotherapy
+    response: no_improvement
+    temporal_state: completed
+  - marker: E4
+    fact_type: imaging_study
+    description: left knee X-ray
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 11/20/2026
+    event_date: 2026-11-20
+  - marker: E5
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_referral_letter.txt: {outcome: processed}
+    02_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the non-injury requirements apply."}
+    NI.2: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the non-injury requirements apply."}
+    NI.3: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the non-injury requirements apply."}
+    NI.4: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the non-injury requirements apply."}
+    NI.5: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the non-injury requirements apply."}
+    AI.1: {status: needs_review, why: "The pathway is unknown, so it is unclear whether the acute injury requirement applies."}

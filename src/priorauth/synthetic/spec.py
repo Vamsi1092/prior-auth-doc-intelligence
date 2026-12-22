@@ -69,9 +69,18 @@ class CaseMeta(_Strict):
     laterality: Laterality
     request_date: date
     split: Literal["dev", "heldout"]
+    # Base-note family (plan §8.1): variants sharing text must stay in one split. Optional so
+    # the first five specs stay unchanged; a case without a group is its own family.
+    group: str | None = Field(default=None, pattern=r"^[a-z0-9_]+$")
+
+    @property
+    def effective_group(self) -> str:
+        return self.group or self.case_key
 
 
-DocFormat = Literal["txt", "pdf", "pdf_image_only"]
+DocFormat = Literal["txt", "pdf", "pdf_image_only", "pdf_encrypted", "pdf_corrupt"]
+# Formats whose text cannot be read, so they cannot carry evidence markers.
+UNREADABLE_FORMATS: frozenset[str] = frozenset({"pdf_image_only", "pdf_encrypted", "pdf_corrupt"})
 
 
 class DocumentSpec(_Strict):
@@ -145,8 +154,8 @@ class CaseSpec(_Strict):
         marker_ids: set[str] = set()
         for doc in self.documents:
             _, markers = parse_markers(doc.body)
-            if doc.format == "pdf_image_only" and markers:
-                problems.append(f"'{doc.file}' is image-only, so it cannot carry evidence markers")
+            if doc.format in UNREADABLE_FORMATS and markers:
+                problems.append(f"'{doc.file}' is unreadable, so it cannot carry evidence markers")
             for marker_id in markers:
                 if marker_id in marker_ids:
                     problems.append(f"marker '{marker_id}' is used in more than one document")

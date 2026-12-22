@@ -1,0 +1,122 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Bilateral order with bilateral notes; therapy stated as "1 month" (a month counts as 28 days,
+# exactly the minimum); a "worse" response; an X-ray date written "Oct. 30, 2026".
+case:
+  case_key: case_006
+  patient_ref: SYN-0006
+  title: Bilateral order, one month of physiotherapy, symptoms worse
+  scenario: bilateral_month_threshold
+  pathway: non_injury_persistent_pain
+  laterality: bilateral
+  request_date: 2026-11-20
+  split: dev
+  group: g_dev_bilateral_month
+
+documents:
+  - file: 01_clinic_note.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-09-08
+    body: |
+      CC: both knees
+
+      HPI: 61 yo retired mail carrier with [[E1|bilateral knee pain, ongoing for about 6 months]],
+      R slightly worse than L. Morning stiffness under 30 min. No trauma.
+
+      Exam: [[E2|Bilat knees: crepitus, no effusion]]. Ligaments stable. Gait slow but steady.
+
+      Plan: formal physiotherapy. Topical diclofenac gel.
+
+  - file: 02_physio_summary.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physiotherapy Summary
+    date: 2026-10-16
+    body: |
+      Visits: 8.
+
+      [[E3|Attended physiotherapy for 1 month (8 visits), now completed]]. Program: quad sets,
+      step-ups, stationary bike, balance work.
+
+      Response: patient reports [[E4|knee pain worse with stairs since starting therapy]].
+
+      Plan: discharge to self-management; return to referring provider.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-10-30
+    body: |
+      [[E5|XR BILATERAL KNEES STANDING AP/LAT, EXAM DATE: Oct. 30, 2026]]
+
+      Findings: Moderate medial joint space narrowing on both sides. Small osteophytes.
+
+      Impression: Bilateral medial compartment osteoarthritis.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-20
+    body: |
+      ORDER: [[E6|MRI BILATERAL KNEES W/O CONTRAST]]
+      Reason: bilateral knee pain, worse after physiotherapy.
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: ongoing bilateral knee pain for about 6 months
+    body_site: knee
+    laterality: bilateral
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: physical_exam_finding
+    description: crepitus in both knees, no effusion
+    body_site: knee
+    laterality: bilateral
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: conservative_treatment
+    description: completed one month of physiotherapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 1 month
+    duration: {value: 1, unit: month}
+  - marker: E4
+    fact_type: treatment_response
+    description: knee pain worse since starting therapy
+    body_site: knee
+    response: worsened
+    temporal_state: completed
+  - marker: E5
+    fact_type: imaging_study
+    description: standing X-ray of both knees
+    body_site: knee
+    imaging_modality: xray
+    laterality: bilateral
+    temporal_state: completed
+    date_text: Oct. 30, 2026
+    event_date: 2026-10-30
+  - marker: E6
+    fact_type: order_detail
+    description: MRI of both knees without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: bilateral
+    temporal_state: planned
+
+expected:
+  documents:
+    01_clinic_note.txt: {outcome: processed}
+    02_physio_summary.pdf: {outcome: processed}
+    03_xray_report.pdf: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing bilateral knee pain."}
+    NI.2: {status: supported, why: "E3 states 1 month of completed physiotherapy; a month counts as 28 days, exactly the minimum."}
+    NI.3: {status: supported, why: "E4 says the knee pain got worse with therapy."}
+    NI.4: {status: supported, why: "E5 is a bilateral knee X-ray dated Oct. 30, 2026, 21 days before the request."}
+    NI.5: {status: supported, why: "E1, E2 and E5 all refer to both knees, matching the bilateral order."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

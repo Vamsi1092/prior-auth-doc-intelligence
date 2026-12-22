@@ -1,0 +1,218 @@
+{
+  "case": {
+    "case_key": "case_018",
+    "group": "g_ho_cyclist",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0018",
+    "request_date": "2026-12-14",
+    "scenario": "historical_and_negated_symptom",
+    "split": "heldout",
+    "title": "Cyclist, knee pain only historical"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_annual_physical.txt",
+      "format": "txt",
+      "sha256": "71a8cc86764d43b038ad55f3ebd46852c5c4d64810883b65396627500b77bd5c"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_discharge.pdf",
+      "format": "pdf",
+      "sha256": "b60fe1a8086959e29456c2ed679955ca3f0fa08bd6191c24b4138820950912dd"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.txt",
+      "format": "txt",
+      "sha256": "79e85db0daee47e352bd86d490296cf23223592062636b9745959c664795e460"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "d0509f56edf071b71bdc856c445636854105fecdbb05775797f3646543c925dc"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "insufficient",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_annual_physical.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain in 2023, resolved",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "historical",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "History of R knee pain in 2023",
+      "span": [
+        151,
+        181
+      ]
+    },
+    {
+      "file": "01_annual_physical.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "knee pain denied today",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": true,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Denies knee pain",
+      "span": [
+        203,
+        219
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 30 days of physical therapy",
+        "duration": {
+          "unit": "day",
+          "value": 30
+        },
+        "duration_text": "30 days",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Completed 30 days of PT",
+      "span": [
+        120,
+        143
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "cycling tolerance improved with therapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "improved",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Cycling tolerance improved",
+      "span": [
+        182,
+        208
+      ]
+    },
+    {
+      "file": "03_xray_report.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "25 Nov 2026",
+        "description": "right knee X-ray, 2 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-25",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "XR right knee 2 views, 25 Nov 2026",
+      "span": [
+        99,
+        133
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI RIGHT KNEE W/O CONTRAST",
+      "span": [
+        107,
+        134
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

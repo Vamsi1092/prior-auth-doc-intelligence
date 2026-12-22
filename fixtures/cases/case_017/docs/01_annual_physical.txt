@@ -1,0 +1,11 @@
+Maple Grove Family Medicine (fictional)
+Annual Physical
+Patient: SYN-0017    Date of service: 10/01/2026
+
+Annual physical. Avid road cyclist, 150 km/week.
+
+Problem list: hypertension; R knee pain; seasonal allergies.
+
+Plan: refer to PT for the knee; recheck BP in 3 months.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

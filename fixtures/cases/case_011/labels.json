@@ -1,0 +1,218 @@
+{
+  "case": {
+    "case_key": "case_011",
+    "group": "g_ho_runner",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0011",
+    "request_date": "2026-11-23",
+    "scenario": "supported_words",
+    "split": "heldout",
+    "title": "Runner, all documented, durations in words"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_sports_medicine.txt",
+      "format": "txt",
+      "sha256": "2298a8581916645c4731e8f26f56d7c55bcdf98f6a296caad9351ce5fd4d9bb2"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_reevaluation.pdf",
+      "format": "pdf",
+      "sha256": "bad273c2198f51ca036ebf976ecd2d1ceff415a4018039ebd9647b37fe0d2bfe"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "ff78e54fd92be0f93793218a6d6bbbe15b6f73755d393d728e80eceaedb82263"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "d065ca830b166efaf5f3db9cea300446ae88ed39b42b8ff92151bf9ba37d49cb"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_sports_medicine.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain for five months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Right knee pain for five months",
+      "span": [
+        155,
+        186
+      ]
+    },
+    {
+      "file": "01_sports_medicine.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right patellar facet tenderness",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "R patellar facet tenderness",
+      "span": [
+        290,
+        317
+      ]
+    },
+    {
+      "file": "02_pt_reevaluation.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed eight weeks of physical therapy",
+        "duration": {
+          "unit": "week",
+          "value": 8
+        },
+        "duration_text": "eight weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "The patient has completed eight weeks of physical therapy",
+      "span": [
+        131,
+        188
+      ]
+    },
+    {
+      "file": "02_pt_reevaluation.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "knee pain has not improved",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "no_improvement",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Knee pain has not improved",
+      "span": [
+        263,
+        289
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "November 2, 2026",
+        "description": "right knee radiographs",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-02",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "Radiographs of the right knee obtained November 2, 2026",
+      "span": [
+        99,
+        154
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI right knee without contrast",
+      "span": [
+        107,
+        138
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

@@ -1,0 +1,218 @@
+{
+  "case": {
+    "case_key": "case_006",
+    "group": "g_dev_bilateral_month",
+    "laterality": "bilateral",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0006",
+    "request_date": "2026-11-20",
+    "scenario": "bilateral_month_threshold",
+    "split": "dev",
+    "title": "Bilateral order, one month of physiotherapy, symptoms worse"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_clinic_note.txt",
+      "format": "txt",
+      "sha256": "b964822aa7bb0bc2a6a6e4e6f7b4649969816c3fddd2d4859d1a235bfc735b1d"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_physio_summary.pdf",
+      "format": "pdf",
+      "sha256": "bee74603644d836f070b5a5d0bd62d070c72a2e3dc2285e3d5e33d12aeaec9b4"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "fed87cc7471b6f5afb265ed232ae45f34587ab07ef962f84d554bbb81f02800b"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "7df3f1bbece347038b68ad2264a323ca2531b32c91a945cdfce45c6546645eec"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_clinic_note.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing bilateral knee pain for about 6 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "bilateral knee pain, ongoing for about 6 months",
+      "span": [
+        156,
+        203
+      ]
+    },
+    {
+      "file": "01_clinic_note.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "crepitus in both knees, no effusion",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Bilat knees: crepitus, no effusion",
+      "span": [
+        279,
+        313
+      ]
+    },
+    {
+      "file": "02_physio_summary.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed one month of physiotherapy",
+        "duration": {
+          "unit": "month",
+          "value": 1
+        },
+        "duration_text": "1 month",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Attended physiotherapy for 1 month (8 visits), now completed",
+      "span": [
+        118,
+        178
+      ]
+    },
+    {
+      "file": "02_physio_summary.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "knee pain worse since starting therapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "worsened",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "knee pain worse with stairs since starting therapy",
+      "span": [
+        267,
+        317
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "Oct. 30, 2026",
+        "description": "standing X-ray of both knees",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-30",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "XR BILATERAL KNEES STANDING AP/LAT, EXAM DATE: Oct. 30, 2026",
+      "span": [
+        99,
+        159
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of both knees without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI BILATERAL KNEES W/O CONTRAST",
+      "span": [
+        107,
+        139
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

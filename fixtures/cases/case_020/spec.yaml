@@ -1,0 +1,100 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Meloxicam family, variant B: "several weeks" of meloxicam (no number), an unchanged response,
+# and an X-ray dated with a two-digit year ("09/28/26"), which is not an unambiguous date.
+case:
+  case_key: case_020
+  patient_ref: SYN-0020
+  title: Meloxicam for several weeks, X-ray dated 09/28/26
+  scenario: vague_duration_two_digit_year
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-12-07
+  split: heldout
+  group: g_ho_meloxicam
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-02
+    body: |
+      [[E1|Right knee pain, constant, for 7 months]]. Office manager; pain after sitting.
+
+      Meds: [[E2|Meloxicam 15 mg daily for several weeks]]. Earlier this year
+      [[E3|PT x 3 weeks]], stopped after a move.
+
+      Imaging: [[E4|XR R knee 09/28/26]] (outside clinic) - mild OA per patient.
+
+  - file: 02_followup_visit.pdf
+    format: pdf
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-11-19
+    body: |
+      [[E5|Pain unchanged on meloxicam]]. Sleeping poorly.
+
+      Plan: MRI.
+
+  - file: 03_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-07
+    body: |
+      ORDER: [[E6|MRI RIGHT KNEE]] without contrast
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: constant right knee pain for 7 months
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: meloxicam daily for several weeks; no number stated
+    treatment_kind: medication
+    temporal_state: ongoing
+    duration_text: several weeks
+  - marker: E3
+    fact_type: conservative_treatment
+    description: 3 weeks of physical therapy, stopped
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 3 weeks
+    duration: {value: 3, unit: week}
+  - marker: E4
+    fact_type: imaging_study
+    description: right knee X-ray at an outside clinic, two-digit year
+    body_site: knee
+    imaging_modality: xray
+    laterality: right
+    temporal_state: completed
+    date_text: 09/28/26
+    ambiguity_note: two-digit year; not one of the accepted unambiguous date formats
+  - marker: E5
+    fact_type: treatment_response
+    description: pain unchanged on meloxicam
+    response: no_improvement
+    temporal_state: ongoing
+  - marker: E6
+    fact_type: order_detail
+    description: MRI of the right knee
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_followup_visit.pdf: {outcome: processed}
+    03_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing right knee pain."}
+    NI.2: {status: insufficient, why: "E2 says 'several weeks' with no number, and E3 is 3 weeks, below 28 days."}
+    NI.3: {status: supported, why: "E5 says the pain is unchanged on meloxicam (no improvement)."}
+    NI.4: {status: needs_review, why: "E4 is dated 09/28/26; a two-digit year is not an unambiguous date, so it cannot pass the threshold."}
+    NI.5: {status: supported, why: "E1 and E4 refer to the right knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

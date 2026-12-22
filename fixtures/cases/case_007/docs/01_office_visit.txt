@@ -1,0 +1,12 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0007    Date of service: 10/06/2026
+
+S: Rt knee pain x 10 wks, worse after weekend soccer games.
+Hx of R knee pain in 2019, resolved w/o treatment.
+
+O: R knee tender at the pes anserine, no effusion, ligaments intact.
+
+A/P: naproxen 500 mg BID x 3 wks, then reassess. Start PT.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

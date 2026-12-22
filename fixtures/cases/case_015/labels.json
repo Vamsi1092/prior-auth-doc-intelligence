@@ -1,0 +1,132 @@
+{
+  "case": {
+    "case_key": "case_015",
+    "group": "g_ho_teacher",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0015",
+    "request_date": "2026-11-30",
+    "scenario": "not_found_xray_and_response",
+    "split": "heldout",
+    "title": "Teacher, PT four weeks in, no X-ray and no response note"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "91a989b05cd34b22b3266f54e15ff8f11bb26f113f27ee118cdbf15524eec126"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_progress.txt",
+      "format": "txt",
+      "sha256": "2fd91db23920a8aa19e57496c9355548921d1066a4aebe4c10dfc0fcb9bae884"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_mri_order.txt",
+      "format": "txt",
+      "sha256": "7e99fc70675dde2493a8ae2bea1d39a5b517db0fc4b0c1151156aff1f988873d"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "not_found",
+    "NI.4": "not_found",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain for 3 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Right knee pain for 3 months",
+      "span": [
+        148,
+        176
+      ]
+    },
+    {
+      "file": "02_pt_progress.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "four weeks of ongoing physical therapy",
+        "duration": {
+          "unit": "week",
+          "value": 4
+        },
+        "duration_text": "4 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "4 weeks into PT, continuing twice weekly",
+      "span": [
+        131,
+        171
+      ]
+    },
+    {
+      "file": "03_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI right knee without contrast",
+      "span": [
+        107,
+        138
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

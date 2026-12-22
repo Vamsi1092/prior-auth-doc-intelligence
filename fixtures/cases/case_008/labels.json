@@ -1,0 +1,121 @@
+{
+  "case": {
+    "case_key": "case_008",
+    "group": "g_dev_acute",
+    "laterality": "left",
+    "pathway": "acute_injury",
+    "patient_ref": "SYN-0008",
+    "request_date": "2026-11-18",
+    "scenario": "acute_injury_pathway",
+    "split": "dev",
+    "title": "Acute basketball twisting injury (unsupported pathway)"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_urgent_care.txt",
+      "format": "txt",
+      "sha256": "bb48c5ba4b5b54eec734d4efe76d3639315f697a729ccd54522880d3f5156961"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_mri_order.txt",
+      "format": "txt",
+      "sha256": "91f81308c85bd7c3812d1cdd7549a2913a21573c0e4d78be75dce92c004146b8"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "supported",
+    "NI.1": "not_applicable",
+    "NI.2": "not_applicable",
+    "NI.3": "not_applicable",
+    "NI.4": "not_applicable",
+    "NI.5": "not_applicable"
+  },
+  "facts": [
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "11/07/2026",
+        "description": "twisting injury to the left knee playing basketball",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-07",
+        "fact_type": "injury_event",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "twisted L knee playing basketball on 11/07/2026",
+      "span": [
+        124,
+        171
+      ]
+    },
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "moderate left knee effusion",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Left knee moderate effusion",
+      "span": [
+        242,
+        269
+      ]
+    },
+    {
+      "file": "02_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI LEFT KNEE W/O CONTRAST",
+      "span": [
+        107,
+        133
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

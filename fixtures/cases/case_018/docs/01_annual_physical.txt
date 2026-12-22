@@ -1,0 +1,11 @@
+Maple Grove Family Medicine (fictional)
+Annual Physical
+Patient: SYN-0018    Date of service: 10/01/2026
+
+Annual physical. Avid road cyclist, 150 km/week.
+
+History of R knee pain in 2023, resolved with rest. Denies knee pain today.
+
+Plan: PT for bike fit and strengthening; recheck BP in 3 months.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

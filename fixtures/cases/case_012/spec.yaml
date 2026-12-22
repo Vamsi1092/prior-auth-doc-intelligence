@@ -1,0 +1,112 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Runner family, variant B: the eight weeks of therapy are only planned, the X-ray date is
+# "early October" (no calendar date), and no response is documented.
+case:
+  case_key: case_012
+  patient_ref: SYN-0012
+  title: Runner, therapy planned, X-ray "in early October"
+  scenario: planned_treatment_vague_date
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-11-23
+  split: heldout
+  group: g_ho_runner
+
+documents:
+  - file: 01_sports_medicine.txt
+    format: txt
+    doc_type: clinic_note
+    title: Sports Medicine Consultation
+    date: 2026-09-14
+    body: |
+      Sports medicine consult, self-referred.
+
+      [[E1|Right knee pain for five months]], anterior, worse running downhill. Training for a
+      half marathon; has cut weekly mileage in half.
+
+      Exam: R patellar facet tenderness, no effusion, negative meniscal tests.
+
+      Plan: physical therapy; reduce mileage further.
+
+  - file: 02_pt_initial_evaluation.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physical Therapy Initial Evaluation
+    date: 2026-11-12
+    body: |
+      Initial evaluation.
+
+      [[E2|Plan: the patient will begin eight weeks of physical therapy]] starting next week,
+      two visits per week.
+
+      Goals: pain-free running for 30 minutes.
+
+  - file: 03_followup_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-11-16
+    body: |
+      [[E3|Right knee X-ray in early October]] at another clinic, per patient; report not on
+      file.
+
+      [[E4|Continues to have right knee pain]] when running more than 2 miles.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-23
+    body: |
+      ORDER: [[E5|MRI right knee without contrast]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: right knee pain for five months
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: eight weeks of physical therapy planned
+    treatment_kind: physical_therapy
+    temporal_state: planned
+    duration_text: eight weeks
+    duration: {value: 8, unit: week}
+  - marker: E3
+    fact_type: imaging_study
+    description: right knee X-ray at an outside clinic, vague date
+    body_site: knee
+    imaging_modality: xray
+    laterality: right
+    temporal_state: completed
+    date_text: early October
+    ambiguity_note: month only, no day or year; cannot be converted to a calendar date
+  - marker: E4
+    fact_type: symptom
+    description: continuing right knee pain
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E5
+    fact_type: order_detail
+    description: MRI of the right knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_sports_medicine.txt: {outcome: processed}
+    02_pt_initial_evaluation.pdf: {outcome: processed}
+    03_followup_visit.txt: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 and E4 document ongoing right knee pain."}
+    NI.2: {status: insufficient, why: "E2 is planned therapy; planned treatment never counts, whatever its length."}
+    NI.3: {status: not_found, why: "No document says how the symptoms responded to any treatment."}
+    NI.4: {status: needs_review, why: "E3 is dated only 'early October', which cannot pass a 60-day threshold."}
+    NI.5: {status: supported, why: "E1, E3 and E4 refer to the right knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

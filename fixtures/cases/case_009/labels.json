@@ -1,0 +1,137 @@
+{
+  "case": {
+    "case_key": "case_009",
+    "group": "g_dev_encrypted",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0009",
+    "request_date": "2026-12-08",
+    "scenario": "encrypted_file",
+    "split": "dev",
+    "title": "Password-protected therapy summary"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "3b0dd3fa685d8dbb95199356d7637d6d023b6e6a63e19990b41d9180a8cfc0d0"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": "FILE_ENCRYPTED",
+      "expected_outcome": "failed",
+      "file": "02_pt_discharge_protected.pdf",
+      "format": "pdf_encrypted",
+      "sha256": "85fa6f1a10a17388c469004298c26098bd9e1492ea61decc78f0172565bad0ff"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.txt",
+      "format": "txt",
+      "sha256": "c0d13b6d5203874ef925204be468b6abd43004d6f7c812ecefa3f1ca4be33a11"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "e5e6042f384152150845ad5b6d85fb74508c9c932745a52d57273d2791c80a1e"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "needs_review",
+    "NI.3": "needs_review",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain persisting since July",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "R knee pain that has persisted since July",
+      "span": [
+        121,
+        162
+      ]
+    },
+    {
+      "file": "03_xray_report.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "2026-10-13",
+        "description": "right knee X-ray, 2 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-13",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "RIGHT KNEE XR, 2 VIEWS - performed 2026-10-13",
+      "span": [
+        99,
+        144
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI R KNEE W/O CONTRAST",
+      "span": [
+        107,
+        130
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

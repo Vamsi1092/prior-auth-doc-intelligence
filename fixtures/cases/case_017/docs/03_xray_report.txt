@@ -1,0 +1,9 @@
+Lakeside Imaging Center (fictional)
+Radiology Report
+Patient: SYN-0017    Date of service: 11/25/2026
+
+XR right knee 2 views, 25 Nov 2026
+
+Impression: no acute osseous abnormality.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

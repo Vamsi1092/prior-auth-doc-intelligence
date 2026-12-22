@@ -1,0 +1,9 @@
+Riverbend Physical Therapy (fictional)
+Physical Therapy Discharge Summary
+Patient: SYN-0022    Date of service: 11/28/2026
+
+Six weeks of PT completed as planned, 12 visits.
+
+No change in knee pain with squatting.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

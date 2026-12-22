@@ -1,0 +1,218 @@
+{
+  "case": {
+    "case_key": "case_026",
+    "group": "g_ho_two_knees",
+    "laterality": "bilateral",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0026",
+    "request_date": "2026-12-09",
+    "scenario": "bilateral_supported",
+    "split": "heldout",
+    "title": "Bilateral order, bilateral notes"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "00cd9f45f13efc19abb1e5bcffb1a2c64b7728af89e0621103d52f3fa2b59a4a"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_pt_discharge.pdf",
+      "format": "pdf",
+      "sha256": "656073c044f7a3f77dd7aa31047c7d10e08ce2dff57c65df4c011db3a8279b5e"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "61a4e68eb2c992112d601a5520c4af4891fa6cf0c17ecb620b807302d5747d07"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_mri_order.txt",
+      "format": "txt",
+      "sha256": "db6119cddb90b5b43057bc1d668a7536567f0b960aa7f81cd79966800ddb445b"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "bilateral knee pain for 4 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Bilat knee pain for 4 months",
+      "span": [
+        123,
+        151
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "small left knee effusion",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "L knee: small effusion",
+      "span": [
+        178,
+        200
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 5 weeks of physical therapy",
+        "duration": {
+          "unit": "week",
+          "value": 5
+        },
+        "duration_text": "5 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Completed 5 weeks of PT",
+      "span": [
+        120,
+        143
+      ]
+    },
+    {
+      "file": "02_pt_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "some improvement in stair climbing",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "improved",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Some improvement in stair climbing",
+      "span": [
+        156,
+        190
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "11/25/2026",
+        "description": "X-ray of both knees, 2 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-25",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "XR BILATERAL KNEES 2V 11/25/2026",
+      "span": [
+        99,
+        131
+      ]
+    },
+    {
+      "file": "04_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of both knees without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "bilateral",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI BILATERAL KNEES WITHOUT CONTRAST",
+      "span": [
+        107,
+        143
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

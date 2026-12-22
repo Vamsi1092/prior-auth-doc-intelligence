@@ -1,0 +1,69 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Fall family, variant A: acute-injury pathway (blocked by the application's scope check; in
+# offline evaluation the rule engine still evaluates it). The injury is documented.
+case:
+  case_key: case_027
+  patient_ref: SYN-0027
+  title: Fall from a ladder (unsupported pathway), injury documented
+  scenario: acute_injury_documented
+  pathway: acute_injury
+  laterality: right
+  request_date: 2026-11-27
+  split: heldout
+  group: g_ho_fall
+
+documents:
+  - file: 01_urgent_care.txt
+    format: txt
+    doc_type: clinic_note
+    title: Urgent Care Visit Note
+    date: 2026-11-21
+    body: |
+      [[E1|Fell off a ladder on 2026-11-20 and struck the R knee]] on a step.
+
+      [[E2|R knee swelling and pain since the fall]]; able to bear weight with difficulty.
+
+      Plan: knee immobilizer; MRI to evaluate for internal derangement.
+
+  - file: 02_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-27
+    body: |
+      ORDER: [[E3|MRI right knee]] without contrast. Indication: fall, effusion.
+
+facts:
+  - marker: E1
+    fact_type: injury_event
+    description: fall from a ladder striking the right knee
+    body_site: knee
+    laterality: right
+    temporal_state: completed
+    date_text: "2026-11-20"
+    event_date: 2026-11-20
+  - marker: E2
+    fact_type: symptom
+    description: right knee swelling and pain since the fall
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: order_detail
+    description: MRI of the right knee
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_urgent_care.txt: {outcome: processed}
+    02_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.2: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.3: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.4: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.5: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    AI.1: {status: supported, why: "E1 documents a fall striking the knee on 2026-11-20."}

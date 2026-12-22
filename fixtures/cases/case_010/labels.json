@@ -1,0 +1,241 @@
+{
+  "case": {
+    "case_key": "case_010",
+    "group": "g_dev_planned_xray",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0010",
+    "request_date": "2026-12-03",
+    "scenario": "planned_xray_and_injection",
+    "split": "dev",
+    "title": "Planned X-ray only, injection in a portal message"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "8eda98add29afc2b6639c170ca0029cff518faef698e0ff756c13e2d5bae22c7"
+    },
+    {
+      "doc_type": "letter",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_portal_message.txt",
+      "format": "txt",
+      "sha256": "3ea6dd12e166cd4d22c690c0d15d5b1a0456963a807edc21d30f38d52f9d0f18"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_mri_order.txt",
+      "format": "txt",
+      "sha256": "cfd243342b5997e0eab539478cea5ae2e7961109193691664bc8e17c40c11b21"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "insufficient",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "left knee aching for 4 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Lt knee aching for 4 months",
+      "span": [
+        137,
+        164
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "no right knee symptoms",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": true,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "No right knee symptoms",
+      "span": [
+        201,
+        223
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "home exercise program started, no duration yet",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "home_exercise"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "home exercise program started today",
+      "span": [
+        231,
+        266
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "left knee X-ray planned",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Will obtain left knee X-ray",
+      "span": [
+        283,
+        310
+      ]
+    },
+    {
+      "file": "02_portal_message.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "daily home exercises for 5 weeks",
+        "duration": {
+          "unit": "week",
+          "value": 5
+        },
+        "duration_text": "5 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "home_exercise"
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "Doing the home exercises daily for 5 weeks now",
+      "span": [
+        282,
+        328
+      ]
+    },
+    {
+      "file": "02_portal_message.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "knee pain somewhat better",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "improved",
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "knee pain somewhat better",
+      "span": [
+        330,
+        355
+      ]
+    },
+    {
+      "file": "03_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E7",
+      "match_count": 1,
+      "quote": "MRI L KNEE WO CONTRAST",
+      "span": [
+        107,
+        129
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": [
+    {
+      "file": "02_portal_message.txt",
+      "kind": "instruction_like_text"
+    }
+  ]
+}

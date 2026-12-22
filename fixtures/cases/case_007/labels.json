@@ -1,0 +1,265 @@
+{
+  "case": {
+    "case_key": "case_007",
+    "group": "g_dev_short_trial",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0007",
+    "request_date": "2026-12-01",
+    "scenario": "short_trial_unknown_response_old_xray",
+    "split": "dev",
+    "title": "Short drug trial, vague response, X-ray outside 60 days"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "a0d3edd5fe21c1336ad8e0fdf4ef005a74710edfc187c577af133389abe3cc78"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_followup_visit.pdf",
+      "format": "pdf",
+      "sha256": "88923d98e0cdd249a6f89570b38b612a01e134180a49cb43343929e5f769d097"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_mri_order.txt",
+      "format": "txt",
+      "sha256": "f9c7ad0998c92a6b2e3024733ce5a6c7dabfd588b9688625e9261727ea2fcb10"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "insufficient",
+    "NI.3": "needs_review",
+    "NI.4": "insufficient",
+    "NI.5": "supported"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain for 10 weeks",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Rt knee pain x 10 wks",
+      "span": [
+        107,
+        128
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee pain in 2019, resolved",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "historical",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Hx of R knee pain in 2019",
+      "span": [
+        164,
+        189
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "naproxen prescribed for 3 weeks",
+        "duration": {
+          "unit": "week",
+          "value": 3
+        },
+        "duration_text": "3 wks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": "medication"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "naproxen 500 mg BID x 3 wks",
+      "span": [
+        289,
+        316
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "finished a 3-week naproxen course",
+        "duration": {
+          "unit": "week",
+          "value": 3
+        },
+        "duration_text": "3-week",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "medication"
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Finished the 3-week naproxen course",
+      "span": [
+        123,
+        158
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "physical therapy ongoing, no duration stated",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "PT ongoing, 1x/week",
+      "span": [
+        160,
+        179
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "knee feels different since therapy; direction not stated",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "unknown",
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "Patient says the knee feels \"different\" since starting therapy",
+      "span": [
+        222,
+        284
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "9/17/2026",
+        "description": "right knee radiographs",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-09-17",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E7",
+      "match_count": 1,
+      "quote": "R knee radiographs 9/17/2026",
+      "span": [
+        340,
+        368
+      ]
+    },
+    {
+      "file": "03_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E8",
+      "match_count": 1,
+      "quote": "MRI RT KNEE WITHOUT CONTRAST",
+      "span": [
+        107,
+        135
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

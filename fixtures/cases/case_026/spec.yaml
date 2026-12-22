@@ -1,0 +1,110 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Two-knee family, variant B: a bilateral order and notes that say "bilat"; one exam names only
+# the left knee, which is context, not a contradiction.
+case:
+  case_key: case_026
+  patient_ref: SYN-0026
+  title: Bilateral order, bilateral notes
+  scenario: bilateral_supported
+  pathway: non_injury_persistent_pain
+  laterality: bilateral
+  request_date: 2026-12-09
+  split: heldout
+  group: g_ho_two_knees
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-14
+    body: |
+      Retired carpenter.
+
+      [[E1|Bilat knee pain for 4 months]], worse with stairs.
+
+      Exam: [[E2|L knee: small effusion]]. Right knee unremarkable today.
+
+      Plan: PT for both knees; home exercises.
+
+  - file: 02_pt_discharge.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physical Therapy Discharge Summary
+    date: 2026-11-25
+    body: |
+      [[E3|Completed 5 weeks of PT]], 10 visits.
+
+      [[E4|Some improvement in stair climbing]]; still needs the handrail.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-11-25
+    body: |
+      [[E5|XR BILATERAL KNEES 2V 11/25/2026]]: medial narrowing, left more than right.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-09
+    body: |
+      ORDER: [[E6|MRI BILATERAL KNEES WITHOUT CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: bilateral knee pain for 4 months
+    body_site: knee
+    laterality: bilateral
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: physical_exam_finding
+    description: small left knee effusion
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: conservative_treatment
+    description: completed 5 weeks of physical therapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 5 weeks
+    duration: {value: 5, unit: week}
+  - marker: E4
+    fact_type: treatment_response
+    description: some improvement in stair climbing
+    response: improved
+    temporal_state: completed
+  - marker: E5
+    fact_type: imaging_study
+    description: X-ray of both knees, 2 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: bilateral
+    temporal_state: completed
+    date_text: 11/25/2026
+    event_date: 2026-11-25
+  - marker: E6
+    fact_type: order_detail
+    description: MRI of both knees without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: bilateral
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_pt_discharge.pdf: {outcome: processed}
+    03_xray_report.pdf: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing bilateral knee pain."}
+    NI.2: {status: supported, why: "E3 states 5 weeks (35 days) of completed PT."}
+    NI.3: {status: supported, why: "E4 reports some improvement."}
+    NI.4: {status: supported, why: "E5 is a bilateral knee X-ray dated 11/25/2026, 14 days before the request."}
+    NI.5: {status: supported, why: "E1 and E5 refer to both knees, as ordered; the left-only exam (E2) does not contradict a bilateral order."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

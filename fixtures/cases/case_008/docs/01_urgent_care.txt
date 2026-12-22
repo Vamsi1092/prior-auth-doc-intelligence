@@ -1,0 +1,12 @@
+Maple Grove Family Medicine (fictional)
+Urgent Care Visit Note
+Patient: SYN-0008    Date of service: 11/09/2026
+
+HPI: 24 yo who twisted L knee playing basketball on 11/07/2026, felt a pop, swelling
+within hours. Unable to continue playing.
+
+Exam: Left knee moderate effusion, positive Lachman, limited flexion.
+
+Plan: hinged brace, crutches, orthopedics referral.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

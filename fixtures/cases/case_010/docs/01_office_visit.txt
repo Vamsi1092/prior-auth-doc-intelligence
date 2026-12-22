@@ -1,0 +1,13 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0010    Date of service: 10/20/2026
+
+Chief complaint: left knee.
+
+HPI: Lt knee aching for 4 months, no injury, worse after long walks.
+No right knee symptoms.
+
+Plan: home exercise program started today, handout given.
+Will obtain left knee X-ray if no better in 6 weeks.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

@@ -1,0 +1,14 @@
+Maple Grove Family Medicine (fictional)
+Sports Medicine Consultation
+Patient: SYN-0012    Date of service: 09/14/2026
+
+Sports medicine consult, self-referred.
+
+Right knee pain for five months, anterior, worse running downhill. Training for a
+half marathon; has cut weekly mileage in half.
+
+Exam: R patellar facet tenderness, no effusion, negative meniscal tests.
+
+Plan: physical therapy; reduce mileage further.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

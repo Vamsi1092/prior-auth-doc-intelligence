@@ -1,0 +1,121 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# A 3-week NSAID course (below 28 days), PT ongoing with no stated duration, a response that is
+# mentioned but not described, an X-ray 75 days before the request, and a historical symptom.
+case:
+  case_key: case_007
+  patient_ref: SYN-0007
+  title: Short drug trial, vague response, X-ray outside 60 days
+  scenario: short_trial_unknown_response_old_xray
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-12-01
+  split: dev
+  group: g_dev_short_trial
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-06
+    body: |
+      S: [[E1|Rt knee pain x 10 wks]], worse after weekend soccer games.
+      [[E2|Hx of R knee pain in 2019]], resolved w/o treatment.
+
+      O: R knee tender at the pes anserine, no effusion, ligaments intact.
+
+      A/P: [[E3|naproxen 500 mg BID x 3 wks]], then reassess. Start PT.
+
+  - file: 02_followup_visit.pdf
+    format: pdf
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-11-24
+    body: |
+      Knee follow-up.
+
+      [[E4|Finished the 3-week naproxen course]]. [[E5|PT ongoing, 1x/week]]; patient unsure
+      how many sessions so far.
+
+      [[E6|Patient says the knee feels "different" since starting therapy]] and cannot say
+      whether it is better or worse.
+
+      Imaging: [[E7|R knee radiographs 9/17/2026]] showed soft tissue swelling only.
+
+      Plan: MRI to evaluate for a pes anserine bursitis vs. meniscal tear.
+
+  - file: 03_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-01
+    body: |
+      ORDER: [[E8|MRI RT KNEE WITHOUT CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: right knee pain for 10 weeks
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: symptom
+    description: right knee pain in 2019, resolved
+    body_site: knee
+    laterality: right
+    temporal_state: historical
+  - marker: E3
+    fact_type: conservative_treatment
+    description: naproxen prescribed for 3 weeks
+    treatment_kind: medication
+    temporal_state: planned
+    duration_text: 3 wks
+    duration: {value: 3, unit: week}
+  - marker: E4
+    fact_type: conservative_treatment
+    description: finished a 3-week naproxen course
+    treatment_kind: medication
+    temporal_state: completed
+    duration_text: 3-week
+    duration: {value: 3, unit: week}
+  - marker: E5
+    fact_type: conservative_treatment
+    description: physical therapy ongoing, no duration stated
+    treatment_kind: physical_therapy
+    temporal_state: ongoing
+  - marker: E6
+    fact_type: treatment_response
+    description: knee feels different since therapy; direction not stated
+    body_site: knee
+    response: unknown
+    temporal_state: ongoing
+  - marker: E7
+    fact_type: imaging_study
+    description: right knee radiographs
+    body_site: knee
+    imaging_modality: xray
+    laterality: right
+    temporal_state: completed
+    date_text: 9/17/2026
+    event_date: 2026-09-17
+  - marker: E8
+    fact_type: order_detail
+    description: MRI of the right knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_followup_visit.pdf: {outcome: processed}
+    03_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing right knee pain; the 2019 episode (E2) is historical context."}
+    NI.2: {status: insufficient, why: "Naproxen lasted 3 weeks (E3, E4), below 28 days; PT (E5) has no stated duration. Durations are not added."}
+    NI.3: {status: needs_review, why: "E6 mentions a response to therapy but not its direction; a clear answer could meet the requirement."}
+    NI.4: {status: insufficient, why: "E7 is dated 9/17/2026, 75 days before the 12/01/2026 request, outside the 60-day window."}
+    NI.5: {status: supported, why: "E1, E2 and E7 all refer to the right knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

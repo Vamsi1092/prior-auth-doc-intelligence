@@ -1,0 +1,12 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0009    Date of service: 10/13/2026
+
+Pt presents with R knee pain that has persisted since July, worse on stairs and
+when getting out of the car. No swelling. No injury.
+
+Exam: mild patellar grind, full ROM.
+
+Plan: PT referral; XR right knee today.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

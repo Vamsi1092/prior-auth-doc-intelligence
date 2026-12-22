@@ -1,0 +1,72 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# The acute-injury pathway, which this version does not support in the application (scope
+# check blocks it). In offline evaluation the rule engine still evaluates the tree: the
+# non-injury branch is not applicable and the injury requirement is documented.
+case:
+  case_key: case_008
+  patient_ref: SYN-0008
+  title: Acute basketball twisting injury (unsupported pathway)
+  scenario: acute_injury_pathway
+  pathway: acute_injury
+  laterality: left
+  request_date: 2026-11-18
+  split: dev
+  group: g_dev_acute
+
+documents:
+  - file: 01_urgent_care.txt
+    format: txt
+    doc_type: clinic_note
+    title: Urgent Care Visit Note
+    date: 2026-11-09
+    body: |
+      HPI: 24 yo who [[E1|twisted L knee playing basketball on 11/07/2026]], felt a pop, swelling
+      within hours. Unable to continue playing.
+
+      Exam: [[E2|Left knee moderate effusion]], positive Lachman, limited flexion.
+
+      Plan: hinged brace, crutches, orthopedics referral.
+
+  - file: 02_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-18
+    body: |
+      ORDER: [[E3|MRI LEFT KNEE W/O CONTRAST]]
+      Indication: acute twisting injury, r/o ACL tear.
+
+facts:
+  - marker: E1
+    fact_type: injury_event
+    description: twisting injury to the left knee playing basketball
+    body_site: knee
+    laterality: left
+    temporal_state: completed
+    date_text: 11/07/2026
+    event_date: 2026-11-07
+  - marker: E2
+    fact_type: physical_exam_finding
+    description: moderate left knee effusion
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E3
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_urgent_care.txt: {outcome: processed}
+    02_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.2: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.3: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.4: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    NI.5: {status: not_applicable, why: "The case pathway is acute injury, so the non-injury branch does not apply."}
+    AI.1: {status: supported, why: "E1 documents a twisting injury to the knee on 11/07/2026."}

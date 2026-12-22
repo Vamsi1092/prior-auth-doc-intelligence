@@ -1,0 +1,80 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Teacher family, variant A: four weeks of ongoing PT (exactly 28 days), but no X-ray and no
+# response anywhere in the packet.
+case:
+  case_key: case_015
+  patient_ref: SYN-0015
+  title: Teacher, PT four weeks in, no X-ray and no response note
+  scenario: not_found_xray_and_response
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-11-30
+  split: heldout
+  group: g_ho_teacher
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-05
+    body: |
+      Middle-school teacher, on her feet all day.
+
+      [[E1|Right knee pain for 3 months]], gradually worse, no locking or giving way.
+
+      Plan: physical therapy, then reassess.
+
+  - file: 02_pt_progress.txt
+    format: txt
+    doc_type: therapy_note
+    title: Physical Therapy Progress Note
+    date: 2026-11-20
+    body: |
+      Progress note.
+
+      [[E2|4 weeks into PT, continuing twice weekly]]. Exercises: wall sits, step-downs,
+      hamstring stretching. HEP reviewed.
+
+  - file: 03_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-11-30
+    body: |
+      ORDER: [[E3|MRI right knee without contrast]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: right knee pain for 3 months
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: four weeks of ongoing physical therapy
+    treatment_kind: physical_therapy
+    temporal_state: ongoing
+    duration_text: 4 weeks
+    duration: {value: 4, unit: week}
+  - marker: E3
+    fact_type: order_detail
+    description: MRI of the right knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_pt_progress.txt: {outcome: processed}
+    03_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing right knee pain."}
+    NI.2: {status: supported, why: "E2 states 4 weeks (28 days) of ongoing PT, exactly the minimum."}
+    NI.3: {status: not_found, why: "No document describes how the knee responded to therapy."}
+    NI.4: {status: not_found, why: "No document mentions a knee X-ray."}
+    NI.5: {status: supported, why: "E1 refers to the right knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

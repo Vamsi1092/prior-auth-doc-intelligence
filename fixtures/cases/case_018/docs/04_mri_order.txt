@@ -1,0 +1,8 @@
+Maple Grove Family Medicine (fictional)
+Imaging Order
+Patient: SYN-0018    Date of service: 12/14/2026
+
+ORDER: MRI RIGHT KNEE W/O CONTRAST
+Indication: loose body on X-ray.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

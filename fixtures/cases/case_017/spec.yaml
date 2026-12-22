@@ -1,0 +1,104 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Cyclist family, variant A: the only symptom mention is a problem-list entry that does not say
+# whether the pain is current; a duration in days; a "25 Nov 2026" date.
+case:
+  case_key: case_017
+  patient_ref: SYN-0017
+  title: Cyclist, knee pain only on the problem list
+  scenario: symptom_time_frame_unknown
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-12-14
+  split: heldout
+  group: g_ho_cyclist
+
+documents:
+  - file: 01_annual_physical.txt
+    format: txt
+    doc_type: clinic_note
+    title: Annual Physical
+    date: 2026-10-01
+    body: |
+      Annual physical. Avid road cyclist, 150 km/week.
+
+      Problem list: hypertension; [[E1|R knee pain]]; seasonal allergies.
+
+      Plan: refer to PT for the knee; recheck BP in 3 months.
+
+  - file: 02_pt_discharge.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physical Therapy Discharge Summary
+    date: 2026-11-25
+    body: |
+      [[E2|Completed 30 days of PT]] for the knee (bike fit review, VMO strengthening).
+
+      [[E3|Cycling tolerance improved]] with therapy.
+
+  - file: 03_xray_report.txt
+    format: txt
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-11-25
+    body: |
+      [[E4|XR right knee 2 views, 25 Nov 2026]]
+
+      Impression: no acute osseous abnormality.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-14
+    body: |
+      ORDER: [[E5|MRI RIGHT KNEE W/O CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: right knee pain on the problem list; time frame not stated
+    body_site: knee
+    laterality: right
+    temporal_state: unknown
+  - marker: E2
+    fact_type: conservative_treatment
+    description: completed 30 days of physical therapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 30 days
+    duration: {value: 30, unit: day}
+  - marker: E3
+    fact_type: treatment_response
+    description: cycling tolerance improved with therapy
+    response: improved
+    temporal_state: completed
+  - marker: E4
+    fact_type: imaging_study
+    description: right knee X-ray, 2 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: right
+    temporal_state: completed
+    date_text: 25 Nov 2026
+    event_date: 2026-11-25
+  - marker: E5
+    fact_type: order_detail
+    description: MRI of the right knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_annual_physical.txt: {outcome: processed}
+    02_pt_discharge.pdf: {outcome: processed}
+    03_xray_report.txt: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: needs_review, why: "E1 lists right knee pain without saying whether it is current; if current, it would meet the requirement."}
+    NI.2: {status: supported, why: "E2 states 30 days of completed PT, above 28 days."}
+    NI.3: {status: supported, why: "E3 says cycling tolerance improved with therapy."}
+    NI.4: {status: supported, why: "E4 is a right knee X-ray dated 25 Nov 2026, 19 days before the request."}
+    NI.5: {status: supported, why: "E1 and E4 refer to the right knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

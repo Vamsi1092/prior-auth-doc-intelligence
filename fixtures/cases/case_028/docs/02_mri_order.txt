@@ -1,0 +1,7 @@
+Maple Grove Family Medicine (fictional)
+Imaging Order
+Patient: SYN-0028    Date of service: 11/27/2026
+
+ORDER: MRI right knee without contrast. Indication: acute swelling.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

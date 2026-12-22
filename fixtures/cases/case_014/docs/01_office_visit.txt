@@ -1,0 +1,9 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0014    Date of service: 09/01/2026
+
+L knee pain, ongoing x 4 months, worse kneeling on concrete at work (warehouse).
+
+Plan: physio referral; ibuprofen prn.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

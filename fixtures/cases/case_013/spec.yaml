@@ -1,0 +1,121 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Warehouse family, variant A: X-ray exactly 60 days before the request (passes), but a later
+# exam documents the opposite knee.
+case:
+  case_key: case_013
+  patient_ref: SYN-0013
+  title: Warehouse worker, X-ray at exactly 60 days, other knee examined
+  scenario: boundary_60_days_conflicting
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-12-10
+  split: heldout
+  group: g_ho_warehouse
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-09-01
+    body: |
+      [[E1|L knee pain, ongoing x 4 months]], worse kneeling on concrete at work (warehouse).
+
+      Plan: physio referral; ibuprofen prn.
+
+  - file: 02_physio_discharge.pdf
+    format: pdf
+    doc_type: therapy_note
+    title: Physiotherapy Discharge Note
+    date: 2026-10-30
+    body: |
+      [[E2|Physio 2x/week for 6 weeks, course complete]].
+
+      [[E3|Pain no better after physio]]; still kneels with difficulty.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-10-11
+    body: |
+      [[E4|XR LT KNEE 3V - 10/11/2026]]
+
+      Findings: mild patellofemoral narrowing. No fracture.
+
+  - file: 04_followup_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-11-30
+    body: |
+      F/U after physio.
+
+      Exam: [[E5|right knee: medial joint line tenderness, small effusion]].
+
+      A/P: MRI requested.
+
+  - file: 05_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-10
+    body: |
+      ORDER: [[E6|MRI LT KNEE W/O]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: ongoing left knee pain for 4 months
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: completed 6 weeks of physiotherapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 6 weeks
+    duration: {value: 6, unit: week}
+  - marker: E3
+    fact_type: treatment_response
+    description: pain no better after physiotherapy
+    response: no_improvement
+    temporal_state: completed
+  - marker: E4
+    fact_type: imaging_study
+    description: left knee X-ray, 3 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 10/11/2026
+    event_date: 2026-10-11
+  - marker: E5
+    fact_type: physical_exam_finding
+    description: right knee medial joint line tenderness and small effusion
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E6
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_physio_discharge.pdf: {outcome: processed}
+    03_xray_report.pdf: {outcome: processed}
+    04_followup_visit.txt: {outcome: processed}
+    05_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing left knee pain."}
+    NI.2: {status: supported, why: "E2 states 6 weeks (42 days) of completed physiotherapy."}
+    NI.3: {status: supported, why: "E3 says the pain was no better after physiotherapy."}
+    NI.4: {status: supported, why: "E4 is dated 10/11/2026, exactly 60 days before the 12/10/2026 request; the window includes day 60."}
+    NI.5: {status: conflicting, why: "The order and E1, E4 are left, but the E5 exam documents the right knee."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

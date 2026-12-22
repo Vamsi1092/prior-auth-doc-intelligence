@@ -1,0 +1,121 @@
+{
+  "case": {
+    "case_key": "case_028",
+    "group": "g_ho_fall",
+    "laterality": "right",
+    "pathway": "acute_injury",
+    "patient_ref": "SYN-0028",
+    "request_date": "2026-11-27",
+    "scenario": "acute_injury_denied",
+    "split": "heldout",
+    "title": "Acute-injury pathway selected, injury denied"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_urgent_care.txt",
+      "format": "txt",
+      "sha256": "b871aa3c6eb582a7ecd5dde0b20996f1be280c72856671325aa8adb6d19727c9"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_mri_order.txt",
+      "format": "txt",
+      "sha256": "64fee22d2a52b13840d6a79b4880bb51bb2ed6ae11fe28a9d2154e1a78483cb8"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "insufficient",
+    "NI.1": "not_applicable",
+    "NI.2": "not_applicable",
+    "NI.3": "not_applicable",
+    "NI.4": "not_applicable",
+    "NI.5": "not_applicable"
+  },
+  "facts": [
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "fall or twisting injury denied",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "injury_event",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": true,
+        "response": null,
+        "temporal_state": "historical",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Denies any fall or twisting injury to the R knee",
+      "span": [
+        109,
+        157
+      ]
+    },
+    {
+      "file": "01_urgent_care.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee swelling and pain for 3 days",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "R knee swelling and pain for 3 days",
+      "span": [
+        159,
+        194
+      ]
+    },
+    {
+      "file": "02_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "MRI right knee",
+      "span": [
+        107,
+        121
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

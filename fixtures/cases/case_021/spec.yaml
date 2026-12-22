@@ -1,0 +1,96 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Protected-records family, variant A: the therapy records are a password-protected PDF. The
+# readable notes only show therapy as planned, so the treatment and response gaps become
+# needs_review rather than confirmed gaps.
+case:
+  case_key: case_021
+  patient_ref: SYN-0021
+  title: Locked therapy records, planned PT only in readable notes
+  scenario: encrypted_file_planned_treatment
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-12-15
+  split: heldout
+  group: g_ho_protected
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-12
+    body: |
+      [[E1|Left knee pain since August]], worse with squats and kneeling in the garden.
+
+      Plan: [[E2|PT 6 wks]], 2x/week. XR L knee if not improving.
+
+  - file: 02_pt_records_locked.pdf
+    format: pdf_encrypted
+    doc_type: therapy_note
+    title: Physical Therapy Records (password protected)
+    date: 2026-11-28
+    body: |
+      Therapy completed. Six weeks. Response documented inside.
+
+  - file: 03_xray_report.pdf
+    format: pdf
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-11-03
+    body: |
+      [[E3|XR L KNEE 3 VIEWS, DOS 2026-11-03]]
+
+      Impression: mild tricompartmental degenerative change.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-15
+    body: |
+      ORDER: [[E4|MRI LEFT KNEE W/O CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: left knee pain since August
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: physical therapy for 6 weeks planned
+    treatment_kind: physical_therapy
+    temporal_state: planned
+    duration_text: 6 wks
+    duration: {value: 6, unit: week}
+  - marker: E3
+    fact_type: imaging_study
+    description: left knee X-ray, 3 views
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: "2026-11-03"
+    event_date: 2026-11-03
+  - marker: E4
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_pt_records_locked.pdf: {outcome: failed, error_code: FILE_ENCRYPTED}
+    03_xray_report.pdf: {outcome: processed}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing left knee pain."}
+    NI.2: {status: needs_review, why: "Readable notes only plan PT (E2, insufficient), but the locked therapy records could hold the duration."}
+    NI.3: {status: needs_review, why: "No readable note states the response, and the locked file could hold it."}
+    NI.4: {status: supported, why: "E3 is a left knee X-ray dated 2026-11-03, 42 days before the request."}
+    NI.5: {status: supported, why: "E1 and E3 refer to the left knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

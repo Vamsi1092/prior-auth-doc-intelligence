@@ -1,0 +1,9 @@
+Lakeside Imaging Center (fictional)
+Radiology Report
+Patient: SYN-0009    Date of service: 10/13/2026
+
+RIGHT KNEE XR, 2 VIEWS - performed 2026-10-13
+
+Findings: Normal alignment. Joint spaces preserved. No effusion.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

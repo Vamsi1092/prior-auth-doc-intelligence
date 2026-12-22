@@ -1,0 +1,99 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Protected-records family, variant B: the therapy note is readable, but the X-ray report PDF
+# is truncated (corrupt), so the X-ray gap becomes needs_review.
+case:
+  case_key: case_022
+  patient_ref: SYN-0022
+  title: Damaged X-ray report file
+  scenario: corrupt_file
+  pathway: non_injury_persistent_pain
+  laterality: left
+  request_date: 2026-12-15
+  split: heldout
+  group: g_ho_protected
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-12
+    body: |
+      [[E1|Left knee pain since August]], worse with squats and kneeling in the garden.
+
+      Plan: [[E2|PT 6 wks]], 2x/week. XR L knee.
+
+  - file: 02_pt_discharge.txt
+    format: txt
+    doc_type: therapy_note
+    title: Physical Therapy Discharge Summary
+    date: 2026-11-28
+    body: |
+      [[E3|Six weeks of PT completed]] as planned, 12 visits.
+
+      [[E4|No change in knee pain]] with squatting.
+
+  - file: 03_xray_report_damaged.pdf
+    format: pdf_corrupt
+    doc_type: imaging_report
+    title: Radiology Report
+    date: 2026-11-03
+    body: |
+      XR L KNEE 3 VIEWS, DOS 2026-11-03. Impression: mild degenerative change.
+
+  - file: 04_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-15
+    body: |
+      ORDER: [[E5|MRI LEFT KNEE W/O CONTRAST]]
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: left knee pain since August
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: physical therapy for 6 weeks planned
+    treatment_kind: physical_therapy
+    temporal_state: planned
+    duration_text: 6 wks
+    duration: {value: 6, unit: week}
+  - marker: E3
+    fact_type: conservative_treatment
+    description: six weeks of physical therapy completed
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: Six weeks
+    duration: {value: 6, unit: week}
+  - marker: E4
+    fact_type: treatment_response
+    description: no change in knee pain
+    body_site: knee
+    response: no_improvement
+    temporal_state: completed
+  - marker: E5
+    fact_type: order_detail
+    description: MRI of the left knee without contrast
+    body_site: knee
+    imaging_modality: mri
+    laterality: left
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_pt_discharge.txt: {outcome: processed}
+    03_xray_report_damaged.pdf: {outcome: failed, error_code: FILE_CORRUPT}
+    04_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing left knee pain."}
+    NI.2: {status: supported, why: "E3 states six weeks (42 days) of completed PT."}
+    NI.3: {status: supported, why: "E4 says there was no change in knee pain."}
+    NI.4: {status: needs_review, why: "No readable X-ray report, and the X-ray report file is damaged, so the gap cannot be confirmed."}
+    NI.5: {status: supported, why: "E1 refers to the left knee, as ordered."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

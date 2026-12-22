@@ -1,0 +1,13 @@
+Maple Grove Family Medicine (fictional)
+Referral Letter
+Patient: SYN-0030    Date of service: 11/30/2026
+
+Dear colleague,
+
+Thank you for seeing this 58-year-old with left knee pain that has continued for
+five months. She completed 6 weeks of physiotherapy in September and October;
+we discussed her response to therapy at the last visit.
+
+Left knee X-ray on 11/20/2026 showed mild medial narrowing.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

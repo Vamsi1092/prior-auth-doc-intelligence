@@ -1,0 +1,176 @@
+{
+  "case": {
+    "case_key": "case_029",
+    "group": "g_ho_unknowns",
+    "laterality": "left",
+    "pathway": null,
+    "patient_ref": "SYN-0029",
+    "request_date": "2026-12-11",
+    "scenario": "unknown_pathway",
+    "split": "heldout",
+    "title": "Pathway not selected"
+  },
+  "documents": [
+    {
+      "doc_type": "referral",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_referral_letter.txt",
+      "format": "txt",
+      "sha256": "47b0d1f686239112e45bb8ab268719dd01da2801b60af8e64eadfecbb4e79a4d"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_mri_order.txt",
+      "format": "txt",
+      "sha256": "cb348d5a0ff1bf297afd9c6ce4c48fee90e2b73e635a8cc753a3f5721e626c78"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "needs_review",
+    "NI.1": "needs_review",
+    "NI.2": "needs_review",
+    "NI.3": "needs_review",
+    "NI.4": "needs_review",
+    "NI.5": "needs_review"
+  },
+  "facts": [
+    {
+      "file": "01_referral_letter.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "left knee pain continuing for five months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "left knee pain that has continued for five months",
+      "span": [
+        161,
+        210
+      ]
+    },
+    {
+      "file": "01_referral_letter.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 6 weeks of physiotherapy",
+        "duration": {
+          "unit": "week",
+          "value": 6
+        },
+        "duration_text": "6 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "She completed 6 weeks of physiotherapy",
+      "span": [
+        212,
+        250
+      ]
+    },
+    {
+      "file": "01_referral_letter.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "little improvement with physiotherapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "no_improvement",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "with little improvement",
+      "span": [
+        276,
+        299
+      ]
+    },
+    {
+      "file": "01_referral_letter.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "11/20/2026",
+        "description": "left knee X-ray",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-20",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Left knee X-ray on 11/20/2026",
+      "span": [
+        301,
+        330
+      ]
+    },
+    {
+      "file": "02_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "MRI LEFT KNEE W/O CONTRAST",
+      "span": [
+        107,
+        133
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

@@ -1,0 +1,226 @@
+{
+  "case": {
+    "case_key": "case_013",
+    "group": "g_ho_warehouse",
+    "laterality": "left",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0013",
+    "request_date": "2026-12-10",
+    "scenario": "boundary_60_days_conflicting",
+    "split": "heldout",
+    "title": "Warehouse worker, X-ray at exactly 60 days, other knee examined"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "b55413d0dd87acd0cbd5b0f1935c2c08f6c0aa78e43e3a8427868a6608cd2fca"
+    },
+    {
+      "doc_type": "therapy_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_physio_discharge.pdf",
+      "format": "pdf",
+      "sha256": "2cd873bd44073a02d1f38a7d7c80cc4f9316e2017ea0d15edee827546ffc9d9d"
+    },
+    {
+      "doc_type": "imaging_report",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_xray_report.pdf",
+      "format": "pdf",
+      "sha256": "7221e9b7d62e1c65e73798a6af2f8f5857fb882b5f218b3c7ed8e73a140ce0be"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "04_followup_visit.txt",
+      "format": "txt",
+      "sha256": "2e3d4a81e821891bc46adb989c808d727cb04d2481f47c0135fecd25ed1d011c"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "05_mri_order.txt",
+      "format": "txt",
+      "sha256": "8a9c07e0ac25fcbd7059de42a81027bb96808f128f709098fea1bdd961449cbd"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "conflicting"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "ongoing left knee pain for 4 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "L knee pain, ongoing x 4 months",
+      "span": [
+        104,
+        135
+      ]
+    },
+    {
+      "file": "02_physio_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "completed 6 weeks of physiotherapy",
+        "duration": {
+          "unit": "week",
+          "value": 6
+        },
+        "duration_text": "6 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Physio 2x/week for 6 weeks, course complete",
+      "span": [
+        114,
+        157
+      ]
+    },
+    {
+      "file": "02_physio_discharge.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "pain no better after physiotherapy",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "no_improvement",
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "Pain no better after physio",
+      "span": [
+        159,
+        186
+      ]
+    },
+    {
+      "file": "03_xray_report.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "10/11/2026",
+        "description": "left knee X-ray, 3 views",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-10-11",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "XR LT KNEE 3V - 10/11/2026",
+      "span": [
+        99,
+        125
+      ]
+    },
+    {
+      "file": "04_followup_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "right knee medial joint line tenderness and small effusion",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "physical_exam_finding",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "right knee: medial joint line tenderness, small effusion",
+      "span": [
+        131,
+        187
+      ]
+    },
+    {
+      "file": "05_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the left knee without contrast",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI LT KNEE W/O",
+      "span": [
+        107,
+        122
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}

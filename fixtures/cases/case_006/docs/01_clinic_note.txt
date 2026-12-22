@@ -1,0 +1,14 @@
+Maple Grove Family Medicine (fictional)
+Office Visit Note
+Patient: SYN-0006    Date of service: 09/08/2026
+
+CC: both knees
+
+HPI: 61 yo retired mail carrier with bilateral knee pain, ongoing for about 6 months,
+R slightly worse than L. Morning stiffness under 30 min. No trauma.
+
+Exam: Bilat knees: crepitus, no effusion. Ligaments stable. Gait slow but steady.
+
+Plan: formal physiotherapy. Topical diclofenac gel.
+
+SYNTHETIC RECORD FOR SOFTWARE TESTING - NOT A REAL PATIENT

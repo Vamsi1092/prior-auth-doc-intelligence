@@ -1,0 +1,105 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Meloxicam family, variant A: a drug course stated in months (2 months = 56 days), a short PT
+# course that does not count, worse symptoms, and an X-ray of the wrong knee: the X-ray
+# requirement itself does not check the side, but the laterality requirement conflicts.
+case:
+  case_key: case_019
+  patient_ref: SYN-0019
+  title: Meloxicam for two months, X-ray of the other knee
+  scenario: months_duration_wrong_side_xray
+  pathway: non_injury_persistent_pain
+  laterality: right
+  request_date: 2026-12-07
+  split: heldout
+  group: g_ho_meloxicam
+
+documents:
+  - file: 01_office_visit.txt
+    format: txt
+    doc_type: clinic_note
+    title: Office Visit Note
+    date: 2026-10-02
+    body: |
+      [[E1|Right knee pain, constant, for 7 months]]. Office manager; pain after sitting.
+
+      Meds: [[E2|Meloxicam 15 mg daily for the past 2 months]]. Earlier this year
+      [[E3|PT x 3 weeks]], stopped after a move.
+
+      Plan: continue meloxicam; recheck in 6 wks.
+
+  - file: 02_followup_visit.pdf
+    format: pdf
+    doc_type: clinic_note
+    title: Follow-up Visit Note
+    date: 2026-11-19
+    body: |
+      [[E4|Pain worse despite meloxicam]], now waking at night.
+
+      Imaging today: [[E5|XR of the left knee 11/19/2026]] - left side obtained in error; right
+      knee films still to be scheduled.
+
+      Plan: MRI.
+
+  - file: 03_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-07
+    body: |
+      ORDER: [[E6|MRI RIGHT KNEE]] without contrast
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: constant right knee pain for 7 months
+    body_site: knee
+    laterality: right
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: meloxicam daily for the past 2 months
+    treatment_kind: medication
+    temporal_state: ongoing
+    duration_text: 2 months
+    duration: {value: 2, unit: month}
+  - marker: E3
+    fact_type: conservative_treatment
+    description: 3 weeks of physical therapy, stopped
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 3 weeks
+    duration: {value: 3, unit: week}
+  - marker: E4
+    fact_type: treatment_response
+    description: pain worse despite meloxicam
+    response: worsened
+    temporal_state: ongoing
+  - marker: E5
+    fact_type: imaging_study
+    description: left knee X-ray obtained in error
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 11/19/2026
+    event_date: 2026-11-19
+  - marker: E6
+    fact_type: order_detail
+    description: MRI of the right knee
+    body_site: knee
+    imaging_modality: mri
+    laterality: right
+    temporal_state: planned
+
+expected:
+  documents:
+    01_office_visit.txt: {outcome: processed}
+    02_followup_visit.pdf: {outcome: processed}
+    03_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing right knee pain."}
+    NI.2: {status: supported, why: "E2 states 2 months of ongoing meloxicam; at 28 days a month that is 56 days. E3 (3 weeks) is not added."}
+    NI.3: {status: supported, why: "E4 says the pain got worse despite meloxicam."}
+    NI.4: {status: supported, why: "E5 is a knee X-ray dated 11/19/2026, 18 days before the request; this requirement does not check the side."}
+    NI.5: {status: conflicting, why: "The order and E1 are right, but the E5 X-ray is of the left knee."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

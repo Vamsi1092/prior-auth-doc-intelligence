@@ -1,0 +1,83 @@
+# SYNTHETIC CASE. Fictional patient, clinics and providers. Labels written by hand.
+# Unknowns family, variant B: the order does not state a side, so laterality cannot be checked;
+# the therapy response is mentioned without saying which way it went.
+case:
+  case_key: case_030
+  patient_ref: SYN-0030
+  title: Order without a side, response not described
+  scenario: unknown_order_side_unknown_response
+  pathway: non_injury_persistent_pain
+  laterality: unknown
+  request_date: 2026-12-11
+  split: heldout
+  group: g_ho_unknowns
+
+documents:
+  - file: 01_referral_letter.txt
+    format: txt
+    doc_type: referral
+    title: Referral Letter
+    date: 2026-11-30
+    body: |
+      Dear colleague,
+
+      Thank you for seeing this 58-year-old with [[E1|left knee pain that has continued for
+      five months]]. [[E2|She completed 6 weeks of physiotherapy]] in September and October;
+      [[E3|we discussed her response to therapy]] at the last visit.
+
+      [[E4|Left knee X-ray on 11/20/2026]] showed mild medial narrowing.
+
+  - file: 02_mri_order.txt
+    format: txt
+    doc_type: order
+    title: Imaging Order
+    date: 2026-12-11
+    body: |
+      ORDER: [[E5|MRI KNEE W/O CONTRAST]] (side not specified)
+
+facts:
+  - marker: E1
+    fact_type: symptom
+    description: left knee pain continuing for five months
+    body_site: knee
+    laterality: left
+    temporal_state: ongoing
+  - marker: E2
+    fact_type: conservative_treatment
+    description: completed 6 weeks of physiotherapy
+    treatment_kind: physical_therapy
+    temporal_state: completed
+    duration_text: 6 weeks
+    duration: {value: 6, unit: week}
+  - marker: E3
+    fact_type: treatment_response
+    description: response to therapy discussed; direction not stated
+    response: unknown
+    temporal_state: completed
+  - marker: E4
+    fact_type: imaging_study
+    description: left knee X-ray
+    body_site: knee
+    imaging_modality: xray
+    laterality: left
+    temporal_state: completed
+    date_text: 11/20/2026
+    event_date: 2026-11-20
+  - marker: E5
+    fact_type: order_detail
+    description: MRI of the knee, side not specified
+    body_site: knee
+    imaging_modality: mri
+    temporal_state: planned
+
+expected:
+  documents:
+    01_referral_letter.txt: {outcome: processed}
+    02_mri_order.txt: {outcome: processed}
+  findings:
+    NI.1: {status: supported, why: "E1 documents ongoing left knee pain."}
+    NI.2: {status: supported, why: "E2 states 6 weeks (42 days) of completed physiotherapy."}
+    NI.3: {status: needs_review, why: "E3 says the response was discussed but not whether it improved; the answer could meet the requirement."}
+    NI.4: {status: supported, why: "E4 is a left knee X-ray dated 11/20/2026, 21 days before the request."}
+    NI.5: {status: needs_review, why: "The order does not state a side, so the notes cannot be checked against it."}
+    AI.1: {status: not_applicable, why: "The case pathway is non-injury, so the acute injury branch does not apply."}

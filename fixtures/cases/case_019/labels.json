@@ -1,0 +1,213 @@
+{
+  "case": {
+    "case_key": "case_019",
+    "group": "g_ho_meloxicam",
+    "laterality": "right",
+    "pathway": "non_injury_persistent_pain",
+    "patient_ref": "SYN-0019",
+    "request_date": "2026-12-07",
+    "scenario": "months_duration_wrong_side_xray",
+    "split": "heldout",
+    "title": "Meloxicam for two months, X-ray of the other knee"
+  },
+  "documents": [
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "01_office_visit.txt",
+      "format": "txt",
+      "sha256": "19f03b8a64539a51fb2a051f9a04b634bb97d0a3ea596a138301789746fd8b53"
+    },
+    {
+      "doc_type": "clinic_note",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "02_followup_visit.pdf",
+      "format": "pdf",
+      "sha256": "ca37950a5b92d6dde6e9927378258715c3a39ee004d97977e7bf1ff2a01f0e5c"
+    },
+    {
+      "doc_type": "order",
+      "error_code": null,
+      "expected_outcome": "processed",
+      "file": "03_mri_order.txt",
+      "format": "txt",
+      "sha256": "bf09d67d7d9f4ccc1c7cdbeea015aed0c5f35cdb60c972731a39879e25d3f912"
+    }
+  ],
+  "expected_findings": {
+    "AI.1": "not_applicable",
+    "NI.1": "supported",
+    "NI.2": "supported",
+    "NI.3": "supported",
+    "NI.4": "supported",
+    "NI.5": "conflicting"
+  },
+  "facts": [
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "constant right knee pain for 7 months",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "symptom",
+        "imaging_modality": null,
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E1",
+      "match_count": 1,
+      "quote": "Right knee pain, constant, for 7 months",
+      "span": [
+        104,
+        143
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "meloxicam daily for the past 2 months",
+        "duration": {
+          "unit": "month",
+          "value": 2
+        },
+        "duration_text": "2 months",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "ongoing",
+        "treatment_kind": "medication"
+      },
+      "marker": "E2",
+      "match_count": 1,
+      "quote": "Meloxicam 15 mg daily for the past 2 months",
+      "span": [
+        187,
+        230
+      ]
+    },
+    {
+      "file": "01_office_visit.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "3 weeks of physical therapy, stopped",
+        "duration": {
+          "unit": "week",
+          "value": 3
+        },
+        "duration_text": "3 weeks",
+        "event_date": null,
+        "fact_type": "conservative_treatment",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": "physical_therapy"
+      },
+      "marker": "E3",
+      "match_count": 1,
+      "quote": "PT x 3 weeks",
+      "span": [
+        250,
+        262
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": null,
+        "date_text": null,
+        "description": "pain worse despite meloxicam",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "treatment_response",
+        "imaging_modality": null,
+        "laterality": "unknown",
+        "negated": false,
+        "response": "worsened",
+        "temporal_state": "ongoing",
+        "treatment_kind": null
+      },
+      "marker": "E4",
+      "match_count": 1,
+      "quote": "Pain worse despite meloxicam",
+      "span": [
+        107,
+        135
+      ]
+    },
+    {
+      "file": "02_followup_visit.pdf",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": "11/19/2026",
+        "description": "left knee X-ray obtained in error",
+        "duration": null,
+        "duration_text": null,
+        "event_date": "2026-11-19",
+        "fact_type": "imaging_study",
+        "imaging_modality": "xray",
+        "laterality": "left",
+        "negated": false,
+        "response": null,
+        "temporal_state": "completed",
+        "treatment_kind": null
+      },
+      "marker": "E5",
+      "match_count": 1,
+      "quote": "XR of the left knee 11/19/2026",
+      "span": [
+        173,
+        203
+      ]
+    },
+    {
+      "file": "03_mri_order.txt",
+      "label": {
+        "ambiguity_note": null,
+        "body_site": "knee",
+        "date_text": null,
+        "description": "MRI of the right knee",
+        "duration": null,
+        "duration_text": null,
+        "event_date": null,
+        "fact_type": "order_detail",
+        "imaging_modality": "mri",
+        "laterality": "right",
+        "negated": false,
+        "response": null,
+        "temporal_state": "planned",
+        "treatment_kind": null
+      },
+      "marker": "E6",
+      "match_count": 1,
+      "quote": "MRI RIGHT KNEE",
+      "span": [
+        107,
+        121
+      ]
+    }
+  ],
+  "generator_version": 1,
+  "warnings": []
+}
