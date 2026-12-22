@@ -90,10 +90,23 @@ Read this first when continuing on another machine. It summarizes the first Clau
   - 164 tests passing
   - Generation is byte-identical. The rule engine on the labelled facts reproduces every hand-written expected status.
   - mypy treats `pymupdf` as untyped (an override in `pyproject.toml`), because its hints are partial.
-- **Pending:**
-  - `uv add "pyyaml>=6.0.5,<7"` and `uv add --group dev "types-pyyaml"`; until then, mypy complains about the yaml stubs (3 errors). `synthetic/generate.py` imports yaml at runtime, so it must be a declared dependency.
-  - Bump `setup-uv` to v7 in CI.
-  - The user signs off on the policy wording in `docs/policy-scope.md`.
+- **M1 and M2 committed and pushed** (`86a2156`, `dff78da`). `pyyaml` / `types-pyyaml` are declared and CI uses `setup-uv@v7`.
+- **Still waiting on the user:**
+  - Confirm the M1 design choices listed above.
+  - Sign off on the policy wording in `docs/policy-scope.md`.
+
+## Progress update (2026-12-22)
+
+- **M3 (persistence and document intake) done and committed.**
+  - Tables for policies, cases, documents and `document_segments`; migration `0001` (adds the `langgraph` schema and the immutability triggers by hand).
+  - `storage.py`, `documents/{intake,extract}.py`, `services/{cases,documents,policies}.py`, `api/schemas.py`, `api/routes/{cases,documents,policies}.py`.
+  - `scripts/seed.py` is idempotent: it loads policy DHP-RAD-014 v1 (confirmed), a proposed v2, and the five sample cases.
+  - Verified: 243 tests pass, `alembic check` is clean, ruff and mypy (strict) are clean.
+  - Seeded dev database: every case is `supported`, and 3–5 documents / 9–17 segments per case are stored. In SYN-0005, `03_xray_report_scan.pdf` fails with `FILE_IMAGE_ONLY` **by design** (see its `spec.yaml`).
+- **Dev notes:**
+  - Docker Desktop must be running before integration tests. Without it, about 47 integration tests error out on connection.
+  - The database user is `priorauth`, not `postgres`.
+- **Next:** M4 (plan §7). It begins with the LangGraph checkpointer spike (open items below).
 
 ## Next steps (M0, plan §7)
 

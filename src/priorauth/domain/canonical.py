@@ -23,7 +23,9 @@ _QUOTES = str.maketrans(
 )
 _DASHES = re.compile("[\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d]")
 _ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\u2060\ufeff\u00ad]")
-_HYPHEN_BREAK = re.compile(r"(\w)-[ \t]*\r?\n\s*(\w)")
+# Only a single line break: a hyphen before a blank line ends a section, and joining across it
+# would make the whole-document text differ from its sections joined together.
+_HYPHEN_BREAK = re.compile(r"(\w)-[ \t]*\r?\n[ \t]*(\w)")
 _WHITESPACE = re.compile(r"\s+")
 
 

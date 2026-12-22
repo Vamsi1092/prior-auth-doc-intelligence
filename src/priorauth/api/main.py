@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from priorauth import __version__
-from priorauth.api.routes import health
+from priorauth.api.routes import cases, documents, health, policies
 from priorauth.config import Settings, get_settings
 from priorauth.errors import AppError, ErrorCode
 from priorauth.logging import configure_logging, get_logger
@@ -43,6 +43,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(Exception, _unhandled_error_handler)
     app.include_router(health.router)
+    app.include_router(policies.router)
+    app.include_router(cases.router)
+    app.include_router(documents.router)
     return app
 
 

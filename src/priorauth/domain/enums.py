@@ -74,3 +74,56 @@ class DurationUnit(StrEnum):
 class Pathway(StrEnum):
     NON_INJURY_PERSISTENT_PAIN = "non_injury_persistent_pain"
     ACUTE_INJURY = "acute_injury"
+
+
+# ---------------------------------------------------------------- application vocabularies
+
+
+class Procedure(StrEnum):
+    KNEE_MRI = "knee_mri"
+
+
+class CaseLaterality(StrEnum):
+    """The side on the order. Unlike a fact's laterality, an order always states it."""
+
+    LEFT = "left"
+    RIGHT = "right"
+    BILATERAL = "bilateral"
+
+
+class ScopeStatus(StrEnum):
+    SUPPORTED = "supported"
+    UNSUPPORTED = "unsupported"
+
+
+class PolicyMode(StrEnum):
+    FICTIONAL_DEMO = "fictional_demo"
+    REAL_MAPPING = "real_mapping"
+
+
+class PolicyReviewStatus(StrEnum):
+    PROPOSED = "proposed"
+    CONFIRMED = "confirmed"
+    REJECTED = "rejected"
+
+
+class NodeType(StrEnum):
+    ALL = "all"
+    ANY = "any"
+    APPLICABILITY = "applicability"
+    PREDICATE = "predicate"
+
+
+class ProcessingStatus(StrEnum):
+    PENDING = "pending"
+    PROCESSED = "processed"
+    FAILED = "failed"
+
+
+class DocumentErrorCode(StrEnum):
+    FILE_UNSUPPORTED = "FILE_UNSUPPORTED"
+    FILE_ENCRYPTED = "FILE_ENCRYPTED"
+    FILE_CORRUPT = "FILE_CORRUPT"
+    FILE_IMAGE_ONLY = "FILE_IMAGE_ONLY"
+    FILE_EMPTY = "FILE_EMPTY"
+    LIMIT_EXCEEDED = "LIMIT_EXCEEDED"
