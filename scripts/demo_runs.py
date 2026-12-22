@@ -20,6 +20,9 @@ from priorauth.db.models import Case
 from priorauth.db.session import get_engine, get_sessionmaker
 from priorauth.worker.main import Worker, checkpointer, make_extractor
 
+# The five original sample cases, one behaviour each (see README "Demo").
+SAMPLE_REFS = [f"SYN-000{i}" for i in range(1, 6)]
+
 ICON = {
     "supported": "[ OK ]",
     "insufficient": "[INSF]",
@@ -37,7 +40,7 @@ def main() -> None:
         sample = list(
             session.scalars(
                 select(Case)
-                .where(Case.synthetic_patient_ref.like("SYN-000%"))
+                .where(Case.synthetic_patient_ref.in_(SAMPLE_REFS))
                 .order_by(Case.synthetic_patient_ref)
             )
         )
