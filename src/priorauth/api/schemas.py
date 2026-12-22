@@ -19,6 +19,9 @@ from priorauth.domain.enums import (
     Procedure,
     ProcessingStatus,
     QuoteMatch,
+    ReportFormat,
+    ReportKind,
+    ReviewAction,
     RunErrorCode,
     RunEventType,
     RunReviewStatus,
@@ -267,3 +270,76 @@ class RunDetail(RunSummary):
     manifest: list[ManifestDocumentOut] = Field(default_factory=list)
     facts: list[FactOut] = Field(default_factory=list)
     findings: list[FindingOut] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------- review and reports (M6)
+
+
+class ReviewCreate(BaseModel):
+    reviewer_ref: str = Field(min_length=1, max_length=100)
+    action: ReviewAction
+    new_status: Status | None = None
+    reason: str | None = Field(default=None, max_length=2000)
+    event_key: str = Field(
+        min_length=1, max_length=100, description="Client-generated; reuse it to retry safely."
+    )
+
+
+class ReviewActionOut(_Out):
+    id: uuid.UUID
+    seq: int
+    run_id: uuid.UUID
+    finding_id: uuid.UUID
+    reviewer_ref: str
+    action: ReviewAction
+    new_status: Status | None
+    reason: str | None
+    event_key: str
+    created_at: datetime
+
+
+class EffectiveFindingOut(BaseModel):
+    finding_id: uuid.UUID
+    requirement_key: str
+    original_status: Status
+    effective_status: Status
+    review_marker: str
+    latest_action_seq: int | None
+    open_follow_up: bool
+    open_item: bool
+
+
+class RunReviewOut(BaseModel):
+    run_id: uuid.UUID
+    run_status: RunStatus
+    review_status: RunReviewStatus
+    cutoff_seq: int
+    actions: list[ReviewActionOut]
+    findings: list[EffectiveFindingOut]
+    open_items: list[str] = Field(description="Requirement keys of the open items.")
+
+
+class ResumeCreate(BaseModel):
+    intent: Literal["finalize", "cancel"]
+    idempotency_key: str = Field(min_length=1, max_length=100)
+    requested_by: str | None = Field(default=None, max_length=100)
+
+
+class ResumeAccepted(BaseModel):
+    run_id: uuid.UUID
+    job_id: uuid.UUID
+    intent: str
+    cutoff_seq: int
+    created: bool
+
+
+class ReportSnapshotOut(_Out):
+    id: uuid.UUID
+    run_id: uuid.UUID
+    kind: ReportKind
+    format: ReportFormat
+    review_cutoff_seq: int
+    content_hash: str
+    storage_key: str
+    pipeline_version: str
+    created_at: datetime

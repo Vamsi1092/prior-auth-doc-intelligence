@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from priorauth import __version__
-from priorauth.api.routes import cases, documents, health, policies, runs
+from priorauth.api.routes import cases, documents, health, policies, reviews, runs
 from priorauth.config import Settings, get_settings
 from priorauth.errors import AppError, ErrorCode
 from priorauth.logging import configure_logging, get_logger
@@ -47,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(cases.router)
     app.include_router(documents.router)
     app.include_router(runs.router)
+    app.include_router(reviews.router)
     return app
 
 

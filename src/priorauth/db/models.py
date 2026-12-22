@@ -1,5 +1,6 @@
 """ORM models (plan §4). Revision 0001: policies, cases, documents and segments.
 Revision 0002 (M4): runs, run manifest, facts, findings, evidence, jobs and events.
+Revision 0003 (M6): append-only review actions and immutable report snapshots.
 
 Conventions (§4.1): UUID keys generated in Python, timestamptz in UTC, enums stored as text
 with CHECK constraints, JSONB only for flexible payloads, an index on every foreign key, and
@@ -53,6 +54,9 @@ from priorauth.domain.enums import (
     Procedure,
     ProcessingStatus,
     QuoteMatch,
+    ReportFormat,
+    ReportKind,
+    ReviewAction,
     RunErrorCode,
     RunEventType,
     RunReviewStatus,
@@ -504,6 +508,64 @@ class RunEvent(Base):
     )
 
 
+class ReviewActionRow(Base):
+    """One reviewer decision (FR-21, FR-22). Append-only: a trigger blocks UPDATE and DELETE.
+
+    `seq` orders all actions; a report records the highest `seq` it includes (its cutoff).
+    """
+
+    __tablename__ = "review_actions"
+
+    id: Mapped[uuid.UUID] = _pk()
+    seq: Mapped[int] = mapped_column(BigInteger, Identity(), unique=True)
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    finding_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    reviewer_ref: Mapped[str] = mapped_column(String(100))
+    action: Mapped[ReviewAction] = mapped_column(text_enum(ReviewAction, "action"))
+    new_status: Mapped[Status | None] = mapped_column(text_enum(Status, "new_status"))
+    reason: Mapped[str | None] = mapped_column(Text)
+    event_key: Mapped[str] = mapped_column(String(100), unique=True)
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        # §4.4 (6): an action targets a finding of the stated run.
+        ForeignKeyConstraint(["finding_id", "run_id"], ["findings.id", "findings.run_id"]),
+        CheckConstraint(
+            "action <> 'override' OR (new_status IS NOT NULL "
+            "AND reason IS NOT NULL AND length(btrim(reason)) > 0)",
+            name="override_has_status_and_reason",
+        ),
+        CheckConstraint(
+            "action = 'override' OR new_status IS NULL", name="only_override_sets_status"
+        ),
+        CheckConstraint("length(btrim(reviewer_ref)) > 0", name="reviewer_ref_not_blank"),
+        # Also serves as the index on the run_id side of the foreign key.
+        Index("ix_review_actions_run_id_seq", "run_id", "seq"),
+    )
+
+
+class ReportSnapshot(Base):
+    """A stored report file (FR-26, FR-27). Immutable; the file lives at a content-hash key."""
+
+    __tablename__ = "report_snapshots"
+
+    id: Mapped[uuid.UUID] = _pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analysis_runs.id"))
+    kind: Mapped[ReportKind] = mapped_column(text_enum(ReportKind, "kind"))
+    format: Mapped[ReportFormat] = mapped_column(text_enum(ReportFormat, "format"))
+    review_cutoff_seq: Mapped[int] = mapped_column(BigInteger)
+    content_hash: Mapped[str] = mapped_column(String(64))  # sha256 of the stored bytes
+    storage_key: Mapped[str] = mapped_column(String(255))
+    pipeline_version: Mapped[str] = mapped_column(String(40))
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        # Also serves as the index on the run_id foreign key.
+        UniqueConstraint("run_id", "kind", "format", "review_cutoff_seq"),
+        CheckConstraint("review_cutoff_seq >= 0", name="cutoff_not_negative"),
+    )
+
+
 __all__ = [
     "AnalysisRun",
     "Base",
@@ -516,6 +578,8 @@ __all__ = [
     "Index",
     "PolicyRequirement",
     "PolicyVersion",
+    "ReportSnapshot",
+    "ReviewActionRow",
     "RunDocument",
     "RunEvent",
     "WorkflowJob",

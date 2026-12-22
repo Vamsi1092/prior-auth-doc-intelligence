@@ -1,8 +1,14 @@
-"""Run reports (FR-26; plan §7 M4: JSON only, HTML and review snapshots arrive in M6).
+"""Run reports (FR-25, FR-26, FR-27; plan §5.10, §7 M6): JSON and print-friendly HTML.
 
-`build_report` is a pure read: the same database content always yields the same report,
-byte for byte, so its `content_sha256` can be recomputed and checked. There is no wall-clock
+`build_report` is a pure read, and a report is a function of *immutable* data only: the run's
+identity, manifest, validated facts, original findings, the policy version and the review
+actions with `seq <= cutoff`. Fields that keep moving (run status, review status, completion
+time) are left out on purpose, so a report regenerated as of its recorded cutoff reproduces
+the stored snapshot byte for byte, even after later actions (FR-27). There is no wall-clock
 "generated_at" and every list is sorted by a stable key.
+
+Report kinds: `original` (machine findings only, cutoff 0), `reviewed` (stored when the run is
+finalized) and `draft` (a live rendering of a run whose review is not finalized at that cutoff).
 
 `load_run_view` and `evidence_items` are shared with the run-detail API route, so the API and
 the report cite evidence the same way.
@@ -13,8 +19,10 @@ import json
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, cast
+from pathlib import Path
+from typing import Any, Literal, cast
 
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -29,17 +37,28 @@ from priorauth.db.models import (
     RunEvent,
 )
 from priorauth.domain.enums import ProcessingStatus, ValidationStatus
-from priorauth.services import policies, runs
+from priorauth.domain.review import effective_findings, is_leaf_finding, run_review_status
+from priorauth.services import policies, reviews, runs
 
-REPORT_FORMAT_VERSION = "1"
+REPORT_FORMAT_VERSION = "2"
 DISCLAIMER = (
     "Synthetic data only. This report is a documentation completeness check against a "
     "configured policy version; it is not a coverage determination, an authorization "
     "decision or medical advice."
 )
-REVIEW_NOTE = (
-    "Human review is not yet available (arrives in milestone M6); findings are unreviewed."
-)
+REVIEW_NOTES = {
+    "original": "Machine findings only; no human review is applied in this report.",
+    "draft": (
+        "Interim view: the human review is not finalized as of this cutoff, so findings may "
+        "still change."
+    ),
+    "reviewed": (
+        "Finalized human review as of the recorded cutoff. 'Reviewed' means a person checked "
+        "the documentation findings; it does not imply payer acceptance or authorization."
+    ),
+}
+
+ReportKindName = Literal["original", "draft", "reviewed"]
 
 _RELATIONSHIP_ORDER = {"supports": 0, "contradicts": 1, "contextual": 2}
 
@@ -149,11 +168,28 @@ def content_hash(report: dict[str, Any]) -> str:
     return hashlib.sha256(canonical_json(body).encode("utf-8")).hexdigest()
 
 
-def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
+def build_report(
+    session: Session,
+    run_id: uuid.UUID,
+    *,
+    cutoff_seq: int | None = None,
+    kind: ReportKindName = "draft",
+) -> dict[str, Any]:
+    """The report as of `cutoff_seq` (default: every action recorded so far).
+
+    `original` ignores review actions (its cutoff is always 0); `draft` and `reviewed` apply
+    the actions with `seq <= cutoff_seq`.
+    """
     view = load_run_view(session, run_id)
     run = view.run
     version = policies.get_version(session, run.policy_version_id)
     facts_sorted = sorted(view.facts, key=_ref_key)
+    if kind == "original":
+        cutoff = 0
+    else:
+        cutoff = reviews.current_cutoff(session, run_id) if cutoff_seq is None else cutoff_seq
+    if cutoff < 0:
+        raise ValueError("cutoff_seq must not be negative")
 
     invalid = [f for f in view.facts if f.validation_status is not ValidationStatus.VALID]
     invalid_by_status: dict[str, int] = {}
@@ -188,8 +224,11 @@ def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
             }
         )
 
+    review = _review_section(session, view, kind, cutoff)
+
     report: dict[str, Any] = {
         "report_format_version": REPORT_FORMAT_VERSION,
+        "report_kind": kind,
         "disclaimer": DISCLAIMER,
         "case": {
             "case_id": str(run.case_id),
@@ -207,8 +246,6 @@ def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
         },
         "run": {
             "id": str(run.id),
-            "status": run.status.value,
-            "review_status": run.review_status.value,
             "execution_mode": run.execution_mode.value,
             "model_id": run.model_id,
             "prompt_version": run.prompt_version,
@@ -217,7 +254,6 @@ def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
             "usage": run.usage or {},
             "created_at": _iso(run.created_at),
             "started_at": _iso(run.started_at),
-            "completed_at": _iso(run.completed_at),
         },
         "inputs": [
             {
@@ -260,9 +296,8 @@ def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
             for f in facts_sorted
         ],
         "original_findings": findings,
-        "reviewed_findings": None,
-        "review_cutoff_seq": None,
-        "review_note": REVIEW_NOTE,
+        **review,
+        "review_note": REVIEW_NOTES[kind],
         "clarification_questions": [
             {"requirement_key": f["requirement_key"], "question": f["clarification_question"]}
             for f in findings
@@ -273,3 +308,113 @@ def build_report(session: Session, run_id: uuid.UUID) -> dict[str, Any]:
     report = cast(dict[str, Any], json.loads(canonical_json(report)))
     report["content_sha256"] = content_hash(report)
     return report
+
+
+def _review_section(
+    session: Session, view: RunView, kind: ReportKindName, cutoff: int
+) -> dict[str, Any]:
+    """reviewed_findings, open_items, review_actions, review_status and the cutoff (FR-22/25)."""
+    keys = {row.id: row.requirement_key for row, _ in view.findings}
+    questions = {row.id: row.clarification_question for row, _ in view.findings}
+    order = [row.id for row, _ in view.findings]
+    leaves = {row.id for row, _ in view.findings if is_leaf_finding(row.calculation_details)}
+    if kind == "original":
+        originals = {row.id: row.status for row, _ in view.findings}
+        effective = effective_findings(originals, [], 0)
+        actions: list[dict[str, Any]] = []
+        reviewed: list[dict[str, Any]] | None = None
+    else:
+        rows = reviews.list_actions(session, view.run.id, cutoff_seq=cutoff)
+        effective = reviews.effective(session, view.run.id, cutoff)
+        actions = [reviews.action_dict(r) for r in rows]
+        by_seq = {a["seq"]: a for a in actions}
+        reviewed = []
+        for fid in order:
+            item = effective[fid]
+            reviewed.append(
+                {
+                    "finding_id": str(fid),
+                    "requirement_key": keys[fid],
+                    "original_status": item.original_status.value,
+                    "effective_status": item.effective_status.value,
+                    "review_marker": item.marker,
+                    "latest_action": by_seq[item.latest.seq] if item.latest else None,
+                    "open_follow_up": item.open_follow_up,
+                    "open_item": item.open_item and fid in leaves,
+                }
+            )
+    open_items = [
+        {
+            "finding_id": str(fid),
+            "requirement_key": keys[fid],
+            "effective_status": effective[fid].effective_status.value,
+            "open_follow_up": effective[fid].open_follow_up,
+            "review_marker": effective[fid].marker,
+            "clarification_question": questions[fid],
+        }
+        for fid in order
+        if effective[fid].open_item and fid in leaves
+    ]
+    status = run_review_status(
+        has_actions=bool(actions), finalized=kind == "reviewed", open_items=len(open_items)
+    )
+    return {
+        "review_status": status.value,
+        "review_cutoff_seq": cutoff,
+        "reviewed_findings": reviewed,
+        "open_items": open_items,
+        "review_actions": actions,
+    }
+
+
+# ------------------------------------------------------------------ HTML (FR-26)
+
+_TEMPLATES = Path(__file__).parent / "templates"
+_env = Environment(
+    loader=FileSystemLoader(_TEMPLATES),
+    autoescape=select_autoescape(["html", "j2"], default=True),
+    undefined=StrictUndefined,
+    trim_blocks=True,
+    lstrip_blocks=True,
+    keep_trailing_newline=True,
+)
+
+STATUS_LABELS = {
+    "supported": ("\u2714", "Supported"),
+    "insufficient": ("\u25d0", "Insufficient"),
+    "not_found": ("\u2716", "Not found"),
+    "conflicting": ("\u26a0", "Conflicting"),
+    "needs_review": ("?", "Needs review"),
+    "not_applicable": ("\u2013", "Not applicable"),
+}
+MARKER_LABELS = {
+    "not_reviewed": "Not reviewed",
+    "confirmed": "Confirmed",
+    "overridden": "Overridden",
+    "follow_up": "Follow-up open",
+}
+
+
+def render_html(report: dict[str, Any]) -> str:
+    """Print-friendly HTML of a report dict (deterministic: same report, same bytes)."""
+    template = _env.get_template("report.html.j2")
+    return template.render(
+        report=report,
+        status_labels=STATUS_LABELS,
+        marker_labels=MARKER_LABELS,
+        facts_by_ref={f["ref"]: f for f in report["facts"] if f["ref"]},
+        reviewed_by_id={r["finding_id"]: r for r in report["reviewed_findings"] or []},
+    )
+
+
+def report_bytes(report: dict[str, Any], fmt: str) -> bytes:
+    """The exact bytes stored and served for a report in `json` or `html`."""
+    if fmt == "json":
+        return canonical_json(report).encode("utf-8")
+    if fmt == "html":
+        return render_html(report).encode("utf-8")
+    raise ValueError(f"unknown report format: {fmt!r}")
+
+
+def sha256_hex(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()

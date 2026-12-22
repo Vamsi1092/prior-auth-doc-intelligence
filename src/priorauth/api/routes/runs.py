@@ -1,24 +1,26 @@
-"""Analysis runs (FR-12, FR-23, FR-26, FR-28; plan §3.2). Thin: services do the work."""
+"""Analysis runs and their reports (FR-12, FR-23, FR-26-FR-28; plan §3.2). Thin."""
 
 import uuid
-from typing import Annotated, Any
+from typing import Annotated
 
-from fastapi import APIRouter, Body, status
+from fastapi import APIRouter, Body, Query, Response, status
 
-from priorauth.api.deps import SessionDep, SettingsDep
+from priorauth.api.deps import SessionDep, SettingsDep, StorageDep
 from priorauth.api.schemas import (
     EvidenceOut,
     FactOut,
     FindingOut,
     ManifestDocumentOut,
+    ReportSnapshotOut,
     RunCreate,
     RunCreated,
     RunDetail,
     RunEventOut,
     RunSummary,
 )
+from priorauth.domain.enums import ReportFormat, ReportKind
 from priorauth.reports import render
-from priorauth.services import runs
+from priorauth.services import reports, runs
 
 router = APIRouter(tags=["runs"])
 
@@ -89,6 +91,38 @@ def get_run(run_id: uuid.UUID, session: SessionDep) -> RunDetail:
     )
 
 
-@router.get("/runs/{run_id}/report")
-def get_report(run_id: uuid.UUID, session: SessionDep) -> dict[str, Any]:
-    return render.build_report(session, run_id)
+@router.get(
+    "/runs/{run_id}/report",
+    responses={200: {"content": {"application/json": {}, "text/html": {}}}},
+)
+def get_report(
+    run_id: uuid.UUID,
+    session: SessionDep,
+    storage: StorageDep,
+    format: Annotated[ReportFormat, Query()] = ReportFormat.JSON,
+    cutoff: Annotated[int | None, Query(ge=0)] = None,
+    kind: Annotated[ReportKind | None, Query()] = None,
+) -> Response:
+    """A stored snapshot when one matches (FR-27), otherwise a live rendering.
+
+    Without parameters: the latest stored reviewed report, or a live draft as of the latest
+    review action. With `cutoff`: the report as of that review `seq`; regenerating a stored
+    report's cutoff reproduces its bytes.
+    """
+    runs.get_run(session, run_id)  # 404 when missing
+    snapshot = reports.find_snapshot(session, run_id, format, kind=kind, cutoff_seq=cutoff)
+    if snapshot is not None:
+        data = reports.read_snapshot(storage, snapshot)
+        headers = {"X-Report-Snapshot": str(snapshot.id), "X-Content-SHA256": snapshot.content_hash}
+    else:
+        live_kind: render.ReportKindName = "original" if kind is ReportKind.ORIGINAL else "draft"
+        report = render.build_report(session, run_id, cutoff_seq=cutoff, kind=live_kind)
+        data = render.report_bytes(report, format.value)
+        headers = {"X-Content-SHA256": render.sha256_hex(data)}
+    media = "application/json" if format is ReportFormat.JSON else "text/html; charset=utf-8"
+    return Response(content=data, media_type=media, headers=headers)
+
+
+@router.get("/runs/{run_id}/reports", response_model=list[ReportSnapshotOut])
+def list_reports(run_id: uuid.UUID, session: SessionDep) -> list[ReportSnapshotOut]:
+    return [ReportSnapshotOut.model_validate(s) for s in reports.list_snapshots(session, run_id)]

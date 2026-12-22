@@ -144,6 +144,12 @@ class Worker:
         has_checkpoint = snapshot.created_at is not None
 
         if job.action is JobAction.START:
+            if status is RunStatus.AWAITING_REVIEW and snapshot.next not in ((), ("await_review",)):
+                # Crashed between persist_findings' commit and its checkpoint: run the rest of
+                # the step again (idempotent) so the thread reaches the review pause.
+                self._check_compatible(job.run_id, snapshot.values)
+                self.graph.invoke(None, config, durability="sync", version="v2")
+                return
             if status not in (RunStatus.QUEUED, RunStatus.RUNNING):
                 return  # already paused or finished: nothing to do (idempotent re-delivery)
             if has_checkpoint:
@@ -155,19 +161,39 @@ class Worker:
                 )
             return
 
-        if job.action is JobAction.RESUME:  # M6 adds the API that enqueues these
-            if status is not RunStatus.AWAITING_REVIEW or snapshot.next != ("await_review",):
-                raise ExtractionError(
-                    RunErrorCode.RESUME_INCOMPATIBLE, "The run is not paused for review."
-                )
-            self._check_compatible(job.run_id, snapshot.values)
-            self.graph.invoke(Command(resume=job.payload), config, durability="sync", version="v2")
+        if job.action is JobAction.RESUME:
+            self._resume(job, status, snapshot.next)
             return
 
         if not has_checkpoint:  # RECOVER
             raise ExtractionError(RunErrorCode.CHECKPOINT_INCOMPATIBLE, "No checkpoint to recover.")
         self._check_compatible(job.run_id, snapshot.values)
         self.graph.invoke(None, config, durability="sync", version="v2")
+
+    def _resume(self, job: jobs.ClaimedJob, status: RunStatus, next_nodes: tuple[str, ...]) -> None:
+        """Resume a paused run, or continue a resume that a crashed worker left half done.
+
+        Never resumes a thread that is not paused at `await_review` (see the module docstring):
+        - paused at the interrupt: `Command(resume=payload)`;
+        - the resume was consumed but `finalize_report`/`terminate_run` did not finish (the
+          lease expired and this is a re-claim): `invoke(None)` re-runs only that node;
+        - already completed or cancelled: nothing to do (idempotent re-delivery).
+        """
+        config = self._config(job.run_id)
+        if status in (RunStatus.COMPLETED, RunStatus.CANCELLED) and not next_nodes:
+            return
+        if status is RunStatus.AWAITING_REVIEW and next_nodes == ("await_review",):
+            self._check_compatible(job.run_id, self.graph.get_state(config).values)
+            self.graph.invoke(Command(resume=job.payload), config, durability="sync", version="v2")
+            return
+        if status is RunStatus.AWAITING_REVIEW and next_nodes in (
+            ("finalize_report",),
+            ("terminate_run",),
+        ):
+            self._check_compatible(job.run_id, self.graph.get_state(config).values)
+            self.graph.invoke(None, config, durability="sync", version="v2")
+            return
+        raise ExtractionError(RunErrorCode.RESUME_INCOMPATIBLE, "The run is not paused for review.")
 
     def _check_compatible(self, run_id: uuid.UUID, values: dict[str, Any]) -> None:
         """A checkpoint may only continue under the pipeline and policy it started with."""

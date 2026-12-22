@@ -69,7 +69,8 @@ from priorauth.llm.base import (
 from priorauth.llm.demo import DEMO_MODEL_ID
 from priorauth.services import jobs, policies
 
-PIPELINE_VERSION = "1"  # bump when graph topology or node semantics change (checkpoint guard)
+PIPELINE_VERSION = "2"  # bump when graph topology or node semantics change (checkpoint guard)
+# "2" (M6): finalize_report node after await_review.
 _FINDING_NAMESPACE = uuid.UUID("0c6a3f0e-2b7d-4f3e-9a51-7d2f6b1c8e42")
 
 SessionFactory = sessionmaker[Session]

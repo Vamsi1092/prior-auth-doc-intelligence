@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Documentation report {{ report.case.synthetic_patient_ref }} ({{ report.report_kind }})</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; color: #111; margin: 2rem auto; max-width: 60rem; line-height: 1.4; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; border-bottom: 1px solid #999; padding-bottom: .2rem; margin-top: 1.8rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { border: 1px solid #bbb; padding: .3rem .45rem; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .meta td:first-child { width: 14rem; font-weight: bold; }
+  .notice { border: 2px solid #555; padding: .6rem .8rem; margin: 1rem 0; }
+  .status { white-space: nowrap; font-weight: bold; }
+  .open { background: #fff3cd; }
+  .quote { font-style: italic; }
+  .small { font-size: .8rem; color: #444; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: .8rem; word-break: break-all; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    .open { background: none; border-left: 4px solid #000; }
+    tr { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+{% macro status(value) %}{% set label = status_labels[value] %}<span class="status">{{ label[0] }} {{ label[1] }}</span>{% endmacro %}
+<h1>Documentation completeness report</h1>
+<p class="small">Report kind: <strong>{{ report.report_kind }}</strong> &middot; review cutoff seq {{ report.review_cutoff_seq }} &middot; format version {{ report.report_format_version }}</p>
+<div class="notice"><strong>Not an authorization decision.</strong> {{ report.disclaimer }}</div>
+<p>{{ report.review_note }}</p>
+
+<h2>Case, policy and run</h2>
+<table class="meta">
+  <tr><td>Synthetic patient</td><td>{{ report.case.synthetic_patient_ref }}</td></tr>
+  <tr><td>Procedure / laterality</td><td>{{ report.case.snapshot.procedure }} / {{ report.case.snapshot.laterality }}</td></tr>
+  <tr><td>Request date</td><td>{{ report.case.snapshot.request_date }}</td></tr>
+  <tr><td>Pathway</td><td>{{ report.case.snapshot.selected_pathway }}</td></tr>
+  <tr><td>Policy</td><td>{{ report.policy.payer }} {{ report.policy.policy_number }} v{{ report.policy.version }}: {{ report.policy.title }} ({{ report.policy.mode }})</td></tr>
+  <tr><td>Policy config hash</td><td><code>{{ report.policy.config_hash }}</code></td></tr>
+  <tr><td>Run</td><td><code>{{ report.run.id }}</code></td></tr>
+  <tr><td>Execution mode / model</td><td>{{ report.run.execution_mode }} / {{ report.run.model_id or "n/a" }} (prompt {{ report.run.prompt_version or "n/a" }})</td></tr>
+  <tr><td>Pipeline version</td><td>{{ report.run.pipeline_version }} (config <code>{{ report.run.config_hash }}</code>)</td></tr>
+  <tr><td>Review status</td><td>{{ report.review_status }}</td></tr>
+</table>
+
+<h2>Unresolved items ({{ report.open_items | length }})</h2>
+{% if report.open_items %}
+<p>These requirements still lack sufficient documentation or have an open follow-up. They are listed so they are not overlooked; nothing here implies payer acceptance.</p>
+<table>
+  <tr><th>Requirement</th><th>Status</th><th>Follow-up</th><th>Question for the provider</th></tr>
+  {% for item in report.open_items %}
+  <tr class="open"><td>{{ item.requirement_key }}</td><td>{{ status(item.effective_status) }}</td><td>{{ "Open" if item.open_follow_up else "" }}</td><td>{{ item.clarification_question or "" }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No unresolved items.</p>
+{% endif %}
+
+<h2>Findings</h2>
+<table>
+  <tr><th>Requirement</th><th>Machine finding</th>{% if report.reviewed_findings is not none %}<th>After review</th>{% endif %}<th>Explanation and evidence</th></tr>
+  {% for finding in report.original_findings %}
+  {% set reviewed = reviewed_by_id.get(finding.finding_id) %}
+  <tr{% if reviewed and reviewed.open_item %} class="open"{% endif %}>
+    <td>{{ finding.requirement_key }}</td>
+    <td>{{ status(finding.status) }}</td>
+    {% if report.reviewed_findings is not none %}
+    <td>
+      {{ status(reviewed.effective_status) }}<br>
+      <span class="small">{{ marker_labels[reviewed.review_marker] }}</span>
+      {% if reviewed.latest_action %}
+      <br><span class="small">by {{ reviewed.latest_action.reviewer_ref }} (seq {{ reviewed.latest_action.seq }})</span>
+      {% if reviewed.latest_action.reason %}<br><span class="small">Reason: {{ reviewed.latest_action.reason }}</span>{% endif %}
+      {% endif %}
+    </td>
+    {% endif %}
+    <td>
+      {{ finding.explanation }}
+      {% for link in finding.evidence %}
+      {% set fact = facts_by_ref.get(link.ref) %}
+      {% if fact %}
+      <br><span class="small">[{{ link.ref }}, {{ link.relationship }}] {{ fact.filename }}{% if fact.page_number %} p.{{ fact.page_number }}{% endif %}:</span> <span class="quote">&ldquo;{{ fact.quote }}&rdquo;</span>
+      {% endif %}
+      {% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if report.clarification_questions %}
+<h2>Clarification questions</h2>
+<ul>
+  {% for q in report.clarification_questions %}
+  <li><strong>{{ q.requirement_key }}</strong>: {{ q.question }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>Input documents</h2>
+<table>
+  <tr><th>#</th><th>File</th><th>Status</th><th>sha256</th></tr>
+  {% for doc in report.inputs %}
+  <tr><td>{{ doc.ordinal }}</td><td>{{ doc.filename }}</td><td>{{ doc.processing_status }}{% if doc.error_code %} ({{ doc.error_code }}){% endif %}</td><td><code>{{ doc.sha256 }}</code></td></tr>
+  {% endfor %}
+</table>
+
+<h2>Completeness</h2>
+<p>{{ report.completeness.documents_readable }} of {{ report.completeness.documents_total }} documents readable; {{ report.completeness.facts_valid }} of {{ report.completeness.facts_total }} extracted facts have verified citations.</p>
+{% if report.completeness.unreadable_documents %}
+<p>Unreadable documents (gaps they may hide are marked needs review):
+{% for doc in report.completeness.unreadable_documents %}{{ doc.filename }} ({{ doc.error_code }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+
+{% if report.review_actions %}
+<h2>Review history (up to seq {{ report.review_cutoff_seq }})</h2>
+<table>
+  <tr><th>Seq</th><th>Requirement</th><th>Action</th><th>New status</th><th>Reviewer</th><th>Reason</th></tr>
+  {% set keys = {} %}
+  {% for f in report.original_findings %}{% set _ = keys.update({f.finding_id: f.requirement_key}) %}{% endfor %}
+  {% for action in report.review_actions %}
+  <tr><td>{{ action.seq }}</td><td>{{ keys.get(action.finding_id, action.finding_id) }}</td><td>{{ action.action }}</td><td>{% if action.new_status %}{{ status(action.new_status) }}{% endif %}</td><td>{{ action.reviewer_ref }}</td><td>{{ action.reason or "" }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<p class="small">Report content sha256: <code>{{ report.content_sha256 }}</code></p>
+</body>
+</html>

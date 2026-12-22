@@ -231,3 +231,24 @@ class RunEventType(StrEnum):
     LLM_CALL = "llm_call"
     WARNING = "warning"
     ERROR = "error"
+
+
+# ---------------------------------------------------------------- review and reports (M6)
+
+
+class ReviewAction(StrEnum):
+    CONFIRM = "confirm"
+    OVERRIDE = "override"
+    FOLLOW_UP = "follow_up"
+
+
+class ReportKind(StrEnum):
+    """A stored snapshot: the machine findings only, or the findings after human review."""
+
+    ORIGINAL = "original"
+    REVIEWED = "reviewed"
+
+
+class ReportFormat(StrEnum):
+    JSON = "json"
+    HTML = "html"

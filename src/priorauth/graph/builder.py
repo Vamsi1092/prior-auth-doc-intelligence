@@ -4,8 +4,8 @@ One run is one LangGraph thread (`thread_id = run_id`). Nodes are idempotent bec
 LangGraph promises only at-least-once execution, and `await_review` calls `interrupt()` as
 its first statement (CLAUDE.md rule 7).
 
-M4 ends the graph at the review pause; `finalize_report` arrives in M6, so for now a
-`finalize` resume simply ends the thread.
+A `finalize` resume continues to `finalize_report` (M6), which stores the original and
+reviewed report snapshots and completes the run; a `cancel` resume goes to `terminate_run`.
 """
 
 import uuid
@@ -30,10 +30,13 @@ from priorauth.graph.state import (
     route_after_validate_evidence,
 )
 from priorauth.llm.base import FactExtractor
-from priorauth.services import policies, runs
+from priorauth.services import policies, reports, runs
+from priorauth.storage import LocalStorage
 
 # Transient database errors only; deterministic errors are never retried (plan §5.8).
 DB_RETRY = RetryPolicy(max_attempts=3, retry_on=OperationalError)
+# finalize_report also writes files: transient file errors are retried too.
+FINALIZE_RETRY = RetryPolicy(max_attempts=3, retry_on=(OperationalError, OSError))
 
 
 @dataclass(frozen=True)
@@ -120,6 +123,16 @@ def build_graph(
         )
         return {"review": decision}
 
+    def finalize_report(state: RunState) -> dict[str, Any]:
+        review = state.get("review") or {}
+        reports.finalize_run(
+            sf,
+            LocalStorage(deps.settings.storage_dir),
+            _run_id(state),
+            int(review.get("cutoff_seq", 0)),
+        )
+        return {}
+
     def terminate_run(state: RunState) -> dict[str, Any]:
         runs.terminate_run(sf, _run_id(state), state.get("errors", []), state.get("review"))
         return {}
@@ -132,6 +145,7 @@ def build_graph(
     builder.add_node("evaluate_requirements", evaluate_requirements, retry_policy=DB_RETRY)
     builder.add_node("persist_findings", persist_findings, retry_policy=DB_RETRY)
     builder.add_node("await_review", await_review)
+    builder.add_node("finalize_report", finalize_report, retry_policy=FINALIZE_RETRY)
     builder.add_node("terminate_run", terminate_run, retry_policy=DB_RETRY)
 
     builder.add_edge(START, "validate_case")
@@ -156,8 +170,9 @@ def build_graph(
     builder.add_conditional_edges(
         "await_review",
         route_after_review,
-        {"finalize_report": END, "terminate_run": "terminate_run"},  # M6: finalize_report
+        {"finalize_report": "finalize_report", "terminate_run": "terminate_run"},
     )
+    builder.add_edge("finalize_report", END)
     builder.add_edge("terminate_run", END)
     return builder.compile(checkpointer=checkpointer)
 

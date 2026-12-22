@@ -1,6 +1,6 @@
 """Integration fixtures: a migrated test database, cleaned between tests, and an API client.
 
-Needs `docker compose up -d db`. The test database is `priorauth_test` (TEST_DATABASE_URL).
+Needs `docker compose up -d db`. The test database is TEST_DATABASE_URL (default `priorauth_test`).
 """
 
 from collections.abc import Iterator
@@ -23,6 +23,8 @@ from tests.builders import DEMO_POLICY_PATH
 
 ROOT = Path(__file__).parents[2]
 APP_TABLES = [
+    "report_snapshots",
+    "review_actions",
     "run_events",
     "workflow_jobs",
     "finding_evidence",

@@ -37,6 +37,7 @@ FR26_KEYS = {
     "original_findings",
     "reviewed_findings",
     "review_cutoff_seq",
+    "open_items",
     "clarification_questions",
     "content_sha256",
 }
@@ -236,8 +237,15 @@ def test_report_has_fr26_fields_a_verifiable_hash_and_is_deterministic(
     assert report["inputs"]
     assert all(len(d["sha256"]) == 64 for d in report["inputs"])
     assert {"unreadable_documents", "facts_invalid"} <= report["completeness"].keys()
-    assert report["reviewed_findings"] is None
-    assert report["review_cutoff_seq"] is None
+    # Awaiting review, nobody has acted: a live draft in which nothing is reviewed yet.
+    assert report["report_kind"] == "draft"
+    assert report["review_cutoff_seq"] == 0
+    assert report["review_status"] == "unreviewed"
+    assert report["review_actions"] == []
+    assert {f["review_marker"] for f in report["reviewed_findings"]} == {"not_reviewed"}
+    assert [f["effective_status"] for f in report["reviewed_findings"]] == [
+        f["status"] for f in report["original_findings"]
+    ]
     assert report["original_findings"]
     refs = {f["ref"] for f in report["facts"] if f["ref"]}
     cited = {e["ref"] for f in report["original_findings"] for e in f["evidence"]}
