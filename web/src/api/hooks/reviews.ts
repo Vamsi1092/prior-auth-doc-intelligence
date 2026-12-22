@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, call } from '../client'
 import { keys } from '../keys'
+import { markRunSettling } from './runs'
 import type { ResumeCreate, ReviewCreate } from '../types'
 
 /** GET /runs/{id}/reviews -> actions + effective findings + open items. */
@@ -41,8 +42,11 @@ export function useResumeRun(runId: string) {
     mutationFn: (body: ResumeCreate) =>
       call(api.POST('/runs/{run_id}/resume', { params: { path: { run_id: runId } }, body })),
     onSuccess: () => {
+      // The worker finishes asynchronously: useRun keeps polling until the status settles.
+      markRunSettling(runId)
       void qc.invalidateQueries({ queryKey: keys.runs.all })
       void qc.invalidateQueries({ queryKey: keys.cases.all })
+      void qc.invalidateQueries({ queryKey: keys.stats })
     },
   })
 }

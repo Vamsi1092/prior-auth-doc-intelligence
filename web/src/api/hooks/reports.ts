@@ -58,3 +58,36 @@ export function useReportHtml(runId: string | undefined, p: ReportParams = {}) {
 export function reportDownloadUrl(runId: string, format: 'json' | 'html', p: ReportParams = {}) {
   return apiUrl(`/runs/${runId}/report`, { format, cutoff: p.cutoff, kind: p.kind })
 }
+
+/** Hex SHA-256 of bytes using WebCrypto; null when unavailable (insecure context). */
+export async function sha256Hex(bytes: ArrayBuffer): Promise<string | null> {
+  const subtle = globalThis.crypto?.subtle
+  if (!subtle) return null
+  const digest = await subtle.digest('SHA-256', bytes)
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Integrity check for a report: re-downloads the exact bytes and hashes them in the browser,
+ * returning the hash the API served (`X-Content-SHA256`) next to the recomputed one.
+ */
+export function useReportDigest(
+  runId: string | undefined,
+  format: 'json' | 'html',
+  p: ReportParams = {},
+) {
+  return useQuery({
+    queryKey: [...keys.runs.report(runId ?? '', { format, ...p }), 'digest'] as const,
+    enabled: !!runId,
+    queryFn: async () => {
+      const res = await rawFetch(
+        buildPath(`/runs/${runId}/report`, { format, cutoff: p.cutoff, kind: p.kind }),
+      )
+      return {
+        served: res.headers.get('X-Content-SHA256'),
+        snapshotId: res.headers.get('X-Report-Snapshot'),
+        recomputed: await sha256Hex(await res.arrayBuffer()),
+      }
+    },
+  })
+}

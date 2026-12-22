@@ -542,6 +542,111 @@
     }
    }
   },
+  "/runs": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "List All Runs",
+    "operationId": "list_all_runs_runs_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/RunStatus"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "review_status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/RunReviewStatus"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Review Status"
+      }
+     },
+     {
+      "name": "case_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Case Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunList"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/runs/{run_id}": {
    "get": {
     "tags": [
@@ -862,6 +967,27 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stats": {
+   "get": {
+    "tags": [
+     "stats"
+    ],
+    "summary": "Get Stats",
+    "operationId": "get_stats_stats_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatsOut"
         }
        }
       }
@@ -1705,6 +1831,17 @@
       "type": "boolean",
       "title": "Llm Configured",
       "default": false
+     },
+     "llm_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Model"
      }
     },
     "type": "object",
@@ -2691,6 +2828,140 @@
     ],
     "title": "RunEventType"
    },
+   "RunList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RunListItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "limit": {
+      "type": "integer",
+      "title": "Limit"
+     },
+     "offset": {
+      "type": "integer",
+      "title": "Offset"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total",
+     "limit",
+     "offset"
+    ],
+    "title": "RunList"
+   },
+   "RunListItem": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "case_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Case Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/RunReviewStatus"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunStage"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "execution_mode": {
+      "$ref": "#/components/schemas/ExecutionMode"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunErrorCode"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     },
+     "synthetic_patient_ref": {
+      "type": "string",
+      "title": "Synthetic Patient Ref"
+     },
+     "model_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "case_id",
+     "status",
+     "review_status",
+     "stage",
+     "execution_mode",
+     "error_code",
+     "created_at",
+     "started_at",
+     "completed_at",
+     "synthetic_patient_ref",
+     "model_id"
+    ],
+    "title": "RunListItem"
+   },
    "RunReviewOut": {
     "properties": {
      "run_id": {
@@ -2958,6 +3229,70 @@
      "text_hash"
     ],
     "title": "SegmentOut"
+   },
+   "StatsOut": {
+    "properties": {
+     "cases_total": {
+      "type": "integer",
+      "title": "Cases Total"
+     },
+     "runs_total": {
+      "type": "integer",
+      "title": "Runs Total"
+     },
+     "runs_by_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/RunStatus"
+      },
+      "type": "object",
+      "title": "Runs By Status"
+     },
+     "latest_run_by_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/RunStatus"
+      },
+      "type": "object",
+      "title": "Latest Run By Status",
+      "description": "Each case's most recent run, counted by status."
+     },
+     "latest_run_by_review_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/RunReviewStatus"
+      },
+      "type": "object",
+      "title": "Latest Run By Review Status"
+     },
+     "cases_without_runs": {
+      "type": "integer",
+      "title": "Cases Without Runs"
+     },
+     "open_review_count": {
+      "type": "integer",
+      "title": "Open Review Count",
+      "description": "Runs currently awaiting a reviewer."
+     }
+    },
+    "type": "object",
+    "required": [
+     "cases_total",
+     "runs_total",
+     "runs_by_status",
+     "latest_run_by_status",
+     "latest_run_by_review_status",
+     "cases_without_runs",
+     "open_review_count"
+    ],
+    "title": "StatsOut",
+    "description": "Exact dashboard counts. Every enum value is present (zero-filled)."
    },
    "Status": {
     "type": "string",

@@ -273,6 +273,35 @@ def list_runs(session: Session, case_id: uuid.UUID) -> list[AnalysisRun]:
     return list(session.scalars(stmt))
 
 
+def list_all_runs(
+    session: Session,
+    *,
+    limit: int,
+    offset: int,
+    status: RunStatus | None = None,
+    review_status: RunReviewStatus | None = None,
+    case_id: uuid.UUID | None = None,
+) -> tuple[list[tuple[AnalysisRun, str]], int]:
+    """Runs across cases, newest first, with each case's synthetic ref."""
+    conditions = []
+    if status is not None:
+        conditions.append(AnalysisRun.status == status)
+    if review_status is not None:
+        conditions.append(AnalysisRun.review_status == review_status)
+    if case_id is not None:
+        conditions.append(AnalysisRun.case_id == case_id)
+    total = session.scalar(select(func.count()).select_from(AnalysisRun).where(*conditions)) or 0
+    stmt = (
+        select(AnalysisRun, Case.synthetic_patient_ref)
+        .join(Case, Case.id == AnalysisRun.case_id)
+        .where(*conditions)
+        .order_by(AnalysisRun.created_at.desc(), AnalysisRun.id)
+        .limit(limit)
+        .offset(offset)
+    )
+    return [(run, ref) for run, ref in session.execute(stmt)], total
+
+
 def get_events(session: Session, run_id: uuid.UUID) -> list[RunEvent]:
     stmt = select(RunEvent).where(RunEvent.run_id == run_id).order_by(RunEvent.id)
     return list(session.scalars(stmt))

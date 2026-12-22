@@ -28,6 +28,8 @@ class HealthResponse(BaseModel):
     # True only in llm mode when the extractor can start (credentials resolve, or replay-only
     # cache). Never the key itself.
     llm_configured: bool = False
+    # The configured model id in llm mode (null in demo mode). Never a secret.
+    llm_model: str | None = None
 
 
 @router.get(
@@ -60,4 +62,5 @@ def health(
         version=__version__,
         execution_mode=settings.execution_mode,
         llm_configured=settings.execution_mode == "llm" and llm_configured(settings),
+        llm_model=settings.llm_model if settings.execution_mode == "llm" else None,
     )

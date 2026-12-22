@@ -355,3 +355,32 @@ class ReportSnapshotOut(_Out):
     storage_key: str
     pipeline_version: str
     created_at: datetime
+
+
+# ---------------------------------------------------------------- run list and stats
+
+
+class RunListItem(RunSummary):
+    synthetic_patient_ref: str
+    model_id: str | None
+
+
+class RunList(BaseModel):
+    items: list[RunListItem]
+    total: int
+    limit: int
+    offset: int
+
+
+class StatsOut(BaseModel):
+    """Exact dashboard counts. Every enum value is present (zero-filled)."""
+
+    cases_total: int
+    runs_total: int
+    runs_by_status: dict[RunStatus, int]
+    latest_run_by_status: dict[RunStatus, int] = Field(
+        description="Each case's most recent run, counted by status."
+    )
+    latest_run_by_review_status: dict[RunReviewStatus, int]
+    cases_without_runs: int
+    open_review_count: int = Field(description="Runs currently awaiting a reviewer.")

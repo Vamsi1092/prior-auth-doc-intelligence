@@ -77,6 +77,11 @@ export function ReviewPanel({ runId, item, reviewer, onReviewerMissing }: Review
     if (isOverride && !reason.trim()) next.reason = 'An override needs a reason.'
     if (reason.length > MAX_REASON) next.reason = `Keep the reason under ${MAX_REASON} characters.`
     setErrors(next)
+    if (next.status || next.reason) {
+      // Same pattern as the intake form: move focus to the first invalid field.
+      const id = next.status ? `${uid}-status` : `${uid}-reason`
+      requestAnimationFrame(() => document.getElementById(id)?.focus())
+    }
     if (!reviewer.trim()) {
       onReviewerMissing()
       return

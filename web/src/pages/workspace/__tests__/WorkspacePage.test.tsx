@@ -147,6 +147,18 @@ describe('WorkspacePage review', () => {
     expect(posted).toBe(0)
   })
 
+  it('moves focus to the first invalid field on a failed submit', async () => {
+    mockWorkspace()
+    open('?req=NI.2')
+    await userEvent.click(await screen.findByRole('radio', { name: /override/i }))
+    await userEvent.click(screen.getByRole('button', { name: /save review/i }))
+    await waitFor(() => expect(screen.getByRole('combobox', { name: /new status/i })).toHaveFocus())
+    await userEvent.click(screen.getByRole('combobox', { name: /new status/i }))
+    await userEvent.click(await screen.findByRole('option', { name: /supported/i }))
+    await userEvent.click(screen.getByRole('button', { name: /save review/i }))
+    await waitFor(() => expect(screen.getByLabelText(/^reason/i)).toHaveFocus())
+  })
+
   it('sends one event key per action and reuses it when retrying', async () => {
     mockWorkspace()
     const bodies: Record<string, unknown>[] = []

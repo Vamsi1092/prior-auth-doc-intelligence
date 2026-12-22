@@ -4,6 +4,7 @@
  */
 export const keys = {
   health: ['health'] as const,
+  stats: ['stats'] as const,
   policies: {
     all: ['policies'] as const,
     list: () => ['policies', 'list'] as const,
@@ -21,6 +22,7 @@ export const keys = {
   },
   runs: {
     all: ['runs'] as const,
+    list: (p: object) => ['runs', 'list', p] as const,
     detail: (runId: string) => ['runs', 'detail', runId] as const,
     reviews: (runId: string) => ['runs', 'reviews', runId] as const,
     reports: (runId: string) => ['runs', 'reports', runId] as const,

@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FilePlus2, FolderOpen, Play, SearchX } from 'lucide-react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
-import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import {
   isApiError,
-  keys,
   useCase,
   useCaseDocuments,
   useCaseRuns,
@@ -50,7 +48,6 @@ const errText = (e: unknown) => (isApiError(e) ? `${e.message} (${e.code})` : 'U
 export function WorkspacePage() {
   const { caseId } = useParams()
   const navigate = useNavigate()
-  const qc = useQueryClient()
   const [params, setParams] = useSearchParams()
 
   const caseQ = useCase(caseId)
@@ -220,8 +217,7 @@ export function WorkspacePage() {
     }
   }
 
-  // After finalize/cancel is accepted the run may stay "awaiting_review" for a moment: keep
-  // polling until it settles, then confirm to the user.
+  // After finalize/cancel is accepted, useRun keeps polling until the run settles; then confirm.
   useEffect(() => {
     if (!resuming || !run || run.id !== resuming.runId) return
     if (run.status === 'completed' || run.status === 'cancelled' || run.status === 'failed') {
@@ -238,12 +234,7 @@ export function WorkspacePage() {
       setResuming(null)
       return
     }
-    const t = setInterval(
-      () => void qc.invalidateQueries({ queryKey: keys.runs.detail(run.id) }),
-      2000,
-    )
-    return () => clearInterval(t)
-  }, [resuming, run, qc, navigate])
+  }, [resuming, run, navigate])
 
   useEffect(() => {
     if (reviewer.trim()) setReviewerInvalid(false)

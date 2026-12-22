@@ -73,9 +73,9 @@ React Router in **code-based data-router** mode: all routes are objects in `src/
 | `/cases`               | `CasesPage` (reference implementation) | done                                                                  |
 | `/cases/new`           | `NewCasePage`                          | placeholder in `pages/placeholders.tsx`                               |
 | `/cases/:caseId`       | `WorkspacePage`                        | placeholder                                                           |
-| `/cases/:caseId/runs`  | `RunHistoryPage`                       | placeholder                                                           |
-| `/runs`                | `RunsPage`                             | placeholder (no `GET /runs` yet; derive from `useCases().latest_run`) |
-| `/runs/:runId/report`  | `ReportPage`                           | placeholder                                                           |
+| `/cases/:caseId/runs`  | `RunHistoryPage`                       | done (`pages/runs/RunHistoryPage.tsx`)                                |
+| `/runs`                | `RunsPage`                             | done (`pages/runs/RunsPage.tsx`, uses `GET /runs`)                    |
+| `/runs/:runId/report`  | `ReportPage`                           | done (`pages/report/ReportPage.tsx`)                                  |
 | `/policies`            | `PoliciesPage`                         | placeholder                                                           |
 | `/policies/:versionId` | `PolicyDetailPage`                     | placeholder                                                           |
 | `*`                    | `NotFoundPage`                         | done                                                                  |
@@ -117,6 +117,9 @@ When you replace a placeholder, move the page into its own file and delete its e
 
 - **Polling:** `useRun` and `useCaseRuns` poll every 2s while the run is `queued`, `running` or
   `finalizing`, and stop at `awaiting_review` or any terminal status (`isRunActive` in `lib/status.ts`).
+  After an accepted `useResumeRun`, `useRun` keeps polling (up to 2 minutes) until the status leaves
+  `awaiting_review`. Any status change seen by `useRun` invalidates the case runs, cases, stats and
+  runs lists, so no page needs its own refresh logic.
 - **Query keys** come only from `keys` in `src/api/keys.ts` (`[resource, scope, params]`). Mutation hooks
   already invalidate the right keys; when you add a mutation, invalidate via `keys.*`.
 - **Idempotency:** `POST` run/review/resume take client keys. Create ONE per user intent with
@@ -216,9 +219,47 @@ test, so mock every endpoint a page touches. Render with `renderRoutes(routes, [
 
 ## Known gaps / notes
 
-- No aggregate endpoint: Dashboard KPIs derive from `GET /cases` (latest run per case, newest 100).
-  An additive `GET /stats` (counts by latest run status) would make them exact beyond 100 cases.
-- No `GET /runs` list: the `/runs` page must derive from cases until one exists.
-- `/health` exposes `execution_mode` and `llm_configured` but not the model id, so the dashboard
-  cannot show the model name yet.
 - `@tanstack/react-table` is pinned to 8.21.3 (v9 is still a new major).
+
+## Runs, history and report
+
+Backend additions these screens rely on (all additive, in `src/priorauth/api/routes/`):
+
+| Endpoint | Hook | Notes |
+| --- | --- | --- |
+| `GET /runs?limit&offset&status&review_status&case_id` | `useRuns(params)` | Newest first; each item carries `synthetic_patient_ref`, `model_id`, stage, error code, timestamps. Filters are server-side. |
+| `GET /stats` | `useStats()` | Exact counts: cases, runs by status (zero-filled), latest run per case by status / review status, cases without runs, open review count. Polls every 15 s. |
+| `GET /health` | `useHealth()` | Now also `llm_model` (configured model id in llm mode, otherwise `null`; never a secret). |
+
+- **Runs** (`/runs`): `DataTable` of every run. Status and review filters live in the URL
+  (`/runs?status=awaiting_review`, optional `case=<id>`); a row opens `/cases/:caseId?run=:runId`.
+  It fetches the newest 100 matching runs and says so when more exist.
+- **Run history** (`/cases/:caseId/runs`, FR-23): vertical timeline, one card per immutable run
+  (newest expanded). Each card shows status/review chips, timings, mode, model, pipeline version,
+  config hash, error code and detail, the **input manifest** with a diff against the previous run
+  (added / changed / removed / unchanged, matched by SHA-256 then filename), a **stage timeline**
+  folded from `stages` events (duration, retries, warnings, LLM calls, key counts) and **usage**
+  (calls, cache hits, tokens, FR-28). `useCaseRunDetails(caseId)` shares cache entries with `useRun`.
+  Pure helpers (`diffManifests`, `buildStageRows`, `summarizeUsage`) are in `components/runs/runUtils.ts`.
+- **Report** (`/runs/:runId/report`, FR-26 to FR-28): a snapshot selector (`?view=reviewed-3`,
+  `original-0` or `draft`; `?format=json` for the JSON tab), a metadata and integrity panel, the
+  HTML report in `<iframe sandbox="" srcDoc>` (side padding is added to the preview string only;
+  stored bytes are never changed), Download JSON / HTML links, and Print. A **draft banner** shows
+  whenever no reviewed snapshot exists. Print uses a throwaway frame with
+  `sandbox="allow-modals allow-same-origin"` (no `allow-scripts`, so nothing in the report can run).
+- **Integrity check:** `useReportDigest` re-downloads the exact bytes, hashes them with WebCrypto
+  and compares the result with the stored `content_hash` (from `GET /runs/{id}/reports`) and the
+  served `X-Content-SHA256` header. Live drafts have no stored hash, which the panel says plainly.
+  The embedded `content_sha256` inside the JSON is a different, inner hash and is shown separately.
+- **Dashboard** KPIs come from `GET /stats` (exact, not capped at 100 cases). "Needs review" lists
+  runs awaiting review (newest first, with how long they have waited) and "Runs by status" is a
+  proportional bar with an exact, linked legend. The System card shows the model id in llm mode.
+
+### Docker and CI
+
+`web/Dockerfile` is multi-stage (Node 24 build, then `nginx:alpine`). `docker/nginx.conf` serves the
+SPA with an `index.html` fallback, proxies `/api/` to `http://api:8000/` with the prefix stripped,
+gzips text assets, caches `/assets/*` as immutable, and sets security headers (CSP, `nosniff`,
+frame deny, no-referrer). In compose it is the `web` service of the `full` profile on
+`127.0.0.1:3000` (`WEB_HOST_PORT` overrides), starting after the API is healthy. CI runs a separate
+`web` job: `npm ci`, typecheck, lint, test, build.

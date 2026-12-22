@@ -16,9 +16,11 @@ from priorauth.api.schemas import (
     RunCreated,
     RunDetail,
     RunEventOut,
+    RunList,
+    RunListItem,
     RunSummary,
 )
-from priorauth.domain.enums import ReportFormat, ReportKind
+from priorauth.domain.enums import ReportFormat, ReportKind, RunReviewStatus, RunStatus
 from priorauth.reports import render
 from priorauth.services import reports, runs
 
@@ -44,6 +46,38 @@ def start_run(
 @router.get("/cases/{case_id}/runs", response_model=list[RunSummary])
 def list_runs(case_id: uuid.UUID, session: SessionDep) -> list[RunSummary]:
     return [RunSummary.model_validate(r) for r in runs.list_runs(session, case_id)]
+
+
+@router.get("/runs", response_model=RunList)
+def list_all_runs(
+    session: SessionDep,
+    limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    status: Annotated[RunStatus | None, Query()] = None,
+    review_status: Annotated[RunReviewStatus | None, Query()] = None,
+    case_id: Annotated[uuid.UUID | None, Query()] = None,
+) -> RunList:
+    rows, total = runs.list_all_runs(
+        session,
+        limit=limit,
+        offset=offset,
+        status=status,
+        review_status=review_status,
+        case_id=case_id,
+    )
+    return RunList(
+        items=[
+            RunListItem(
+                **RunSummary.model_validate(run).model_dump(),
+                synthetic_patient_ref=ref,
+                model_id=run.model_id,
+            )
+            for run, ref in rows
+        ],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
 
 
 @router.get("/runs/{run_id}", response_model=RunDetail)

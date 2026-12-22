@@ -160,6 +160,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List All Runs */
+        get: operations["list_all_runs_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -263,6 +280,23 @@ export interface paths {
         put?: never;
         /** Resume Run */
         post: operations["resume_run_runs__run_id__resume_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Stats */
+        get: operations["get_stats_stats_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -601,6 +635,8 @@ export interface components {
              * @default false
              */
             llm_configured: boolean;
+            /** Llm Model */
+            llm_model?: string | null;
         };
         /** LatestRunOut */
         LatestRunOut: {
@@ -992,6 +1028,48 @@ export interface components {
          * @enum {string}
          */
         RunEventType: "stage_started" | "stage_completed" | "retry" | "llm_call" | "warning" | "error";
+        /** RunList */
+        RunList: {
+            /** Items */
+            items: components["schemas"]["RunListItem"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** RunListItem */
+        RunListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Case Id
+             * Format: uuid
+             */
+            case_id: string;
+            status: components["schemas"]["RunStatus"];
+            review_status: components["schemas"]["RunReviewStatus"];
+            stage: components["schemas"]["RunStage"] | null;
+            execution_mode: components["schemas"]["ExecutionMode"];
+            error_code: components["schemas"]["RunErrorCode"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /** Synthetic Patient Ref */
+            synthetic_patient_ref: string;
+            /** Model Id */
+            model_id: string | null;
+        };
         /** RunReviewOut */
         RunReviewOut: {
             /**
@@ -1088,6 +1166,38 @@ export interface components {
             doc_char_end: number;
             /** Text Hash */
             text_hash: string;
+        };
+        /**
+         * StatsOut
+         * @description Exact dashboard counts. Every enum value is present (zero-filled).
+         */
+        StatsOut: {
+            /** Cases Total */
+            cases_total: number;
+            /** Runs Total */
+            runs_total: number;
+            /** Runs By Status */
+            runs_by_status: {
+                [key: string]: number;
+            };
+            /**
+             * Latest Run By Status
+             * @description Each case's most recent run, counted by status.
+             */
+            latest_run_by_status: {
+                [key: string]: number;
+            };
+            /** Latest Run By Review Status */
+            latest_run_by_review_status: {
+                [key: string]: number;
+            };
+            /** Cases Without Runs */
+            cases_without_runs: number;
+            /**
+             * Open Review Count
+             * @description Runs currently awaiting a reviewer.
+             */
+            open_review_count: number;
         };
         /**
          * Status
@@ -1519,6 +1629,41 @@ export interface operations {
             };
         };
     };
+    list_all_runs_runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                status?: components["schemas"]["RunStatus"] | null;
+                review_status?: components["schemas"]["RunReviewStatus"] | null;
+                case_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_run_runs__run_id__get: {
         parameters: {
             query?: never;
@@ -1721,6 +1866,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_stats_stats_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatsOut"];
                 };
             };
         };
