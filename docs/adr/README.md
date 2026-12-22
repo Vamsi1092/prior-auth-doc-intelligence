@@ -16,6 +16,7 @@ Short records of the decisions that shape this project: why, and what it costs. 
 | [0010](0010-reproducible-report-hashes.md) | Reports contain only immutable fields, so their hashes reproduce | Accepted |
 | [0011](0011-open-items-count-leaves.md) | Open items count leaf requirements only | Accepted |
 | [0012](0012-live-llm-deferred.md) | Live LLM calls deferred until the application is complete | Accepted |
+| [0013](0013-react-frontend-replaces-streamlit.md) | A React frontend replaces the Streamlit UI | Accepted |
 
 Plan decisions D8 (scope and honest claims) and D9 (no hosting in P0; README, diagrams and ADRs instead) are project-management choices and live in the plan.
 

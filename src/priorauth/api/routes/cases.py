@@ -8,9 +8,11 @@ from priorauth.api.schemas import (
     CaseCreate,
     CaseDetail,
     CaseList,
+    CaseListItem,
     CaseOut,
     DocumentCounts,
     DocumentOut,
+    LatestRunOut,
     PolicyVersionSummary,
     UploadOutcomeOut,
     UploadResponse,
@@ -34,8 +36,21 @@ def list_cases(
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> CaseList:
     items, total = cases.list_cases(session, limit=limit, offset=offset)
+    ids = [c.id for c in items]
+    counts = cases.document_counts_for(session, ids)
+    latest = cases.latest_runs_for(session, ids)
     return CaseList(
-        items=[CaseOut.model_validate(c) for c in items], total=total, limit=limit, offset=offset
+        items=[
+            CaseListItem(
+                **CaseOut.model_validate(c).model_dump(),
+                document_counts=DocumentCounts(**counts[c.id]),
+                latest_run=LatestRunOut.model_validate(latest[c.id]) if c.id in latest else None,
+            )
+            for c in items
+        ],
+        total=total,
+        limit=limit,
+        offset=offset,
     )
 
 

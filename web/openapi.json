@@ -1,0 +1,3119 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Prior Authorization Documentation Intelligence",
+  "description": "Evidence-cited documentation checks with human review. Synthetic data only.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthResponse"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Database unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/policy-versions": {
+   "get": {
+    "tags": [
+     "policies"
+    ],
+    "summary": "List Policy Versions",
+    "operationId": "list_policy_versions_policy_versions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PolicyVersionSummary"
+         },
+         "type": "array",
+         "title": "Response List Policy Versions Policy Versions Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/policy-versions/{version_id}": {
+   "get": {
+    "tags": [
+     "policies"
+    ],
+    "summary": "Get Policy Version",
+    "operationId": "get_policy_version_policy_versions__version_id__get",
+    "parameters": [
+     {
+      "name": "version_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Version Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PolicyVersionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/policy-versions/{version_id}/review": {
+   "post": {
+    "tags": [
+     "policies"
+    ],
+    "summary": "Review Policy Version",
+    "operationId": "review_policy_version_policy_versions__version_id__review_post",
+    "parameters": [
+     {
+      "name": "version_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Version Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PolicyReviewRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PolicyVersionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/cases": {
+   "post": {
+    "tags": [
+     "cases"
+    ],
+    "summary": "Create Case",
+    "operationId": "create_case_cases_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaseOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "cases"
+    ],
+    "summary": "List Cases",
+    "operationId": "list_cases_cases_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaseList"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/cases/{case_id}": {
+   "get": {
+    "tags": [
+     "cases"
+    ],
+    "summary": "Get Case",
+    "operationId": "get_case_cases__case_id__get",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaseDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/cases/{case_id}/documents": {
+   "post": {
+    "tags": [
+     "cases"
+    ],
+    "summary": "Upload Documents",
+    "operationId": "upload_documents_cases__case_id__documents_post",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_documents_cases__case_id__documents_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UploadResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "cases"
+    ],
+    "summary": "List Documents",
+    "operationId": "list_documents_cases__case_id__documents_get",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/DocumentOut"
+         },
+         "title": "Response List Documents Cases  Case Id  Documents Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/documents/{document_id}/segments": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Get Segments",
+    "operationId": "get_segments_documents__document_id__segments_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SegmentList"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/cases/{case_id}/runs": {
+   "post": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Start Run",
+    "operationId": "start_run_cases__case_id__runs_post",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/RunCreate"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunCreated"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "List Runs",
+    "operationId": "list_runs_cases__case_id__runs_get",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunSummary"
+         },
+         "title": "Response List Runs Cases  Case Id  Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{run_id}": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Get Run",
+    "operationId": "get_run_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{run_id}/report": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Get Report",
+    "description": "A stored snapshot when one matches (FR-27), otherwise a live rendering.\n\nWithout parameters: the latest stored reviewed report, or a live draft as of the latest\nreview action. With `cutoff`: the report as of that review `seq`; regenerating a stored\nreport's cutoff reproduces its bytes.",
+    "operationId": "get_report_runs__run_id__report_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "$ref": "#/components/schemas/ReportFormat",
+       "default": "json"
+      }
+     },
+     {
+      "name": "cutoff",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 0
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cutoff"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ReportKind"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       },
+       "text/html": {}
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{run_id}/reports": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "List Reports",
+    "operationId": "list_reports_runs__run_id__reports_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ReportSnapshotOut"
+         },
+         "title": "Response List Reports Runs  Run Id  Reports Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/findings/{finding_id}/reviews": {
+   "post": {
+    "tags": [
+     "reviews"
+    ],
+    "summary": "Create Review",
+    "operationId": "create_review_findings__finding_id__reviews_post",
+    "parameters": [
+     {
+      "name": "finding_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Finding Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewActionOut"
+        }
+       }
+      }
+     },
+     "200": {
+      "description": "Duplicate event_key: the original action"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{run_id}/reviews": {
+   "get": {
+    "tags": [
+     "reviews"
+    ],
+    "summary": "List Reviews",
+    "operationId": "list_reviews_runs__run_id__reviews_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunReviewOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{run_id}/resume": {
+   "post": {
+    "tags": [
+     "reviews"
+    ],
+    "summary": "Resume Run",
+    "operationId": "resume_run_runs__run_id__resume_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResumeCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResumeAccepted"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Body_upload_documents_cases__case_id__documents_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "type": "string",
+       "format": "binary",
+       "contentMediaType": "application/octet-stream"
+      },
+      "type": "array",
+      "title": "Files",
+      "description": "PDF or TXT files"
+     }
+    },
+    "type": "object",
+    "required": [
+     "files"
+    ],
+    "title": "Body_upload_documents_cases__case_id__documents_post"
+   },
+   "CaseCreate": {
+    "properties": {
+     "synthetic_patient_ref": {
+      "type": "string",
+      "pattern": "^SYN-[A-Z0-9-]{3,32}$",
+      "title": "Synthetic Patient Ref"
+     },
+     "procedure": {
+      "$ref": "#/components/schemas/Procedure"
+     },
+     "laterality": {
+      "$ref": "#/components/schemas/CaseLaterality"
+     },
+     "request_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Request Date"
+     },
+     "selected_pathway": {
+      "$ref": "#/components/schemas/Pathway"
+     },
+     "policy_version_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Policy Version Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "synthetic_patient_ref",
+     "procedure",
+     "laterality",
+     "request_date",
+     "selected_pathway",
+     "policy_version_id"
+    ],
+    "title": "CaseCreate"
+   },
+   "CaseDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "synthetic_patient_ref": {
+      "type": "string",
+      "title": "Synthetic Patient Ref"
+     },
+     "procedure": {
+      "$ref": "#/components/schemas/Procedure"
+     },
+     "laterality": {
+      "$ref": "#/components/schemas/CaseLaterality"
+     },
+     "request_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Request Date"
+     },
+     "selected_pathway": {
+      "$ref": "#/components/schemas/Pathway"
+     },
+     "scope_status": {
+      "$ref": "#/components/schemas/ScopeStatus"
+     },
+     "policy_version_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Policy Version Id"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "policy_version": {
+      "$ref": "#/components/schemas/PolicyVersionSummary"
+     },
+     "document_counts": {
+      "$ref": "#/components/schemas/DocumentCounts"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "synthetic_patient_ref",
+     "procedure",
+     "laterality",
+     "request_date",
+     "selected_pathway",
+     "scope_status",
+     "policy_version_id",
+     "created_at",
+     "policy_version",
+     "document_counts"
+    ],
+    "title": "CaseDetail"
+   },
+   "CaseLaterality": {
+    "type": "string",
+    "enum": [
+     "left",
+     "right",
+     "bilateral"
+    ],
+    "title": "CaseLaterality",
+    "description": "The side on the order. Unlike a fact's laterality, an order always states it."
+   },
+   "CaseList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/CaseListItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "limit": {
+      "type": "integer",
+      "title": "Limit"
+     },
+     "offset": {
+      "type": "integer",
+      "title": "Offset"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total",
+     "limit",
+     "offset"
+    ],
+    "title": "CaseList"
+   },
+   "CaseListItem": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "synthetic_patient_ref": {
+      "type": "string",
+      "title": "Synthetic Patient Ref"
+     },
+     "procedure": {
+      "$ref": "#/components/schemas/Procedure"
+     },
+     "laterality": {
+      "$ref": "#/components/schemas/CaseLaterality"
+     },
+     "request_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Request Date"
+     },
+     "selected_pathway": {
+      "$ref": "#/components/schemas/Pathway"
+     },
+     "scope_status": {
+      "$ref": "#/components/schemas/ScopeStatus"
+     },
+     "policy_version_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Policy Version Id"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "document_counts": {
+      "$ref": "#/components/schemas/DocumentCounts"
+     },
+     "latest_run": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatestRunOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "synthetic_patient_ref",
+     "procedure",
+     "laterality",
+     "request_date",
+     "selected_pathway",
+     "scope_status",
+     "policy_version_id",
+     "created_at",
+     "document_counts",
+     "latest_run"
+    ],
+    "title": "CaseListItem"
+   },
+   "CaseOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "synthetic_patient_ref": {
+      "type": "string",
+      "title": "Synthetic Patient Ref"
+     },
+     "procedure": {
+      "$ref": "#/components/schemas/Procedure"
+     },
+     "laterality": {
+      "$ref": "#/components/schemas/CaseLaterality"
+     },
+     "request_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Request Date"
+     },
+     "selected_pathway": {
+      "$ref": "#/components/schemas/Pathway"
+     },
+     "scope_status": {
+      "$ref": "#/components/schemas/ScopeStatus"
+     },
+     "policy_version_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Policy Version Id"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "synthetic_patient_ref",
+     "procedure",
+     "laterality",
+     "request_date",
+     "selected_pathway",
+     "scope_status",
+     "policy_version_id",
+     "created_at"
+    ],
+    "title": "CaseOut"
+   },
+   "DocumentCounts": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "processed": {
+      "type": "integer",
+      "title": "Processed"
+     },
+     "failed": {
+      "type": "integer",
+      "title": "Failed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "processed",
+     "failed"
+    ],
+    "title": "DocumentCounts"
+   },
+   "DocumentErrorCode": {
+    "type": "string",
+    "enum": [
+     "FILE_UNSUPPORTED",
+     "FILE_ENCRYPTED",
+     "FILE_CORRUPT",
+     "FILE_IMAGE_ONLY",
+     "FILE_EMPTY",
+     "LIMIT_EXCEEDED"
+    ],
+    "title": "DocumentErrorCode"
+   },
+   "DocumentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "case_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Case Id"
+     },
+     "original_filename": {
+      "type": "string",
+      "title": "Original Filename"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "media_type": {
+      "type": "string",
+      "title": "Media Type"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "page_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Count"
+     },
+     "processing_status": {
+      "$ref": "#/components/schemas/ProcessingStatus"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DocumentErrorCode"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error_detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Detail"
+     },
+     "extraction_version": {
+      "type": "string",
+      "title": "Extraction Version"
+     },
+     "warnings": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "case_id",
+     "original_filename",
+     "sha256",
+     "media_type",
+     "size_bytes",
+     "page_count",
+     "processing_status",
+     "error_code",
+     "error_detail",
+     "extraction_version",
+     "warnings",
+     "created_at"
+    ],
+    "title": "DocumentOut"
+   },
+   "EffectiveFindingOut": {
+    "properties": {
+     "finding_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Finding Id"
+     },
+     "requirement_key": {
+      "type": "string",
+      "title": "Requirement Key"
+     },
+     "original_status": {
+      "$ref": "#/components/schemas/Status"
+     },
+     "effective_status": {
+      "$ref": "#/components/schemas/Status"
+     },
+     "review_marker": {
+      "type": "string",
+      "title": "Review Marker"
+     },
+     "latest_action_seq": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latest Action Seq"
+     },
+     "open_follow_up": {
+      "type": "boolean",
+      "title": "Open Follow Up"
+     },
+     "open_item": {
+      "type": "boolean",
+      "title": "Open Item"
+     }
+    },
+    "type": "object",
+    "required": [
+     "finding_id",
+     "requirement_key",
+     "original_status",
+     "effective_status",
+     "review_marker",
+     "latest_action_seq",
+     "open_follow_up",
+     "open_item"
+    ],
+    "title": "EffectiveFindingOut"
+   },
+   "EvidenceOut": {
+    "properties": {
+     "fact_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Fact Id"
+     },
+     "ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "relationship": {
+      "$ref": "#/components/schemas/EvidenceRelationship"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "filename": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filename"
+     },
+     "segment_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Segment Id"
+     },
+     "page_number": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Number"
+     },
+     "char_start": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Char Start"
+     },
+     "char_end": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Char End"
+     }
+    },
+    "type": "object",
+    "required": [
+     "fact_id",
+     "ref",
+     "relationship",
+     "quote",
+     "document_id",
+     "filename",
+     "segment_id",
+     "page_number",
+     "char_start",
+     "char_end"
+    ],
+    "title": "EvidenceOut"
+   },
+   "EvidenceRelationship": {
+    "type": "string",
+    "enum": [
+     "supports",
+     "contradicts",
+     "contextual"
+    ],
+    "title": "EvidenceRelationship"
+   },
+   "ExecutionMode": {
+    "type": "string",
+    "enum": [
+     "demo",
+     "llm"
+    ],
+    "title": "ExecutionMode"
+   },
+   "FactOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "fact_type": {
+      "$ref": "#/components/schemas/FactType"
+     },
+     "validation_status": {
+      "$ref": "#/components/schemas/ValidationStatus"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     },
+     "quote_match": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QuoteMatch"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "segment_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Segment Id"
+     },
+     "char_start": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Char Start"
+     },
+     "char_end": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Char End"
+     },
+     "ambiguity": {
+      "items": {},
+      "type": "array",
+      "title": "Ambiguity"
+     },
+     "validation_detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Validation Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "ref",
+     "fact_type",
+     "validation_status",
+     "quote",
+     "quote_match",
+     "document_id",
+     "segment_id",
+     "char_start",
+     "char_end",
+     "ambiguity",
+     "validation_detail"
+    ],
+    "title": "FactOut"
+   },
+   "FactType": {
+    "type": "string",
+    "enum": [
+     "symptom",
+     "conservative_treatment",
+     "treatment_response",
+     "imaging_study",
+     "physical_exam_finding",
+     "injury_event",
+     "order_detail",
+     "other_relevant"
+    ],
+    "title": "FactType"
+   },
+   "FindingOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "requirement_key": {
+      "type": "string",
+      "title": "Requirement Key"
+     },
+     "status": {
+      "$ref": "#/components/schemas/Status"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "clarification_question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Clarification Question"
+     },
+     "calculation_details": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Calculation Details"
+     },
+     "evidence": {
+      "items": {
+       "$ref": "#/components/schemas/EvidenceOut"
+      },
+      "type": "array",
+      "title": "Evidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "requirement_key",
+     "status",
+     "explanation",
+     "clarification_question",
+     "calculation_details",
+     "evidence"
+    ],
+    "title": "FindingOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded"
+      ],
+      "title": "Status"
+     },
+     "api": {
+      "type": "string",
+      "const": "ok",
+      "title": "Api"
+     },
+     "database": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "unavailable"
+      ],
+      "title": "Database"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "execution_mode": {
+      "type": "string",
+      "enum": [
+       "demo",
+       "llm"
+      ],
+      "title": "Execution Mode"
+     },
+     "llm_configured": {
+      "type": "boolean",
+      "title": "Llm Configured",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "api",
+     "database",
+     "version",
+     "execution_mode"
+    ],
+    "title": "HealthResponse"
+   },
+   "LatestRunOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/RunReviewStatus"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "review_status",
+     "created_at"
+    ],
+    "title": "LatestRunOut"
+   },
+   "ManifestDocumentOut": {
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Document Id"
+     },
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "processing_status": {
+      "$ref": "#/components/schemas/ProcessingStatus"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Code"
+     },
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id",
+     "filename",
+     "sha256",
+     "processing_status",
+     "error_code",
+     "ordinal"
+    ],
+    "title": "ManifestDocumentOut"
+   },
+   "NodeType": {
+    "type": "string",
+    "enum": [
+     "all",
+     "any",
+     "applicability",
+     "predicate"
+    ],
+    "title": "NodeType"
+   },
+   "Pathway": {
+    "type": "string",
+    "enum": [
+     "non_injury_persistent_pain",
+     "acute_injury"
+    ],
+    "title": "Pathway"
+   },
+   "PolicyMode": {
+    "type": "string",
+    "enum": [
+     "fictional_demo",
+     "real_mapping"
+    ],
+    "title": "PolicyMode"
+   },
+   "PolicyReviewRequest": {
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "confirm",
+       "reject"
+      ],
+      "title": "Decision"
+     },
+     "reviewer_ref": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Reviewer Ref"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "decision",
+     "reviewer_ref"
+    ],
+    "title": "PolicyReviewRequest"
+   },
+   "PolicyReviewStatus": {
+    "type": "string",
+    "enum": [
+     "proposed",
+     "confirmed",
+     "rejected"
+    ],
+    "title": "PolicyReviewStatus"
+   },
+   "PolicyVersionDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "payer": {
+      "type": "string",
+      "title": "Payer"
+     },
+     "policy_number": {
+      "type": "string",
+      "title": "Policy Number"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "mode": {
+      "$ref": "#/components/schemas/PolicyMode"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/PolicyReviewStatus"
+     },
+     "config_hash": {
+      "type": "string",
+      "title": "Config Hash"
+     },
+     "effective_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective Date"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "retrieved_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retrieved At"
+     },
+     "source_hash": {
+      "type": "string",
+      "title": "Source Hash"
+     },
+     "scope": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Scope"
+     },
+     "reviewer_ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewer Ref"
+     },
+     "reviewed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewed At"
+     },
+     "requirements": {
+      "$ref": "#/components/schemas/RequirementNode"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "payer",
+     "policy_number",
+     "version",
+     "title",
+     "mode",
+     "review_status",
+     "config_hash",
+     "effective_date",
+     "source_url",
+     "retrieved_at",
+     "source_hash",
+     "scope",
+     "reviewer_ref",
+     "reviewed_at",
+     "requirements"
+    ],
+    "title": "PolicyVersionDetail"
+   },
+   "PolicyVersionSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "payer": {
+      "type": "string",
+      "title": "Payer"
+     },
+     "policy_number": {
+      "type": "string",
+      "title": "Policy Number"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "mode": {
+      "$ref": "#/components/schemas/PolicyMode"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/PolicyReviewStatus"
+     },
+     "config_hash": {
+      "type": "string",
+      "title": "Config Hash"
+     },
+     "effective_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective Date"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "payer",
+     "policy_number",
+     "version",
+     "title",
+     "mode",
+     "review_status",
+     "config_hash",
+     "effective_date"
+    ],
+    "title": "PolicyVersionSummary"
+   },
+   "Procedure": {
+    "type": "string",
+    "enum": [
+     "knee_mri"
+    ],
+    "title": "Procedure"
+   },
+   "ProcessingStatus": {
+    "type": "string",
+    "enum": [
+     "pending",
+     "processed",
+     "failed"
+    ],
+    "title": "ProcessingStatus"
+   },
+   "QuoteMatch": {
+    "type": "string",
+    "enum": [
+     "exact",
+     "fuzzy"
+    ],
+    "title": "QuoteMatch"
+   },
+   "ReportFormat": {
+    "type": "string",
+    "enum": [
+     "json",
+     "html"
+    ],
+    "title": "ReportFormat"
+   },
+   "ReportKind": {
+    "type": "string",
+    "enum": [
+     "original",
+     "reviewed"
+    ],
+    "title": "ReportKind",
+    "description": "A stored snapshot: the machine findings only, or the findings after human review."
+   },
+   "ReportSnapshotOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/ReportKind"
+     },
+     "format": {
+      "$ref": "#/components/schemas/ReportFormat"
+     },
+     "review_cutoff_seq": {
+      "type": "integer",
+      "title": "Review Cutoff Seq"
+     },
+     "content_hash": {
+      "type": "string",
+      "title": "Content Hash"
+     },
+     "storage_key": {
+      "type": "string",
+      "title": "Storage Key"
+     },
+     "pipeline_version": {
+      "type": "string",
+      "title": "Pipeline Version"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "run_id",
+     "kind",
+     "format",
+     "review_cutoff_seq",
+     "content_hash",
+     "storage_key",
+     "pipeline_version",
+     "created_at"
+    ],
+    "title": "ReportSnapshotOut"
+   },
+   "RequirementNode": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "node_type": {
+      "$ref": "#/components/schemas/NodeType"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "rule_config": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Rule Config"
+     },
+     "source_locator": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Source Locator"
+     },
+     "clarification_question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Clarification Question"
+     },
+     "children": {
+      "items": {
+       "$ref": "#/components/schemas/RequirementNode"
+      },
+      "type": "array",
+      "title": "Children"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "key",
+     "node_type",
+     "description",
+     "rule_config",
+     "source_locator",
+     "clarification_question"
+    ],
+    "title": "RequirementNode"
+   },
+   "ResumeAccepted": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "job_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Job Id"
+     },
+     "intent": {
+      "type": "string",
+      "title": "Intent"
+     },
+     "cutoff_seq": {
+      "type": "integer",
+      "title": "Cutoff Seq"
+     },
+     "created": {
+      "type": "boolean",
+      "title": "Created"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "job_id",
+     "intent",
+     "cutoff_seq",
+     "created"
+    ],
+    "title": "ResumeAccepted"
+   },
+   "ResumeCreate": {
+    "properties": {
+     "intent": {
+      "type": "string",
+      "enum": [
+       "finalize",
+       "cancel"
+      ],
+      "title": "Intent"
+     },
+     "idempotency_key": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Idempotency Key"
+     },
+     "requested_by": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 100
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requested By"
+     }
+    },
+    "type": "object",
+    "required": [
+     "intent",
+     "idempotency_key"
+    ],
+    "title": "ResumeCreate"
+   },
+   "ReviewAction": {
+    "type": "string",
+    "enum": [
+     "confirm",
+     "override",
+     "follow_up"
+    ],
+    "title": "ReviewAction"
+   },
+   "ReviewActionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "seq": {
+      "type": "integer",
+      "title": "Seq"
+     },
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "finding_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Finding Id"
+     },
+     "reviewer_ref": {
+      "type": "string",
+      "title": "Reviewer Ref"
+     },
+     "action": {
+      "$ref": "#/components/schemas/ReviewAction"
+     },
+     "new_status": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Status"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "event_key": {
+      "type": "string",
+      "title": "Event Key"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "seq",
+     "run_id",
+     "finding_id",
+     "reviewer_ref",
+     "action",
+     "new_status",
+     "reason",
+     "event_key",
+     "created_at"
+    ],
+    "title": "ReviewActionOut"
+   },
+   "ReviewCreate": {
+    "properties": {
+     "reviewer_ref": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Reviewer Ref"
+     },
+     "action": {
+      "$ref": "#/components/schemas/ReviewAction"
+     },
+     "new_status": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Status"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "event_key": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Event Key",
+      "description": "Client-generated; reuse it to retry safely."
+     }
+    },
+    "type": "object",
+    "required": [
+     "reviewer_ref",
+     "action",
+     "event_key"
+    ],
+    "title": "ReviewCreate"
+   },
+   "RunCreate": {
+    "properties": {
+     "idempotency_key": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idempotency Key"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "RunCreate"
+   },
+   "RunCreated": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "job_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Job Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "created": {
+      "type": "boolean",
+      "title": "Created"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "job_id",
+     "status",
+     "created"
+    ],
+    "title": "RunCreated"
+   },
+   "RunDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "case_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Case Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/RunReviewStatus"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunStage"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "execution_mode": {
+      "$ref": "#/components/schemas/ExecutionMode"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunErrorCode"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     },
+     "policy_version_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Policy Version Id"
+     },
+     "pipeline_version": {
+      "type": "string",
+      "title": "Pipeline Version"
+     },
+     "config_hash": {
+      "type": "string",
+      "title": "Config Hash"
+     },
+     "model_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Id"
+     },
+     "prompt_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prompt Version"
+     },
+     "usage": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Usage"
+     },
+     "completeness": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Completeness"
+     },
+     "error_detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Detail"
+     },
+     "stages": {
+      "items": {
+       "$ref": "#/components/schemas/RunEventOut"
+      },
+      "type": "array",
+      "title": "Stages"
+     },
+     "manifest": {
+      "items": {
+       "$ref": "#/components/schemas/ManifestDocumentOut"
+      },
+      "type": "array",
+      "title": "Manifest"
+     },
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/FactOut"
+      },
+      "type": "array",
+      "title": "Facts"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/FindingOut"
+      },
+      "type": "array",
+      "title": "Findings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "case_id",
+     "status",
+     "review_status",
+     "stage",
+     "execution_mode",
+     "error_code",
+     "created_at",
+     "started_at",
+     "completed_at",
+     "policy_version_id",
+     "pipeline_version",
+     "config_hash",
+     "model_id",
+     "prompt_version",
+     "usage",
+     "completeness",
+     "error_detail"
+    ],
+    "title": "RunDetail"
+   },
+   "RunErrorCode": {
+    "type": "string",
+    "enum": [
+     "SCOPE_UNSUPPORTED",
+     "POLICY_UNCONFIRMED",
+     "LIMIT_EXCEEDED",
+     "NO_READABLE_DOCUMENTS",
+     "DEMO_UNSUPPORTED",
+     "PROVIDER_UNAVAILABLE",
+     "PROVIDER_REFUSED",
+     "EXTRACTION_INVALID",
+     "CHECKPOINT_INCOMPATIBLE",
+     "RESUME_INCOMPATIBLE",
+     "RECOVERY_EXHAUSTED",
+     "INTERNAL"
+    ],
+    "title": "RunErrorCode",
+    "description": "Stable codes stored on a failed run (plan \u00a73.5)."
+   },
+   "RunEventOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "event_type": {
+      "$ref": "#/components/schemas/RunEventType"
+     },
+     "detail": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Detail"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "stage",
+     "event_type",
+     "detail",
+     "created_at"
+    ],
+    "title": "RunEventOut"
+   },
+   "RunEventType": {
+    "type": "string",
+    "enum": [
+     "stage_started",
+     "stage_completed",
+     "retry",
+     "llm_call",
+     "warning",
+     "error"
+    ],
+    "title": "RunEventType"
+   },
+   "RunReviewOut": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "run_status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/RunReviewStatus"
+     },
+     "cutoff_seq": {
+      "type": "integer",
+      "title": "Cutoff Seq"
+     },
+     "actions": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewActionOut"
+      },
+      "type": "array",
+      "title": "Actions"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/EffectiveFindingOut"
+      },
+      "type": "array",
+      "title": "Findings"
+     },
+     "open_items": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Open Items",
+      "description": "Requirement keys of the open items."
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "run_status",
+     "review_status",
+     "cutoff_seq",
+     "actions",
+     "findings",
+     "open_items"
+    ],
+    "title": "RunReviewOut"
+   },
+   "RunReviewStatus": {
+    "type": "string",
+    "enum": [
+     "unreviewed",
+     "in_progress",
+     "reviewed_with_open_items",
+     "reviewed"
+    ],
+    "title": "RunReviewStatus"
+   },
+   "RunStage": {
+    "type": "string",
+    "enum": [
+     "validate_case",
+     "extract_documents",
+     "extract_facts",
+     "validate_evidence",
+     "evaluate_requirements",
+     "persist_findings",
+     "await_review",
+     "finalize_report",
+     "terminate_run"
+    ],
+    "title": "RunStage",
+    "description": "One value per graph node name (plan \u00a75.1)."
+   },
+   "RunStatus": {
+    "type": "string",
+    "enum": [
+     "queued",
+     "running",
+     "awaiting_review",
+     "finalizing",
+     "completed",
+     "failed",
+     "cancelled"
+    ],
+    "title": "RunStatus"
+   },
+   "RunSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "case_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Case Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "review_status": {
+      "$ref": "#/components/schemas/RunReviewStatus"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunStage"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "execution_mode": {
+      "$ref": "#/components/schemas/ExecutionMode"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunErrorCode"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "case_id",
+     "status",
+     "review_status",
+     "stage",
+     "execution_mode",
+     "error_code",
+     "created_at",
+     "started_at",
+     "completed_at"
+    ],
+    "title": "RunSummary"
+   },
+   "ScopeStatus": {
+    "type": "string",
+    "enum": [
+     "supported",
+     "unsupported"
+    ],
+    "title": "ScopeStatus"
+   },
+   "SegmentList": {
+    "properties": {
+     "document": {
+      "$ref": "#/components/schemas/DocumentOut"
+     },
+     "segments": {
+      "items": {
+       "$ref": "#/components/schemas/SegmentOut"
+      },
+      "type": "array",
+      "title": "Segments"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document",
+     "segments"
+    ],
+    "title": "SegmentList"
+   },
+   "SegmentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal"
+     },
+     "page_number": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Number"
+     },
+     "section_label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section Label"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "doc_char_start": {
+      "type": "integer",
+      "title": "Doc Char Start"
+     },
+     "doc_char_end": {
+      "type": "integer",
+      "title": "Doc Char End"
+     },
+     "text_hash": {
+      "type": "string",
+      "title": "Text Hash"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "ordinal",
+     "page_number",
+     "section_label",
+     "text",
+     "doc_char_start",
+     "doc_char_end",
+     "text_hash"
+    ],
+    "title": "SegmentOut"
+   },
+   "Status": {
+    "type": "string",
+    "enum": [
+     "supported",
+     "insufficient",
+     "not_found",
+     "conflicting",
+     "needs_review",
+     "not_applicable"
+    ],
+    "title": "Status",
+    "description": "Finding status (PRD \"Evidence status semantics\")."
+   },
+   "UploadOutcomeOut": {
+    "properties": {
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "accepted",
+       "duplicate",
+       "rejected"
+      ],
+      "title": "Outcome"
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "processing_status": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProcessingStatus"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DocumentErrorCode"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "segment_count": {
+      "type": "integer",
+      "title": "Segment Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "filename",
+     "outcome",
+     "document_id",
+     "processing_status",
+     "error_code",
+     "message",
+     "segment_count"
+    ],
+    "title": "UploadOutcomeOut"
+   },
+   "UploadResponse": {
+    "properties": {
+     "outcomes": {
+      "items": {
+       "$ref": "#/components/schemas/UploadOutcomeOut"
+      },
+      "type": "array",
+      "title": "Outcomes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "outcomes"
+    ],
+    "title": "UploadResponse"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "ValidationStatus": {
+    "type": "string",
+    "enum": [
+     "pending",
+     "valid",
+     "invalid_reference",
+     "quote_not_found",
+     "invalid_value"
+    ],
+    "title": "ValidationStatus"
+   }
+  }
+ }
+}

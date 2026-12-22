@@ -117,8 +117,20 @@ class CaseDetail(CaseOut):
     document_counts: DocumentCounts
 
 
+class LatestRunOut(_Out):
+    id: uuid.UUID
+    status: RunStatus
+    review_status: RunReviewStatus
+    created_at: datetime
+
+
+class CaseListItem(CaseOut):
+    document_counts: DocumentCounts
+    latest_run: LatestRunOut | None
+
+
 class CaseList(BaseModel):
-    items: list[CaseOut]
+    items: list[CaseListItem]
     total: int
     limit: int
     offset: int

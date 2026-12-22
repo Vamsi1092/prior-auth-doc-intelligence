@@ -5,9 +5,10 @@ from dataclasses import dataclass
 from datetime import date
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
-from priorauth.db.models import Case, Document, PolicyVersion
+from priorauth.db.models import AnalysisRun, Case, Document, PolicyVersion
 from priorauth.domain.enums import (
     CaseLaterality,
     Pathway,
@@ -81,3 +82,38 @@ def document_counts(session: Session, case_id: uuid.UUID) -> dict[str, int]:
         "processed": by_status.get(ProcessingStatus.PROCESSED, 0),
         "failed": by_status.get(ProcessingStatus.FAILED, 0),
     }
+
+
+def document_counts_for(
+    session: Session, case_ids: list[uuid.UUID]
+) -> dict[uuid.UUID, dict[str, int]]:
+    """Document counts for many cases in one query (cases without documents map to zeros)."""
+    result = {cid: {"total": 0, "processed": 0, "failed": 0} for cid in case_ids}
+    if not case_ids:
+        return result
+    rows = session.execute(
+        select(Document.case_id, Document.processing_status, func.count())
+        .where(Document.case_id.in_(case_ids))
+        .group_by(Document.case_id, Document.processing_status)
+    ).all()
+    for case_id, status, count in rows:
+        counts = result[case_id]
+        counts["total"] += count
+        if status == ProcessingStatus.PROCESSED:
+            counts["processed"] += count
+        elif status == ProcessingStatus.FAILED:
+            counts["failed"] += count
+    return result
+
+
+def latest_runs_for(session: Session, case_ids: list[uuid.UUID]) -> dict[uuid.UUID, AnalysisRun]:
+    """The most recent run per case, in one query. Cases without runs are absent."""
+    if not case_ids:
+        return {}
+    stmt = (
+        select(AnalysisRun)
+        .where(AnalysisRun.case_id.in_(case_ids))
+        .order_by(AnalysisRun.case_id, AnalysisRun.created_at.desc(), AnalysisRun.id)
+        .ext(distinct_on(AnalysisRun.case_id))
+    )
+    return {run.case_id: run for run in session.scalars(stmt)}

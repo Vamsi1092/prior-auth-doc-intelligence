@@ -95,3 +95,15 @@ def test_get_unknown_case_is_404(client: TestClient) -> None:
     response = client.get(f"/cases/{uuid.uuid4()}")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
+
+
+def test_list_cases_includes_document_counts_and_latest_run(
+    client: TestClient, confirmed_policy_id: str
+) -> None:
+    case_id = client.post("/cases", json=_case(confirmed_policy_id)).json()["id"]
+
+    item = client.get("/cases").json()["items"][0]
+
+    assert item["id"] == case_id
+    assert item["document_counts"] == {"total": 0, "processed": 0, "failed": 0}
+    assert item["latest_run"] is None
