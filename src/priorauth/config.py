@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     llm_cache_dir: Path = Path("./.cache/llm")
     llm_max_calls_per_run: int = Field(default=4, ge=1)
     anthropic_api_key: SecretStr | None = None
+    fixtures_dir: Path = Path("./fixtures/cases")  # demo mode: bundled sample cases
 
     # Limits
     max_files_per_case: int = Field(default=10, ge=1)

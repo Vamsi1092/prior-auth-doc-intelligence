@@ -9,13 +9,24 @@ from pydantic import BaseModel, ConfigDict, Field
 from priorauth.domain.enums import (
     CaseLaterality,
     DocumentErrorCode,
+    EvidenceRelationship,
+    ExecutionMode,
+    FactType,
     NodeType,
     Pathway,
     PolicyMode,
     PolicyReviewStatus,
     Procedure,
     ProcessingStatus,
+    QuoteMatch,
+    RunErrorCode,
+    RunEventType,
+    RunReviewStatus,
+    RunStage,
+    RunStatus,
     ScopeStatus,
+    Status,
+    ValidationStatus,
 )
 
 
@@ -157,3 +168,102 @@ class SegmentOut(BaseModel):
 class SegmentList(BaseModel):
     document: DocumentOut
     segments: list[SegmentOut]
+
+
+# ---------------------------------------------------------------- runs (M4)
+
+
+class RunCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=100)
+
+
+class RunCreated(BaseModel):
+    run_id: uuid.UUID
+    job_id: uuid.UUID
+    status: RunStatus
+    created: bool
+
+
+class RunSummary(_Out):
+    id: uuid.UUID
+    case_id: uuid.UUID
+    status: RunStatus
+    review_status: RunReviewStatus
+    stage: RunStage | None
+    execution_mode: ExecutionMode
+    error_code: RunErrorCode | None
+    created_at: datetime
+    started_at: datetime | None
+    completed_at: datetime | None
+
+
+class RunEventOut(_Out):
+    id: int
+    stage: str | None
+    event_type: RunEventType
+    detail: dict[str, Any]
+    created_at: datetime
+
+
+class ManifestDocumentOut(BaseModel):
+    document_id: uuid.UUID
+    filename: str
+    sha256: str
+    processing_status: ProcessingStatus
+    error_code: str | None
+    ordinal: int
+
+
+class FactOut(_Out):
+    id: uuid.UUID
+    ref: str | None
+    fact_type: FactType
+    validation_status: ValidationStatus
+    quote: str
+    quote_match: QuoteMatch | None
+    document_id: uuid.UUID | None
+    segment_id: uuid.UUID | None
+    char_start: int | None
+    char_end: int | None
+    ambiguity: list[Any]
+    validation_detail: str | None
+
+
+class EvidenceOut(BaseModel):
+    fact_id: uuid.UUID
+    ref: str | None
+    relationship: EvidenceRelationship
+    quote: str
+    document_id: uuid.UUID | None
+    filename: str | None
+    segment_id: uuid.UUID | None
+    page_number: int | None
+    char_start: int | None
+    char_end: int | None
+
+
+class FindingOut(BaseModel):
+    id: uuid.UUID
+    requirement_key: str
+    status: Status
+    explanation: str
+    clarification_question: str | None
+    calculation_details: dict[str, Any]
+    evidence: list[EvidenceOut]
+
+
+class RunDetail(RunSummary):
+    policy_version_id: uuid.UUID
+    pipeline_version: str
+    config_hash: str
+    model_id: str | None
+    prompt_version: str | None
+    usage: dict[str, Any]
+    completeness: dict[str, Any]
+    error_detail: str | None
+    stages: list[RunEventOut] = Field(default_factory=list)
+    manifest: list[ManifestDocumentOut] = Field(default_factory=list)
+    facts: list[FactOut] = Field(default_factory=list)
+    findings: list[FindingOut] = Field(default_factory=list)

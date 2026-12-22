@@ -23,6 +23,13 @@ from tests.builders import DEMO_POLICY_PATH
 
 ROOT = Path(__file__).parents[2]
 APP_TABLES = [
+    "run_events",
+    "workflow_jobs",
+    "finding_evidence",
+    "findings",
+    "extracted_facts",
+    "run_documents",
+    "analysis_runs",
     "document_segments",
     "documents",
     "cases",

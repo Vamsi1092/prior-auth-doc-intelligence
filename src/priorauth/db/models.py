@@ -1,4 +1,5 @@
 """ORM models (plan §4). Revision 0001: policies, cases, documents and segments.
+Revision 0002 (M4): runs, run manifest, facts, findings, evidence, jobs and events.
 
 Conventions (§4.1): UUID keys generated in Python, timestamptz in UTC, enums stored as text
 with CHECK constraints, JSONB only for flexible payloads, an index on every foreign key, and
@@ -13,11 +14,13 @@ from typing import Any
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
+    Identity,
     Index,
     Integer,
     MetaData,
@@ -26,21 +29,39 @@ from sqlalchemy import (
     UniqueConstraint,
     Uuid,
     func,
+    text,
 )
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from priorauth.domain.enums import (
+    ACTIVE_JOB_STATUSES,
+    ACTIVE_RUN_STATUSES,
     CaseLaterality,
     DocumentErrorCode,
+    EvidenceRelationship,
+    ExecutionMode,
+    FactType,
+    JobAction,
+    JobStatus,
+    Laterality,
     NodeType,
     Pathway,
     PolicyMode,
     PolicyReviewStatus,
     Procedure,
     ProcessingStatus,
+    QuoteMatch,
+    RunErrorCode,
+    RunEventType,
+    RunReviewStatus,
+    RunStage,
+    RunStatus,
     ScopeStatus,
+    Status,
+    TemporalState,
+    ValidationStatus,
 )
 
 NAMING_CONVENTION = {
@@ -223,12 +244,279 @@ class DocumentSegment(Base):
     )
 
 
+# ---------------------------------------------------------------- runs (revision 0002, M4)
+
+_EMPTY_OBJECT = text("'{}'::jsonb")
+_EMPTY_ARRAY = text("'[]'::jsonb")
+
+
+def _updated_at() -> Mapped[datetime]:
+    return mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+def _status_in(values: tuple[Enum, ...]) -> str:
+    return "status IN (" + ", ".join(f"'{v.value}'" for v in values) + ")"
+
+
+_ACTIVE_RUN = _status_in(ACTIVE_RUN_STATUSES)
+_ACTIVE_JOB = _status_in(ACTIVE_JOB_STATUSES)
+
+
+class AnalysisRun(Base):
+    __tablename__ = "analysis_runs"
+
+    id: Mapped[uuid.UUID] = _pk()
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"))
+    policy_version_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("policy_versions.id"), index=True
+    )
+    selected_pathway: Mapped[Pathway] = mapped_column(text_enum(Pathway, "selected_pathway"))
+    case_snapshot: Mapped[JsonDict] = mapped_column(JSONB)
+    thread_id: Mapped[str] = mapped_column(String(64), unique=True)
+    status: Mapped[RunStatus] = mapped_column(text_enum(RunStatus, "status"))
+    review_status: Mapped[RunReviewStatus] = mapped_column(
+        text_enum(RunReviewStatus, "review_status")
+    )
+    stage: Mapped[RunStage | None] = mapped_column(text_enum(RunStage, "stage"))
+    execution_mode: Mapped[ExecutionMode] = mapped_column(
+        text_enum(ExecutionMode, "execution_mode")
+    )
+    model_id: Mapped[str | None] = mapped_column(String(100))
+    prompt_version: Mapped[str | None] = mapped_column(String(40))
+    pipeline_version: Mapped[str] = mapped_column(String(40))
+    config_hash: Mapped[str] = mapped_column(String(64))
+    usage: Mapped[JsonDict] = mapped_column(JSONB, default=dict, server_default=_EMPTY_OBJECT)
+    completeness: Mapped[JsonDict] = mapped_column(
+        JSONB, default=dict, server_default=_EMPTY_OBJECT
+    )
+    error_code: Mapped[RunErrorCode | None] = mapped_column(text_enum(RunErrorCode, "error_code"))
+    error_detail: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+    updated_at: Mapped[datetime] = _updated_at()
+
+    __table_args__ = (
+        UniqueConstraint("id", "case_id"),
+        UniqueConstraint("id", "policy_version_id"),
+        CheckConstraint(
+            "status <> 'failed' OR error_code IS NOT NULL", name="failed_has_error_code"
+        ),
+        # At most one active run per case (FR-14 duplicate-execution guard).
+        Index(
+            "uq_analysis_runs_one_active_per_case",
+            "case_id",
+            unique=True,
+            postgresql_where=text(_ACTIVE_RUN),
+        ),
+        # Also serves as the index on the case_id foreign key.
+        Index("ix_analysis_runs_case_id_created_at", "case_id", text("created_at DESC")),
+    )
+
+
+class RunDocument(Base):
+    """The run manifest: which documents (and which bytes/extraction) a run analysed."""
+
+    __tablename__ = "run_documents"
+
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    sha256: Mapped[str] = mapped_column(String(64))
+    extraction_version: Mapped[str] = mapped_column(String(40))
+    ordinal: Mapped[int] = mapped_column(Integer)
+    processing_status: Mapped[ProcessingStatus] = mapped_column(
+        text_enum(ProcessingStatus, "processing_status")
+    )
+    error_code: Mapped[str | None] = mapped_column(String(40))
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        ForeignKeyConstraint(["run_id", "case_id"], ["analysis_runs.id", "analysis_runs.case_id"]),
+        ForeignKeyConstraint(["document_id", "case_id"], ["documents.id", "documents.case_id"]),
+    )
+
+
+class ExtractedFact(Base):
+    __tablename__ = "extracted_facts"
+
+    id: Mapped[uuid.UUID] = _pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analysis_runs.id"))
+    document_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
+    segment_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
+    segment_ref: Mapped[str] = mapped_column(String(64))  # the marker the extractor cited
+    ref: Mapped[str | None] = mapped_column(String(16))  # display label ("F3") once valid
+    fact_type: Mapped[FactType] = mapped_column(text_enum(FactType, "fact_type"))
+    value: Mapped[JsonDict] = mapped_column(JSONB)
+    event_date: Mapped[date | None] = mapped_column(Date)
+    duration_days: Mapped[int | None] = mapped_column(Integer)
+    laterality: Mapped[Laterality] = mapped_column(text_enum(Laterality, "laterality"))
+    negated: Mapped[bool] = mapped_column(Boolean)
+    temporal_state: Mapped[TemporalState] = mapped_column(
+        text_enum(TemporalState, "temporal_state")
+    )
+    quote: Mapped[str] = mapped_column(Text)
+    char_start: Mapped[int | None] = mapped_column(Integer)  # segment-relative
+    char_end: Mapped[int | None] = mapped_column(Integer)
+    quote_match: Mapped[QuoteMatch | None] = mapped_column(text_enum(QuoteMatch, "quote_match"))
+    match_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    validation_status: Mapped[ValidationStatus] = mapped_column(
+        text_enum(ValidationStatus, "validation_status")
+    )
+    validation_detail: Mapped[str | None] = mapped_column(Text)
+    ambiguity: Mapped[list[Any]] = mapped_column(JSONB, default=list, server_default=_EMPTY_ARRAY)
+    source_call_key: Mapped[str] = mapped_column(String(64))
+    item_index: Mapped[int] = mapped_column(Integer)
+    extraction_attempt: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "source_call_key", "item_index"),
+        UniqueConstraint("id", "run_id"),
+        UniqueConstraint("run_id", "ref"),
+        # §4.4 (2): a fact cites only a document in its run's manifest.
+        ForeignKeyConstraint(
+            ["run_id", "document_id"], ["run_documents.run_id", "run_documents.document_id"]
+        ),
+        # §4.4 (3): the segment belongs to the cited document.
+        ForeignKeyConstraint(
+            ["segment_id", "document_id"],
+            ["document_segments.id", "document_segments.document_id"],
+        ),
+        CheckConstraint(
+            "validation_status = 'invalid_reference' "
+            "OR (document_id IS NOT NULL AND segment_id IS NOT NULL)",
+            name="reference_resolved",
+        ),
+        CheckConstraint(
+            "validation_status <> 'valid' OR (char_start IS NOT NULL AND char_end IS NOT NULL "
+            "AND quote_match IS NOT NULL AND ref IS NOT NULL)",
+            name="valid_is_located",
+        ),
+        # Also serves as the index on the run_id foreign key.
+        Index("ix_extracted_facts_run_id_fact_type", "run_id", "fact_type"),
+    )
+
+
+class FindingRow(Base):
+    """A persisted finding (named to avoid clashing with `domain.rules.Finding`)."""
+
+    __tablename__ = "findings"
+
+    id: Mapped[uuid.UUID] = _pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    policy_version_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    requirement_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    requirement_key: Mapped[str] = mapped_column(String(64))
+    status: Mapped[Status] = mapped_column(text_enum(Status, "status"))
+    explanation: Mapped[str] = mapped_column(Text)
+    clarification_question: Mapped[str | None] = mapped_column(Text)
+    calculation_details: Mapped[JsonDict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "requirement_id"),  # also indexes run_id
+        UniqueConstraint("id", "run_id"),
+        # §4.4 (4): only requirements of the run's own policy version.
+        ForeignKeyConstraint(
+            ["run_id", "policy_version_id"],
+            ["analysis_runs.id", "analysis_runs.policy_version_id"],
+        ),
+        ForeignKeyConstraint(
+            ["requirement_id", "policy_version_id"],
+            ["policy_requirements.id", "policy_requirements.policy_version_id"],
+            name="fk_findings_requirement_same_version",  # the generated name exceeds 63 chars
+        ),
+    )
+
+
+class FindingEvidence(Base):
+    __tablename__ = "finding_evidence"
+
+    finding_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    fact_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, index=True)
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    relationship: Mapped[EvidenceRelationship] = mapped_column(
+        text_enum(EvidenceRelationship, "relationship")
+    )
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        # §4.4 (5): both sides carry run_id, so evidence cannot cross runs.
+        ForeignKeyConstraint(["finding_id", "run_id"], ["findings.id", "findings.run_id"]),
+        ForeignKeyConstraint(
+            ["fact_id", "run_id"], ["extracted_facts.id", "extracted_facts.run_id"]
+        ),
+    )
+
+
+class WorkflowJob(Base):
+    __tablename__ = "workflow_jobs"
+
+    id: Mapped[uuid.UUID] = _pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analysis_runs.id"), index=True)
+    action: Mapped[JobAction] = mapped_column(text_enum(JobAction, "action"))
+    status: Mapped[JobStatus] = mapped_column(text_enum(JobStatus, "status"))
+    payload: Mapped[JsonDict] = mapped_column(JSONB, default=dict, server_default=_EMPTY_OBJECT)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    max_attempts: Mapped[int] = mapped_column(Integer, default=3, server_default=text("3"))
+    lease_owner: Mapped[str | None] = mapped_column(String(100))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    idempotency_key: Mapped[str] = mapped_column(String(100), unique=True)
+    last_error: Mapped[str | None] = mapped_column(Text)
+    available_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    created_at: Mapped[datetime] = _created_at()
+    updated_at: Mapped[datetime] = _updated_at()
+
+    __table_args__ = (
+        Index(
+            "uq_workflow_jobs_one_active_per_run",
+            "run_id",
+            unique=True,
+            postgresql_where=text(_ACTIVE_JOB),
+        ),
+        Index(
+            "ix_workflow_jobs_queued_available_at",
+            "status",
+            "available_at",
+            postgresql_where=text("status = 'queued'"),
+        ),
+    )
+
+
+class RunEvent(Base):
+    __tablename__ = "run_events"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analysis_runs.id"))
+    stage: Mapped[str | None] = mapped_column(String(40))
+    event_type: Mapped[RunEventType] = mapped_column(text_enum(RunEventType, "event_type"))
+    detail: Mapped[JsonDict] = mapped_column(JSONB, default=dict, server_default=_EMPTY_OBJECT)
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (
+        # Also serves as the index on the run_id foreign key.
+        Index("ix_run_events_run_id_id", "run_id", "id"),
+    )
+
+
 __all__ = [
+    "AnalysisRun",
     "Base",
     "Case",
     "Document",
     "DocumentSegment",
+    "ExtractedFact",
+    "FindingEvidence",
+    "FindingRow",
     "Index",
     "PolicyRequirement",
     "PolicyVersion",
+    "RunDocument",
+    "RunEvent",
+    "WorkflowJob",
 ]

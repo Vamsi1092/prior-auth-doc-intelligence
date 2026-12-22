@@ -13,6 +13,9 @@ class ErrorCode(StrEnum):
     NOT_FOUND = "not_found"
     CONFLICT = "conflict"
     DATABASE_UNAVAILABLE = "database_unavailable"
+    SCOPE_UNSUPPORTED = "scope_unsupported"
+    POLICY_UNCONFIRMED = "policy_unconfirmed"
+    RUN_CONFLICT = "run_conflict"
 
 
 _DEFAULT_STATUS: Mapping[ErrorCode, int] = {
@@ -21,6 +24,9 @@ _DEFAULT_STATUS: Mapping[ErrorCode, int] = {
     ErrorCode.NOT_FOUND: 404,
     ErrorCode.CONFLICT: 409,
     ErrorCode.DATABASE_UNAVAILABLE: 503,
+    ErrorCode.SCOPE_UNSUPPORTED: 422,
+    ErrorCode.POLICY_UNCONFIRMED: 409,
+    ErrorCode.RUN_CONFLICT: 409,
 }
 
 

@@ -127,3 +127,107 @@ class DocumentErrorCode(StrEnum):
     FILE_IMAGE_ONLY = "FILE_IMAGE_ONLY"
     FILE_EMPTY = "FILE_EMPTY"
     LIMIT_EXCEEDED = "LIMIT_EXCEEDED"
+
+
+# ---------------------------------------------------------------- runs (M4, plan §4.6)
+
+
+class ExecutionMode(StrEnum):
+    DEMO = "demo"
+    LLM = "llm"
+
+
+class RunStatus(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    AWAITING_REVIEW = "awaiting_review"
+    FINALIZING = "finalizing"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+
+
+ACTIVE_RUN_STATUSES = (RunStatus.QUEUED, RunStatus.RUNNING, RunStatus.FINALIZING)
+
+
+class RunReviewStatus(StrEnum):
+    UNREVIEWED = "unreviewed"
+    IN_PROGRESS = "in_progress"
+    REVIEWED_WITH_OPEN_ITEMS = "reviewed_with_open_items"
+    REVIEWED = "reviewed"
+
+
+class RunStage(StrEnum):
+    """One value per graph node name (plan §5.1)."""
+
+    VALIDATE_CASE = "validate_case"
+    EXTRACT_DOCUMENTS = "extract_documents"
+    EXTRACT_FACTS = "extract_facts"
+    VALIDATE_EVIDENCE = "validate_evidence"
+    EVALUATE_REQUIREMENTS = "evaluate_requirements"
+    PERSIST_FINDINGS = "persist_findings"
+    AWAIT_REVIEW = "await_review"
+    FINALIZE_REPORT = "finalize_report"
+    TERMINATE_RUN = "terminate_run"
+
+
+class RunErrorCode(StrEnum):
+    """Stable codes stored on a failed run (plan §3.5)."""
+
+    SCOPE_UNSUPPORTED = "SCOPE_UNSUPPORTED"
+    POLICY_UNCONFIRMED = "POLICY_UNCONFIRMED"
+    LIMIT_EXCEEDED = "LIMIT_EXCEEDED"
+    NO_READABLE_DOCUMENTS = "NO_READABLE_DOCUMENTS"
+    DEMO_UNSUPPORTED = "DEMO_UNSUPPORTED"
+    PROVIDER_UNAVAILABLE = "PROVIDER_UNAVAILABLE"
+    PROVIDER_REFUSED = "PROVIDER_REFUSED"
+    EXTRACTION_INVALID = "EXTRACTION_INVALID"
+    CHECKPOINT_INCOMPATIBLE = "CHECKPOINT_INCOMPATIBLE"
+    RESUME_INCOMPATIBLE = "RESUME_INCOMPATIBLE"
+    RECOVERY_EXHAUSTED = "RECOVERY_EXHAUSTED"
+    INTERNAL = "INTERNAL"
+
+
+class ValidationStatus(StrEnum):
+    PENDING = "pending"
+    VALID = "valid"
+    INVALID_REFERENCE = "invalid_reference"
+    QUOTE_NOT_FOUND = "quote_not_found"
+    INVALID_VALUE = "invalid_value"
+
+
+class QuoteMatch(StrEnum):
+    EXACT = "exact"
+    FUZZY = "fuzzy"
+
+
+class EvidenceRelationship(StrEnum):
+    SUPPORTS = "supports"
+    CONTRADICTS = "contradicts"
+    CONTEXTUAL = "contextual"
+
+
+class JobAction(StrEnum):
+    START = "start"
+    RESUME = "resume"
+    RECOVER = "recover"
+
+
+class JobStatus(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+
+
+ACTIVE_JOB_STATUSES = (JobStatus.QUEUED, JobStatus.RUNNING)
+
+
+class RunEventType(StrEnum):
+    STAGE_STARTED = "stage_started"
+    STAGE_COMPLETED = "stage_completed"
+    RETRY = "retry"
+    LLM_CALL = "llm_call"
+    WARNING = "warning"
+    ERROR = "error"

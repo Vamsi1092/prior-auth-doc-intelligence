@@ -499,7 +499,7 @@ stateDiagram-v2
 
 The checkpointer connects with `search_path=langgraph`, so its tables land in that schema.
 
-**To verify in an M4 spike:** the docs do not state PostgresSaver's table names or whether it supports a custom schema. The fallback is a separate database, `priorauth_graph`, on the same server.
+**Verified in the M4 spike (2026-12-22):** `search_path=langgraph` places PostgresSaver's tables (`checkpoints`, `checkpoint_blobs`, `checkpoint_writes`, `checkpoint_migrations`) in that schema, so the fallback database is not needed. `.setup()` is safe to repeat in sequence; concurrent calls are guarded by an advisory lock. Resuming a finished thread is a silent no-op, and resuming an unknown thread silently starts a new run, so the worker checks the run status and the checkpoint's `next` before any resume.
 
 Either way, the checkpointer does not replace the job queue, application transactions or audit tables (PRD §8).
 

@@ -91,9 +91,7 @@ Read this first when continuing on another machine. It summarizes the first Clau
   - Generation is byte-identical. The rule engine on the labelled facts reproduces every hand-written expected status.
   - mypy treats `pymupdf` as untyped (an override in `pyproject.toml`), because its hints are partial.
 - **M1 and M2 committed and pushed** (`86a2156`, `dff78da`). `pyyaml` / `types-pyyaml` are declared and CI uses `setup-uv@v7`.
-- **Still waiting on the user:**
-  - Confirm the M1 design choices listed above.
-  - Sign off on the policy wording in `docs/policy-scope.md`.
+- **Approved by the user (2026-12-22):** all five M1 design choices listed above, and the policy wording in `docs/policy-scope.md`.
 
 ## Progress update (2026-12-22)
 
@@ -106,7 +104,18 @@ Read this first when continuing on another machine. It summarizes the first Clau
 - **Dev notes:**
   - Docker Desktop must be running before integration tests. Without it, about 47 integration tests error out on connection.
   - The database user is `priorauth`, not `postgres`.
-- **Next:** M4 (plan §7). It begins with the LangGraph checkpointer spike (open items below).
+- **M4 (vertical slice in demo mode) done.** Built with parallel agents; 403 tests pass, mypy strict clean, `alembic check` clean.
+  - Migration `0002`: runs, manifest, facts, findings, evidence, jobs, events, with DB-enforced isolation and immutability triggers.
+  - `evidence/validate.py` (citation validator with literal-value guards), `llm/{base,demo}.py`, `services/{runs,jobs}.py`, `graph/{state,builder}.py`, `worker/` (`uv run python -m priorauth.worker [--once]`), `api/routes/runs.py`, `reports/render.py` (JSON).
+  - All five demo cases reproduce their labelled findings. Tests also cover a cross-case citation (rejected, then one retry), crash recovery from the checkpoint, and a concurrent job claim.
+  - Demo: `uv run python scripts/demo_runs.py` (after `scripts/seed.py`).
+- **Checkpointer spike results (LangGraph 1.3.4, checkpoint-postgres 3.3.0):**
+  - `search_path=langgraph` works. The tables are `checkpoints`, `checkpoint_blobs`, `checkpoint_writes` and `checkpoint_migrations`.
+  - `.setup()` is safe to repeat in sequence; concurrent calls are guarded by an advisory lock.
+  - Resuming a finished thread is a silent no-op, and resuming an unknown thread silently starts a new run. So the worker resumes only an `awaiting_review` run whose checkpoint is paused at `await_review`.
+  - `invoke(None)` after a crash re-runs only the failed node.
+- **Parallel agents:** each agent uses its own test database (`priorauth_test_m5`, `priorauth_test_m6`, set through `TEST_DATABASE_URL`). A shared `priorauth_test` causes cross-truncation failures.
+- **Next:** M5 and M6 in parallel. M5's live cassette recording needs the user's approval (it is a paid call).
 
 ## Next steps (M0, plan §7)
 
