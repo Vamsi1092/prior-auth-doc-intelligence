@@ -13,7 +13,7 @@ import pytest
 import client
 
 UI_DIR = Path(__file__).parents[2] / "ui"
-APP = str(UI_DIR / "app.py")
+APP = str(UI_DIR / "Home.py")
 
 POLICY_ID = "11111111-1111-1111-1111-111111111111"
 PROPOSED_ID = "11111111-1111-1111-1111-222222222222"

@@ -1,0 +1,6 @@
+# Streamlit settings for the UI (read from the working directory: repo root locally, /app in Docker).
+[client]
+toolbarMode = "viewer"   # hide developer-only controls such as "Deploy"
+
+[browser]
+gatherUsageStats = false

@@ -1,4 +1,4 @@
-"""Streamlit entry point: `uv run streamlit run ui/app.py --server.address 127.0.0.1`.
+"""Streamlit entry point: `uv run streamlit run ui/Home.py --server.address 127.0.0.1`.
 
 The UI talks to the API over HTTP only (see `client.py`); it never imports `priorauth` and
 never touches the database. Pages live in `ui/pages/`.

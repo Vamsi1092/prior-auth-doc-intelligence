@@ -28,6 +28,7 @@ COPY migrations ./migrations
 COPY fixtures ./fixtures
 COPY scripts ./scripts
 COPY ui ./ui
+COPY .streamlit ./.streamlit
 # Editable on purpose: `synthetic` and `eval` locate fixtures/ relative to the source tree
 # (/app/src/priorauth/... -> /app/fixtures), which a site-packages install would break.
 RUN --mount=type=cache,target=/root/.cache/uv \

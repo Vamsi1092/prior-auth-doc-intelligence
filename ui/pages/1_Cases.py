@@ -22,7 +22,7 @@ client = api()
 cases = load_cases(client)
 
 with st.expander("Load the synthetic sample cases"):
-    st.markdown("Seeds the fictional policy and cases SYN-0001 to SYN-0005 (safe to repeat):")
+    st.markdown("Seeds the fictional policy and the synthetic sample cases (safe to repeat):")
     st.code(SAMPLE_LOADER_COMMAND, language="powershell")
 
 if cases is not None:

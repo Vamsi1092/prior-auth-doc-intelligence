@@ -91,7 +91,7 @@ services:
   ui:
     <<: *app
     profiles: ["full"]
-    command: ["streamlit", "run", "ui/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    command: ["streamlit", "run", "ui/Home.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
     env_file: []  # the UI never sees `.env`, so no key reaches this container
     environment:
       # The UI only talks to the API over HTTP; it needs no database or LLM settings.

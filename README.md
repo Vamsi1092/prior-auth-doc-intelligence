@@ -96,7 +96,7 @@ uv run alembic upgrade head
 uv run python scripts/seed.py                             # once: policies + sample cases (idempotent)
 uv run uvicorn priorauth.api.main:app --host 127.0.0.1 --port 8000      # terminal 1: API
 uv run python -m priorauth.worker                                       # terminal 2: worker
-uv run streamlit run ui/app.py --server.address 127.0.0.1               # terminal 3: UI
+uv run streamlit run ui/Home.py --server.address 127.0.0.1               # terminal 3: UI
 ```
 
 Open the UI at http://127.0.0.1:8501 (the API docs are at http://127.0.0.1:8000/docs). `GET /health` shows `execution_mode` and `llm_configured`.

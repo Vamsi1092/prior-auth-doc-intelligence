@@ -33,7 +33,7 @@ docker compose up -d db
 uv run alembic upgrade head
 uv run uvicorn priorauth.api.main:app --reload --host 127.0.0.1 --port 8000
 uv run python -m priorauth.worker
-uv run streamlit run ui/app.py --server.address 127.0.0.1
+uv run streamlit run ui/Home.py --server.address 127.0.0.1
 uv run pytest -m "not integration"   # fast
 uv run pytest                        # needs db
 uv run ruff check . ; uv run mypy src
