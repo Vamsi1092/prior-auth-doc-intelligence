@@ -38,10 +38,17 @@ _TEXT_KEYS = frozenset(
 Redactor = Callable[[WrappedLogger, str, EventDict], EventDict]
 
 
+def _is_token_count(key: str, value: object) -> bool:
+    """LLM usage counts (`input_tokens`, `output_tokens`, ...) are integers, never secrets."""
+    return key.endswith("_tokens") and isinstance(value, int) and not isinstance(value, bool)
+
+
 def make_redactor(*, log_document_text: bool) -> Redactor:
     def redact(_logger: WrappedLogger, _method: str, event_dict: EventDict) -> EventDict:
         for key in list(event_dict):
             lowered = key.lower()
+            if _is_token_count(lowered, event_dict[key]):
+                continue  # e.g. input_tokens=1234: a usage count, not a credential
             if any(fragment in lowered for fragment in _SECRET_FRAGMENTS) or (
                 not log_document_text and lowered in _TEXT_KEYS
             ):

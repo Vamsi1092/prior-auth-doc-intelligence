@@ -1,8 +1,30 @@
 # Local development stack.
 # Day to day: `docker compose up -d db` (Postgres only); Python runs on the host via `uv run`.
-# The api / worker / ui services (profile "full") are added with the Dockerfile in a later M0 task.
+# Whole app in containers: `docker compose --profile full up --build -d`
+#   db -> migrate (alembic upgrade head, then exits) -> api + worker -> ui (http://127.0.0.1:8501)
+# Sample data (once): `docker compose run --rm seed`
+# Settings (EXECUTION_MODE, ANTHROPIC_API_KEY, ...) come from an optional `.env` file.
 
 name: priorauth
+
+x-app: &app
+  build: .
+  image: priorauth-app
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # Inside the compose network the database is `db:5432`, not the host port.
+    # EXECUTION_MODE, ANTHROPIC_API_KEY and the LLM_* settings flow in from `.env`.
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}
+    CHECKPOINT_DB_URL: postgresql://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}?options=-csearch_path%3Dlanggraph
+    STORAGE_DIR: /app/data
+    FIXTURES_DIR: /app/fixtures/cases
+    LLM_CACHE_DIR: /app/data/llm-cache
+  volumes:
+    # Uploaded documents and the LLM replay cache, shared by api, worker and seed.
+    - appdata:/app/data
+  restart: unless-stopped
 
 services:
   db:
@@ -26,27 +48,72 @@ services:
       start_period: 10s
     restart: unless-stopped
 
-  # Whole stack in containers (demos, video): `docker compose --profile full up --build`.
-  # worker and ui services join this profile in later milestones.
-  api:
-    profiles: ["full"]
-    build: .
-    image: priorauth-app
-    env_file:
-      - path: .env
-        required: false
-    environment:
-      # Inside the compose network the database is `db:5432`, not the host port.
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}
-      CHECKPOINT_DB_URL: postgresql://${POSTGRES_USER:-priorauth}:${POSTGRES_PASSWORD:-priorauth}@db:5432/${POSTGRES_DB:-priorauth}?options=-csearch_path%3Dlanggraph
-      STORAGE_DIR: /app/data
-    ports:
-      - "127.0.0.1:8000:8000"
-    volumes:
-      - appdata:/app/data
+  # ---------------------------------------------------------------- the whole app (profile "full")
+  # One image for every app service; only the command differs.
+
+  migrate:
+    <<: *app
+    profiles: ["full", "seed"]
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
     depends_on:
       db:
         condition: service_healthy
+
+  api:
+    <<: *app
+    profiles: ["full"]
+    command: ["uvicorn", "priorauth.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    profiles: ["full"]
+    command: ["python", "-m", "priorauth.worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  ui:
+    <<: *app
+    profiles: ["full"]
+    command: ["streamlit", "run", "ui/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    env_file: []  # the UI never sees `.env`, so no key reaches this container
+    environment:
+      # The UI only talks to the API over HTTP; it needs no database or LLM settings.
+      API_BASE_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes: []
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # One-shot sample data: `docker compose run --rm seed` (idempotent; policies + 5 SYN cases).
+  seed:
+    <<: *app
+    profiles: ["seed"]
+    command: ["python", "scripts/seed.py"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:

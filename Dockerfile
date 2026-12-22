@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
-# One image for api / worker / ui; docker-compose picks the command.
-# No secrets are baked in: configuration comes from the environment at run time.
+# One image for migrate / api / worker / ui / seed; docker-compose picks the command.
+# No secrets are baked in: configuration (EXECUTION_MODE, ANTHROPIC_API_KEY, ...) comes from the
+# environment at run time, so going live never needs a rebuild.
 
 FROM python:3.13-slim
 
@@ -23,8 +24,14 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY src ./src
 COPY alembic.ini ./
 COPY migrations ./migrations
+# Demo mode replays the labelled sample cases (FIXTURES_DIR); seeding uploads them.
+COPY fixtures ./fixtures
+COPY scripts ./scripts
+COPY ui ./ui
+# Editable on purpose: `synthetic` and `eval` locate fixtures/ relative to the source tree
+# (/app/src/priorauth/... -> /app/fixtures), which a site-packages install would break.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --group ui --no-editable
+    uv sync --locked --no-dev --group ui
 
 RUN useradd --create-home --uid 10001 app \
     && mkdir -p /app/data \
@@ -33,7 +40,9 @@ USER app
 
 ENV PATH="/app/.venv/bin:$PATH" \
     APP_ENV=ci \
-    STORAGE_DIR=/app/data
+    STORAGE_DIR=/app/data \
+    FIXTURES_DIR=/app/fixtures/cases \
+    LLM_CACHE_DIR=/app/data/llm-cache
 
-EXPOSE 8000
+EXPOSE 8000 8501
 CMD ["uvicorn", "priorauth.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

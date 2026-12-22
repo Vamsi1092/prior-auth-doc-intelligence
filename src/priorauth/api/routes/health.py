@@ -12,6 +12,7 @@ from priorauth.api.deps import engine_dep, settings_dep
 from priorauth.config import Settings
 from priorauth.db.session import check_database
 from priorauth.errors import ErrorCode
+from priorauth.llm.check import llm_configured
 from priorauth.logging import get_logger
 
 router = APIRouter(tags=["health"])
@@ -24,6 +25,9 @@ class HealthResponse(BaseModel):
     database: Literal["ok", "unavailable"]
     version: str
     execution_mode: Literal["demo", "llm"]
+    # True only in llm mode when the extractor can start (credentials resolve, or replay-only
+    # cache). Never the key itself.
+    llm_configured: bool = False
 
 
 @router.get(
@@ -55,4 +59,5 @@ def health(
         database=database,
         version=__version__,
         execution_mode=settings.execution_mode,
+        llm_configured=settings.execution_mode == "llm" and llm_configured(settings),
     )

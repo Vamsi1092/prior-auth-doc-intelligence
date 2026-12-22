@@ -35,3 +35,18 @@ def test_ids_codes_and_event_name_are_kept() -> None:
 
 def test_secrets_stay_redacted_even_when_text_logging_is_on() -> None:
     assert _run({"event": "x", "api_key": "k"}, log_document_text=True)["api_key"] == REDACTED
+
+
+def test_token_counts_are_kept_but_token_strings_are_redacted() -> None:
+    from priorauth.logging import REDACTED, make_redactor
+
+    redact = make_redactor(log_document_text=False)
+    out = redact(
+        None,
+        "info",
+        {"input_tokens": 1200, "output_tokens": 300, "refresh_tokens": "abc", "auth_token": "x"},
+    )
+    assert out["input_tokens"] == 1200
+    assert out["output_tokens"] == 300
+    assert out["refresh_tokens"] == REDACTED
+    assert out["auth_token"] == REDACTED

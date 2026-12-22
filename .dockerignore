@@ -20,3 +20,6 @@ eval/results
 *.docx
 Dockerfile
 docker-compose.yml
+# Local Streamlit secrets and evaluation output never go into the image.
+**/.streamlit/secrets.toml
+eval
