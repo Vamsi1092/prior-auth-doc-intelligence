@@ -115,7 +115,20 @@ Read this first when continuing on another machine. It summarizes the first Clau
   - Resuming a finished thread is a silent no-op, and resuming an unknown thread silently starts a new run. So the worker resumes only an `awaiting_review` run whose checkpoint is paused at `await_review`.
   - `invoke(None)` after a crash re-runs only the failed node.
 - **Parallel agents:** each agent uses its own test database (`priorauth_test_m5`, `priorauth_test_m6`, set through `TEST_DATABASE_URL`). A shared `priorauth_test` causes cross-truncation failures.
-- **Next:** M5 and M6 in parallel. M5's live cassette recording needs the user's approval (it is a paid call).
+- **M6 (human review and reports) done** (`ac751e9`):
+  - Migration `0003`: append-only `review_actions` and immutable `report_snapshots`.
+  - Review actions, the resume API, a `finalize_report` node, and JSON and HTML snapshots with content hashes. `PIPELINE_VERSION` is now "2".
+  - Open items count leaf requirements only.
+  - Scenario: `uv run python scripts/review_scenario.py`.
+- **M5 (LLM extraction and baselines) done, apart from the live run:**
+  - `llm/{anthropic,cache,factory}.py`, prompt `extract_facts_v1`, and `eval/` (metrics, keyword baseline, CLI; `uv run poe eval`).
+  - Provider retries are wired: at most 6 HTTP attempts, then `PROVIDER_UNAVAILABLE`.
+  - Dev split: demo has macro F1 1.00. The keyword baseline has accuracy 0.87, macro F1 0.54 and gap recall 0.33.
+- **Waiting on the user:**
+  - **Approve the paid cassette recording** (about $0.50–0.60): `uv run python -m priorauth.eval.run_eval --split dev --approach llm --cache-mode read_write --cache-dir tests/cassettes/llm --allow-live --confirm-cost`, after `ant auth login` or setting `ANTHROPIC_API_KEY`. Until then, `test_llm_replay` skips.
+  - Tests import `httpx2` (the anthropic SDK's transport). It is not declared in the dev group, and adding a dependency needs approval.
+  - Replaying a *database* run works only for the same uploaded documents, because segment IDs derive from document IDs. The offline eval replays fine. Derive segment IDs from sha256 plus ordinal only if cross-database replay matters.
+- **Next:** M7 (Streamlit UI).
 
 ## Next steps (M0, plan §7)
 

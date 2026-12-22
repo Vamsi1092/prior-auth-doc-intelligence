@@ -119,4 +119,5 @@ fmt-check = { cmd = "ruff format --check .", help = "Check formatting" }
 typecheck = { cmd = "mypy", help = "Type-check" }
 test-fast = { cmd = "pytest -m 'not integration'", help = "Unit tests only" }
 test = { cmd = "pytest --cov", help = "All tests with coverage (needs the db)" }
-check = { sequence = ["lint", "fmt-check", "typecheck", "test"], help = "Everything CI runs" }
+eval = { cmd = "python -m priorauth.eval.run_eval --split dev --approach demo keyword", help = "Offline evaluation (demo + keyword baseline)" }
+check = { sequence =["lint", "fmt-check", "typecheck", "test"], help = "Everything CI runs" }

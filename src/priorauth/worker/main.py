@@ -33,8 +33,10 @@ from priorauth.config import Settings, get_settings
 from priorauth.db.models import AnalysisRun
 from priorauth.domain.enums import JobAction, RunErrorCode, RunStatus
 from priorauth.graph.builder import GraphDeps, build_graph, initial_state
+from priorauth.llm import factory
+from priorauth.llm.anthropic import is_transient_provider_error
 from priorauth.llm.base import ExtractionError, FactExtractor
-from priorauth.llm.demo import DemoExtractor
+from priorauth.llm.factory import LLMConfigurationError
 from priorauth.logging import configure_logging, get_logger
 from priorauth.services import jobs, policies, runs
 
@@ -44,9 +46,11 @@ _SETUP_LOCK = 7_301_202_604  # advisory lock key for checkpointer setup
 
 
 def make_extractor(settings: Settings) -> FactExtractor:
-    if settings.execution_mode == "demo":
-        return DemoExtractor(settings.fixtures_dir)
-    raise SystemExit("EXECUTION_MODE=llm arrives in M5; use EXECUTION_MODE=demo for now.")
+    """Demo or LLM extractor per settings; a configuration problem stops the worker at once."""
+    try:
+        return factory.make_extractor(settings)
+    except LLMConfigurationError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 @contextmanager
@@ -111,7 +115,21 @@ class Worker:
             runs.mark_failed(self.sf, job.run_id, exc.code, exc.message)
             jobs.fail_job(self.sf, job, exc.code.value)
             log.warning("worker.run_failed", run_id=str(job.run_id), code=exc.code.value)
-        except Exception as exc:
+        except Exception as exc:  # every failure must land on the run
+            if is_transient_provider_error(exc):
+                # The checkpoint is kept, so a later recover job can continue the thread.
+                runs.mark_failed(
+                    self.sf,
+                    job.run_id,
+                    RunErrorCode.PROVIDER_UNAVAILABLE,
+                    "The LLM provider stayed unavailable after bounded retries; "
+                    "recover the run to retry.",
+                )
+                jobs.fail_job(self.sf, job, RunErrorCode.PROVIDER_UNAVAILABLE.value)
+                log.warning(
+                    "worker.run_failed", run_id=str(job.run_id), code="PROVIDER_UNAVAILABLE"
+                )
+                return True
             runs.mark_failed(
                 self.sf,
                 job.run_id,

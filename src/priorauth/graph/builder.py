@@ -29,6 +29,7 @@ from priorauth.graph.state import (
     route_after_validate_case,
     route_after_validate_evidence,
 )
+from priorauth.llm.anthropic import is_transient_provider_error
 from priorauth.llm.base import FactExtractor
 from priorauth.services import policies, reports, runs
 from priorauth.storage import LocalStorage
@@ -36,6 +37,11 @@ from priorauth.storage import LocalStorage
 # Transient database errors only; deterministic errors are never retried (plan §5.8).
 DB_RETRY = RetryPolicy(max_attempts=3, retry_on=OperationalError)
 # finalize_report also writes files: transient file errors are retried too.
+# Provider errors that survive the SDK's own retries get one more node attempt (plan §5.8):
+# at most 2 x 3 = 6 HTTP attempts. The first policy whose retry_on matches applies.
+PROVIDER_RETRY = RetryPolicy(
+    max_attempts=2, backoff_factor=2.0, jitter=True, retry_on=is_transient_provider_error
+)
 FINALIZE_RETRY = RetryPolicy(max_attempts=3, retry_on=(OperationalError, OSError))
 
 
@@ -140,7 +146,7 @@ def build_graph(
     builder = StateGraph(RunState)
     builder.add_node("validate_case", validate_case, retry_policy=DB_RETRY)
     builder.add_node("extract_documents", extract_documents, retry_policy=DB_RETRY)
-    builder.add_node("extract_facts", extract_facts, retry_policy=DB_RETRY)
+    builder.add_node("extract_facts", extract_facts, retry_policy=[PROVIDER_RETRY, DB_RETRY])
     builder.add_node("validate_evidence", validate_evidence, retry_policy=DB_RETRY)
     builder.add_node("evaluate_requirements", evaluate_requirements, retry_policy=DB_RETRY)
     builder.add_node("persist_findings", persist_findings, retry_policy=DB_RETRY)

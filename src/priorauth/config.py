@@ -42,6 +42,11 @@ class Settings(BaseSettings):
     llm_cache_mode: Literal["off", "read", "read_write"] = "read_write"
     llm_cache_dir: Path = Path("./.cache/llm")
     llm_max_calls_per_run: int = Field(default=4, ge=1)
+    llm_max_tokens: int = Field(default=16_000, ge=1, le=21_000)  # non-streaming SDK limit
+    llm_timeout_s: float = Field(default=300.0, gt=0)
+    llm_max_retries: int = Field(default=2, ge=0)  # SDK retries per call (plan §5.8)
+    llm_max_chars_per_call: int = Field(default=60_000, ge=1_000)  # FR-12 split budget
+    llm_refusal_fallback: bool = True  # server-side refusal fallback (plan §5.5)
     anthropic_api_key: SecretStr | None = None
     fixtures_dir: Path = Path("./fixtures/cases")  # demo mode: bundled sample cases
 
