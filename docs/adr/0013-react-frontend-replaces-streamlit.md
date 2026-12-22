@@ -23,3 +23,4 @@ The UI still talks to the API over HTTP only. In development a Vite proxy forwar
 - Generated API types make UI-to-API drift a type error instead of a runtime surprise.
 - The review workspace can show the checklist next to the document, with the cited quote highlighted in place. Streamlit could not do this well.
 - The trade-off the plan named still holds: more stack to maintain. The product owner judged the UI quality worth it.
+- Streamlit is retired (2026-12-22): `ui/`, its tests, `.streamlit/`, the `ui` dependency group and the `ui` Docker Compose service are removed. The `web` service (http://127.0.0.1:3000) replaces it.

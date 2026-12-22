@@ -128,7 +128,7 @@ Read this first when continuing on another machine. It summarizes the first Clau
   - **Approve the paid cassette recording** (about $0.50–0.60): `uv run python -m priorauth.eval.run_eval --split dev --approach llm --cache-mode read_write --cache-dir tests/cassettes/llm --allow-live --confirm-cost`, after `ant auth login` or setting `ANTHROPIC_API_KEY`. Until then, `test_llm_replay` skips.
   - Tests import `httpx2` (the anthropic SDK's transport). It is not declared in the dev group, and adding a dependency needs approval.
   - Replaying a *database* run works only for the same uploaded documents, because segment IDs derive from document IDs. The offline eval replays fine. Derive segment IDs from sha256 plus ordinal only if cross-database replay matters.
-- **M7 (Streamlit UI) done** (`011810c`): six pages over HTTP only.
+- **M7 (Streamlit UI) done** (`011810c`): six pages over HTTP only. *Superseded by ADR 0013: Streamlit has been removed.*
 - **Going live is configuration only** (`6aed748`): set `ANTHROPIC_API_KEY` and `EXECUTION_MODE=llm`, run `uv run python -m priorauth.llm.check --ping` (free count_tokens call), then restart the API and worker. LLM mode is proven end to end against a simulated provider. The full Docker stack (`--profile full`) was started from scratch on 2026-12-22; it seeded, ran a case and served the UI.
 - **M8 done offline:**
   - `516c0ef`: 30 cases (10 dev, 20 held-out). The held-out lock is committed (combined hash `055916c7…144a`) before any held-out run.
@@ -141,6 +141,7 @@ Read this first when continuing on another machine. It summarizes the first Clau
   3. run held-out once (about $4.80);
   4. fill in the LLM rows of the README results table.
 - **Still needs a human:** a keyboard-only and real-browser pass through the UI, and the demo video or GIF (one gap, one conflict, one human correction, one additional-document run).
+- **2026-12-22: React frontend replaced Streamlit** (ADR 0013). `web/` (React, Vite, TypeScript, Tailwind, shadcn/ui, TanStack Query) covers every screen; the browser walkthrough is done. Streamlit is removed: `ui/`, `tests/ui/`, `.streamlit/`, the `ui` dependency group and the `ui` compose service. Run the UI with `cd web; npm run dev` (http://127.0.0.1:5173) or the `web` service on http://127.0.0.1:3000.
 - **Known small items:**
   - `httpx2` is used by tests but not declared.
   - B1 imports private helpers from `llm/anthropic.py`.

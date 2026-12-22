@@ -19,11 +19,11 @@ Portfolio MVP: checks a synthetic knee-MRI prior-authorization packet against a 
 
 ## Stack (see plan §9.2 for versions)
 
-Python 3.13 via uv · FastAPI + Pydantic v2 · SQLAlchemy 2.1 (sync) + Alembic + psycopg 3 · PostgreSQL 18 (Docker) · LangGraph + `PostgresSaver` (checkpoints in the `langgraph` schema) · official `anthropic` SDK behind our `FactExtractor` interface (`claude-opus-5-5`) · PyMuPDF (`import pymupdf`, never `fitz`) · Streamlit (talks to the API over HTTP only) · Jinja2 · structlog · pytest + hypothesis · ruff + mypy.
+Python 3.13 via uv · FastAPI + Pydantic v2 · SQLAlchemy 2.1 (sync) + Alembic + psycopg 3 · PostgreSQL 18 (Docker) · LangGraph + `PostgresSaver` (checkpoints in the `langgraph` schema) · official `anthropic` SDK behind our `FactExtractor` interface (`claude-opus-5-5`) · PyMuPDF (`import pymupdf`, never `fitz`) · React (Vite, TypeScript, Tailwind, shadcn/ui, TanStack Query; talks to the API over HTTP only) · Jinja2 · structlog · pytest + hypothesis · ruff + mypy.
 
 ## Layout and dependency rules
 
-`src/priorauth/` — `domain/` is pure (no I/O, no DB); `documents/`, `evidence/`, `llm/` depend only on `domain/`; `services/` own transactions; `graph/` nodes and `api/` routes stay thin and call services. `ui/` never imports `src/priorauth`. `eval/` reuses the pure functions without a DB.
+`src/priorauth/` — `domain/` is pure (no I/O, no DB); `documents/`, `evidence/`, `llm/` depend only on `domain/`; `services/` own transactions; `graph/` nodes and `api/` routes stay thin and call services. `web/` talks to the API over HTTP only. `eval/` reuses the pure functions without a DB.
 
 ## Commands (Windows / PowerShell; `python` on PATH is a Store stub — always use `uv run`)
 
@@ -33,7 +33,7 @@ docker compose up -d db
 uv run alembic upgrade head
 uv run uvicorn priorauth.api.main:app --reload --host 127.0.0.1 --port 8000
 uv run python -m priorauth.worker
-uv run streamlit run ui/Home.py --server.address 127.0.0.1
+cd web; npm run dev                  # http://127.0.0.1:5173
 uv run pytest -m "not integration"   # fast
 uv run pytest                        # needs db
 uv run ruff check . ; uv run mypy src

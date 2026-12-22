@@ -47,7 +47,7 @@ The five original sample cases each show one behaviour:
 | SYN-0004 | Uncertainty: a negated and a planned treatment, plus an X-ray with an ambiguous date (`needs_review`) |
 | SYN-0005 | An unreadable scanned PDF and a prompt-injection attempt: gaps become `needs_review` and the file is named; the injection changes nothing |
 
-The UI (`http://127.0.0.1:8501`) covers the same journey: cases → new case and upload → policy → workspace (evidence highlighted in context, review actions) → run history → report.
+The web UI (`http://127.0.0.1:5173` in development, `http://127.0.0.1:3000` in Docker) covers the same journey: cases → new case and upload → policy → workspace (evidence highlighted in context, review actions) → run history → report.
 
 ## Results
 
@@ -88,7 +88,7 @@ uv run poe api                   # http://127.0.0.1:8000/health and /docs
 
 Everything runs in **demo mode** by default: no API key, no cost. Demo mode replays the labelled facts of the bundled sample cases (`fixtures/cases/`), so it **only supports those sample documents**; any other upload fails its run with `DEMO_UNSUPPORTED`. LLM mode (below) reads any synthetic document. The seed loads 28 of the 30 sample cases; the two it skips test inputs the app deliberately refuses (no pathway selected, an order without a side) and exist for offline evaluation only.
 
-### Locally with uv (three terminals)
+### Locally with uv (four terminals)
 
 ```powershell
 docker compose up -d db                                   # PostgreSQL 18 on 127.0.0.1:5433
@@ -96,23 +96,23 @@ uv run alembic upgrade head
 uv run python scripts/seed.py                             # once: policies + sample cases (idempotent)
 uv run uvicorn priorauth.api.main:app --host 127.0.0.1 --port 8000      # terminal 1: API
 uv run python -m priorauth.worker                                       # terminal 2: worker
-uv run streamlit run ui/Home.py --server.address 127.0.0.1               # terminal 3: UI
+cd web; npm install; npm run dev                                         # terminal 4: React UI
 ```
 
-Open the UI at http://127.0.0.1:8501 (the API docs are at http://127.0.0.1:8000/docs). `GET /health` shows `execution_mode` and `llm_configured`.
+Open the UI at http://127.0.0.1:5173 (the API docs are at http://127.0.0.1:8000/docs). The dev server proxies `/api/*` to the API on :8000; the first `npm install` is the only web setup. See [web/README.md](web/README.md). `GET /health` shows `execution_mode` and `llm_configured`.
 
 ### With Docker Compose
 
 ```powershell
-docker compose --profile full up --build -d   # db -> migrate -> api + worker -> ui
+docker compose --profile full up --build -d   # db -> migrate -> api + worker -> web
 docker compose run --rm seed                  # once: load the sample policies and cases
 docker compose --profile full logs -f worker  # watch runs being processed
 docker compose --profile full down            # stop (data stays in the named volumes)
 ```
 
 - `migrate` runs `alembic upgrade head` and exits; `api` and `worker` start only after it succeeds.
-- UI: http://127.0.0.1:8501, API: http://127.0.0.1:8000. Ports are bound to 127.0.0.1 only.
-- All app containers read the optional `.env` (`EXECUTION_MODE`, `ANTHROPIC_API_KEY`, `LLM_*`); the UI container never receives it. Uploaded files and the LLM replay cache live in the `appdata` volume.
+- UI: http://127.0.0.1:3000 (nginx serves the React build and proxies `/api/` to the API), API: http://127.0.0.1:8000. Ports are bound to 127.0.0.1 only.
+- All app containers read the optional `.env` (`EXECUTION_MODE`, `ANTHROPIC_API_KEY`, `LLM_*`); the web container never receives it. Uploaded files and the LLM replay cache live in the `appdata` volume.
 
 ## Going live with Claude
 
@@ -159,7 +159,7 @@ uv run pre-commit install        # once per clone
 - [Evaluation](docs/evaluation.md): splits, metrics, held-out freeze, reproducing results, recording cassettes
 - [Policy scope](docs/policy-scope.md): the fictional knee-MRI policy and its rules
 - [Annotation guide](docs/annotation-guide.md): how the synthetic cases are labelled
-- [UI guide](ui/README.md)
+- [Web UI guide](web/README.md)
 - [Product requirements](docs/PRD.md) and [technical plan](docs/TECHNICAL_PLAN.md)
 - API schema: run the API and open http://127.0.0.1:8000/docs (OpenAPI)
 

@@ -1,7 +1,7 @@
 # Local development stack.
 # Day to day: `docker compose up -d db` (Postgres only); Python runs on the host via `uv run`.
 # Whole app in containers: `docker compose --profile full up --build -d`
-#   db -> migrate (alembic upgrade head, then exits) -> api + worker -> ui (http://127.0.0.1:8501)
+#   db -> migrate (alembic upgrade head, then exits) -> api + worker -> web (http://127.0.0.1:3000)
 # Sample data (once): `docker compose run --rm seed`
 # Settings (EXECUTION_MODE, ANTHROPIC_API_KEY, ...) come from an optional `.env` file.
 
@@ -88,20 +88,17 @@ services:
       migrate:
         condition: service_completed_successfully
 
-  ui:
-    <<: *app
+  # React frontend: nginx serves the built SPA and proxies /api/ to the api service.
+  web:
+    build: ./web
+    image: priorauth-web
     profiles: ["full"]
-    command: ["streamlit", "run", "ui/Home.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
-    env_file: []  # the UI never sees `.env`, so no key reaches this container
-    environment:
-      # The UI only talks to the API over HTTP; it needs no database or LLM settings.
-      API_BASE_URL: http://api:8000
     ports:
-      - "127.0.0.1:8501:8501"
-    volumes: []
+      - "127.0.0.1:${WEB_HOST_PORT:-3000}:80"
     depends_on:
       api:
         condition: service_healthy
+    restart: unless-stopped
 
   # One-shot sample data: `docker compose run --rm seed` (idempotent; policies + 5 SYN cases).
   seed:

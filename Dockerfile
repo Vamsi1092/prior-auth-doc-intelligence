@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# One image for migrate / api / worker / ui / seed; docker-compose picks the command.
+# One image for migrate / api / worker / seed; docker-compose picks the command.
 # No secrets are baked in: configuration (EXECUTION_MODE, ANTHROPIC_API_KEY, ...) comes from the
 # environment at run time, so going live never needs a rebuild.
 
@@ -19,7 +19,7 @@ WORKDIR /app
 # Dependencies first, so code changes don't invalidate this layer.
 COPY pyproject.toml uv.lock .python-version README.md LICENSE ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --group ui --no-install-project
+    uv sync --locked --no-dev --no-install-project
 
 COPY src ./src
 COPY alembic.ini ./
@@ -27,12 +27,10 @@ COPY migrations ./migrations
 # Demo mode replays the labelled sample cases (FIXTURES_DIR); seeding uploads them.
 COPY fixtures ./fixtures
 COPY scripts ./scripts
-COPY ui ./ui
-COPY .streamlit ./.streamlit
 # Editable on purpose: `synthetic` and `eval` locate fixtures/ relative to the source tree
 # (/app/src/priorauth/... -> /app/fixtures), which a site-packages install would break.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --group ui
+    uv sync --locked --no-dev
 
 RUN useradd --create-home --uid 10001 app \
     && mkdir -p /app/data \
@@ -45,5 +43,5 @@ ENV PATH="/app/.venv/bin:$PATH" \
     FIXTURES_DIR=/app/fixtures/cases \
     LLM_CACHE_DIR=/app/data/llm-cache
 
-EXPOSE 8000 8501
+EXPOSE 8000
 CMD ["uvicorn", "priorauth.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

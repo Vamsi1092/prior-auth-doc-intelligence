@@ -301,7 +301,7 @@ sequenceDiagram
 
 | Component | Technology | Responsibility | Why this choice, and what was rejected |
 |---|---|---|---|
-| Frontend | Streamlit 1.68 | The six PRD screens; status icon plus text; calls the API through a small `httpx` client | Fastest way to build a multi-page Python UI without a JavaScript toolchain. React/Next.js was rejected: it doubles the stack for little gain in an AI/backend portfolio |
+| Frontend | Streamlit 1.68 | The six PRD screens; status icon plus text; calls the API through a small `httpx` client | Fastest way to build a multi-page Python UI without a JavaScript toolchain. React/Next.js was rejected: it doubles the stack for little gain in an AI/backend portfolio. *Superseded by [ADR 0013](adr/0013-react-frontend-replaces-streamlit.md): the frontend is now React in `web/`; Streamlit was removed.* |
 | API | FastAPI 0.168 with Pydantic 2.14 | Validation, routing, error mapping, and an OpenAPI schema (a PRD deliverable, for free) | Typed contracts shared with the domain; easy testing with `TestClient`. Endpoints are plain synchronous `def` functions |
 | Services | Plain Python | Use cases shared by the API and the graph nodes; owns transactions | Keeps routes and nodes thin, with a single place for business logic |
 | Document pipeline | PyMuPDF 2.2 (`import pymupdf`) | Open PDFs, detect encryption, extract page text, render pages, **generate the fixture PDFs** | One library reads, renders and writes test PDFs. AGPL caveat: **D3**. The alternative is pypdfium2 (BSD/Apache) plus a separate PDF writer |
@@ -1069,6 +1069,8 @@ Every milestone ends with something runnable and a passing test suite. M0–M4 d
 - **Demonstrable outcome:** a scripted scenario: run, override with a reason, finalize, add a document, start a new run.
 
 ### M7: Streamlit UI (10–14 h)
+
+> **Superseded by [ADR 0013](adr/0013-react-frontend-replaces-streamlit.md).** M7 was delivered in Streamlit, then replaced by the React frontend in `web/`; `ui/` and its tests have been removed. The section below is kept as history.
 
 - **Objective:** the PRD's primary workflow in a browser, ready for the demo video.
 - **Covers:** the six PRD screens, accessibility, a sample-case loader and a synthetic-data banner.

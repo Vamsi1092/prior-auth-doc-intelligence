@@ -44,15 +44,12 @@ dev = [
     "ruff>=0.17.7,<0.18",
     "types-pyyaml>=6.0.12,<7",
 ]
-ui = [
-    "streamlit>=1.68.0,<2",
-]
 
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 minversion = "9.0"
 testpaths = ["tests"]
-pythonpath = [".", "ui"]
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 markers = [
     "integration: needs the PostgreSQL test database (docker compose up -d db)",
@@ -70,7 +67,7 @@ skip_covered = true
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-src = ["src", "tests", "ui"]
+src = ["src", "tests"]
 extend-exclude = ["*.md"]  # ruff can format code blocks in Markdown; leave the docs alone
 
 [tool.ruff.lint]
@@ -93,8 +90,7 @@ known-first-party = ["priorauth", "tests"]
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["src", "tests", "migrations", "ui"]
-mypy_path = "ui"
+files = ["src", "tests", "migrations"]
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
 

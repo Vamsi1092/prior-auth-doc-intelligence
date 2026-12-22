@@ -13,7 +13,7 @@ Think of it like a court clerk and a judge: the clerk (the LLM) pulls out passag
 ```mermaid
 flowchart LR
     subgraph host["Local machine (ports bound to 127.0.0.1)"]
-        UI["Streamlit UI<br/>ui/ (HTTP only)"]
+        UI["React web app<br/>web/ (HTTP only)"]
         API["FastAPI<br/>api/ → services/"]
         W["Worker<br/>worker/ + graph/"]
         DB[("PostgreSQL 18<br/>public: application tables<br/>langgraph: checkpoints")]
@@ -38,7 +38,7 @@ flowchart LR
 | File storage | `src/priorauth/storage.py` | `LocalStorage` under `STORAGE_DIR`: uploaded files, and report files keyed by content hash (`reports/{run_id}/{sha256}.{json,html}`). |
 | Extractors | `src/priorauth/llm/` | `FactExtractor` interface (`base.py`). `DemoExtractor` returns labelled fixture facts for the bundled sample cases (no network). `AnthropicExtractor` (`claude-opus-5-5`, effort `medium`) wrapped in a record/replay `ResponseCache` (`off` / `read` / `read_write`). `factory.py` picks one from `EXECUTION_MODE`. |
 | Pure core | `domain/`, `evidence/`, `documents/` | Policy schema and rule engine, citation validator, PDF text extraction. No database, no network. |
-| UI | `ui/` | Streamlit pages over a small `httpx` client (`ui/client.py`, `API_BASE_URL`). It never imports `priorauth` and never touches the database. |
+| Web UI | `web/` | React single-page app (Vite, TypeScript, Tailwind, shadcn/ui, TanStack Query) with API types generated from the OpenAPI schema. It talks to the API over HTTP only (`/api` proxied by Vite in development, nginx in Docker) and never touches the database. |
 | Evaluation | `src/priorauth/eval/` | Offline metrics and a keyword baseline, reusing the pure functions without a database. |
 
 **Going live with the LLM** is configuration only: set `EXECUTION_MODE=llm` and provide `ANTHROPIC_API_KEY`. Without a key, `llm` mode fails fast at startup unless `LLM_CACHE_MODE=read` (replay only, no client is even built).
@@ -50,7 +50,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor U as Coordinator / reviewer
-    participant UI as Streamlit
+    participant UI as React web app
     participant API as FastAPI
     participant DB as PostgreSQL
     participant W as Worker (LangGraph)
@@ -249,13 +249,13 @@ flowchart TD
     evidence --> domain
     llm --> domain
     eval --> domain & evidence & llm
-    ui[ui/] -. HTTP only .-> api
+    web[web/] -. HTTP only .-> api
 ```
 
 - `domain/` is pure: no I/O, no database.
 - `documents/`, `evidence/`, `llm/` depend only on `domain/` (plus `config` for the LLM factory).
 - `services/` own transactions; `api/` routes and `graph/` nodes stay thin and call services.
-- `ui/` never imports `src/priorauth`.
+- `web/` talks to the API over HTTP only; it never touches the database.
 - `eval/` reuses the pure functions without a database.
 
 See [plan §6](TECHNICAL_PLAN.md#6-project-structure) for the full tree.

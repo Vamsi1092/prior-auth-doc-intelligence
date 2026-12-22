@@ -256,7 +256,7 @@ The backend is the authoritative service for application state. The frontend cal
 
 | Layer | Proposed implementation |
 | --- | --- |
-| User interface | Streamlit case workspace and reports, calling FastAPI. |
+| User interface | Streamlit case workspace and reports, calling FastAPI. *Superseded by ADR 0013: React frontend in `web/`.* |
 | API | FastAPI routes, Pydantic request/response schemas, service layer and consistent error handling. |
 | Data | PostgreSQL, SQLAlchemy and Alembic; local storage abstraction for files. |
 | Document processing | PyMuPDF and UTF-8 parsing with segment-level provenance. |
@@ -448,7 +448,7 @@ Include README (problem, user, demo, setup, limitations), architecture and polic
 | --- | --- |
 | Policy and pathway | Fictional knee MRI policy, one bounded pathway. Optional confirmed real mapping may follow. This provides a reliable, legally shareable demo. |
 | Model provider | Use one supported provider via a small LangChain adapter, configured by environment; keep demo path independent. Actual provider calls depend on available credentials. |
-| Frontend | Streamlit for first release; change only if usability or existing repository requirements justify it. |
+| Frontend | Streamlit for first release; change only if usability or existing repository requirements justify it. *Superseded by ADR 0013: React frontend in `web/`.* |
 | Review scope | Confirm/correct findings and finish report even with unresolved items; no clinical adjudication. |
 | Input completeness | Process all bounded text segments instead of top-k retrieval. Introduce retrieval only after demonstrating acceptable evidence recall. |
 | User validation | Interview an authorization coordinator before claiming real operational value. Clinical and policy expertise required for actual use. |
